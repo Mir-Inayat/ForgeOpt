@@ -1,0 +1,527 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1512070223946059926",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "The leaderboard will always tell us our rank bracket based on our best submission so far right?",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:41:13.3454885+05:30",
+  "messages": [
+    {
+      "id": "1512070223946059926",
+      "type": "Default",
+      "timestamp": "2026-06-04T17:57:14.295+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "The leaderboard will always tell us our rank bracket based on our best submission so far and not just our latest submission right?",
+      "author": {
+        "id": "689887727356739693",
+        "name": "soulslayer0101",
+        "discriminator": "0000",
+        "nickname": "Chirag",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/689887727356739693/33e7d42b36e5d3158aaf8487965e0523.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4D",
+            "code": "thumbsup",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f44d.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "699987092977090620",
+              "name": "choiminyeong",
+              "discriminator": "0000",
+              "nickname": "lospollos",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1512072684568186890",
+      "type": "Default",
+      "timestamp": "2026-06-04T18:07:00.953+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "The leaderboard is always based on your latest submission.",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1512076657924636843",
+      "type": "Default",
+      "timestamp": "2026-06-04T18:22:48.275+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Thanks for the clarification. I'd like to request to reconsider using the latest submission for leaderboard scoring rather than each team's best submission.\n\nThere are a couple of reasons why:\n\n1. **It makes it difficult to evaluate our own progress.** If a stronger submission is followed by a weaker one, the weaker result effectively replaces the better one. Given that leaderboard updates are only published hourly, it's often hard to immediately detect when this has happened, making it challenging to understand which of our approaches is actually performing best.\n\n2. **It creates uncertainty around the leaderboard itself.** A team's ranking can change even when nobody has improved their solution, simply because other teams have submitted weaker versions more recently. As a result, the leaderboard can end up reflecting the timing of submissions rather than the quality of each team's strongest work.\n\nCould you also clarify how the final rankings will be determined? Will they be based on a final evaluation of all submissions, or is it the responsibility of each team to ensure that their best-performing solution is the last one submitted? The latter would be particularly challenging, as it would require teams to accurately predict which version is their strongest before the competition concludes.\n\nUsing each team's best submission for ranking would provide a more stable and transparent view of the competition and also let teams focus on the things that really matter. It would also encourage experimentation and iteration without the risk of unintentionally harming a team's standing. If there is a specific reason the competition is structured around the latest submission, I would genuinely appreciate understanding the rationale. However, from a participant's perspective, ranking by best submission seems both fairer and more reflective of actual performance.\n\nThank you for considering this feedback. I look forward to hearing your thoughts.",
+      "author": {
+        "id": "689887727356739693",
+        "name": "soulslayer0101",
+        "discriminator": "0000",
+        "nickname": "Chirag",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/689887727356739693/33e7d42b36e5d3158aaf8487965e0523.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "➕",
+            "code": "heavy_plus_sign",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2795.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "1222493511748681780",
+              "name": "mir_i30",
+              "discriminator": "0000",
+              "nickname": "Mir Inayat Ahmed",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1222493511748681780/a55270a4c946934785e06aa556c17580.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1512078850862088315",
+      "type": "Default",
+      "timestamp": "2026-06-04T18:31:31.112+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "It is hard to determine which is the team’s best submission because the scores are based on relative performance to other teams submissions. Your score can vary even if you haven’t submitted more submissions when other teams’ latest submissions change.",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1512107864234262549",
+      "type": "Default",
+      "timestamp": "2026-06-04T20:26:48.439+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "I understand the difficulty, given the scoring mechanism, tracking a single \"best submission\" might be tricky without being computationally expensive. \nI'm still curious, though, about how we might at least tell which of our own solutions is stronger.\nCould I offer two suggestions?\n1) Could we get the problem-by-problem objective values for our algorithm's runs on the test set? Even just that would let us compare two of our own submissions against each other directly, since the objective value of a solution doesn't depend on other teams.\n2) For the final standings, could you take all of a team's submissions into account rather than only the latest one? With the 12-hour cooldown already limiting submission volume, I'd hope this stays computationally feasible.",
+      "author": {
+        "id": "689887727356739693",
+        "name": "soulslayer0101",
+        "discriminator": "0000",
+        "nickname": "Chirag",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/689887727356739693/33e7d42b36e5d3158aaf8487965e0523.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1512215898868682873",
+      "type": "Default",
+      "timestamp": "2026-06-05T03:36:05.903+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "1) The evaluation will reply to the email used to submit the algorithm with objective values (if feasible) for hidden problems when the evaluation finishes. So, you will know how each submission performs for the hidden instances. 2) Every team should have an equal chance to compete. We don't want to punish teams with fewer submissions.",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1512331152550002708",
+      "type": "Default",
+      "timestamp": "2026-06-05T11:14:04.522+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "And just wanted to confirm that the final selection will happen based on the “latest” submission right? \nSo it is very important that every team has to make sure their last submission is their “best”",
+      "author": {
+        "id": "689887727356739693",
+        "name": "soulslayer0101",
+        "discriminator": "0000",
+        "nickname": "Chirag",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/689887727356739693/33e7d42b36e5d3158aaf8487965e0523.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1512356817953362003",
+      "type": "Default",
+      "timestamp": "2026-06-05T12:56:03.631+05:30",
+      "timestampEdited": "2026-06-05T15:27:21.838+05:30",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Yes. The final selection will be based on each team's last submission. So its important for each team to submit the version they want evaluated.",
+      "author": {
+        "id": "1512079407907602434",
+        "name": "seulgi_ogc",
+        "discriminator": "0000",
+        "nickname": "Organizer_seulgi",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1512079407907602434/f7f2e9361e8a54ce6e72580ac7b967af.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1513932297483587684",
+      "type": "Default",
+      "timestamp": "2026-06-09T21:16:27.222+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "hello! I have submitted a proposal to submission@optichallenge.com, with a .zip attached, but have not recieved a reply. Have I done something wrong?",
+      "author": {
+        "id": "570743756270075937",
+        "name": "sjurfilip",
+        "discriminator": "0000",
+        "nickname": "Sjur",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/570743756270075937/a394b22d953d3cccc0b9b4a19968e2c1.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1513933397423296744",
+      "type": "Reply",
+      "timestamp": "2026-06-09T21:20:49.468+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "If you check out this link, it should have the information you need: https://discord.com/channels/1494471373945438288/1513394263637889134",
+      "author": {
+        "id": "749193147531132928",
+        "name": "_lhyunn_",
+        "discriminator": "0000",
+        "nickname": "바나나맛우유",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/749193147531132928/71fc0ba1aa8fb7d18342c0d79d248244.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "570743756270075937",
+          "name": "sjurfilip",
+          "discriminator": "0000",
+          "nickname": "Sjur",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "https://cdn.discordapp.com/avatars/570743756270075937/a394b22d953d3cccc0b9b4a19968e2c1.png?size=512"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1513932297483587684",
+        "channelId": "1512070223946059926",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1513939746609561711",
+      "type": "Default",
+      "timestamp": "2026-06-09T21:46:03.232+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Hi thank you for your reply. It is unfortunately still not clear to me. I understand that we need to wait for the email for evaluation results. The evaluation results are only distributed via email, and will be available as a dedicated webpage once the preliminary stage starts.  This is what is said in the problem statement: \n\n\"*Submitted algorithms are run on hidden problems, and results are aggregated hourly. At each aggregation point, a leaderboard is generated from algorithms that produced results on all problems and is then published on the website. We note that the “submission time” may diﬀer from the “algorithm execution complete time” because the evaluation server maintains a queue of submissions, which are processed on a first-come, first-served basis. The teams will receive reply emails from the submission system once the algorithm has finished executing.\"*\n\nI have waited around 18 hours and is therefore why I am asking if something is wrong. For example - if the .zip file returns an infeasible solution, will I get a reply with infeasible? Or will there be no reply?",
+      "author": {
+        "id": "570743756270075937",
+        "name": "sjurfilip",
+        "discriminator": "0000",
+        "nickname": "Sjur",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/570743756270075937/a394b22d953d3cccc0b9b4a19968e2c1.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1513940381568602182",
+      "type": "Default",
+      "timestamp": "2026-06-09T21:48:34.618+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "It seems the evaluation server isn't active yet since it's still the registration period. The preliminaries start next week.",
+      "author": {
+        "id": "749193147531132928",
+        "name": "_lhyunn_",
+        "discriminator": "0000",
+        "nickname": "바나나맛우유",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/749193147531132928/71fc0ba1aa8fb7d18342c0d79d248244.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1513941249084883084",
+      "type": "Default",
+      "timestamp": "2026-06-09T21:52:01.45+05:30",
+      "timestampEdited": "2026-06-09T21:52:31.494+05:30",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Ah, so there is currently no way to benchmark our results with other teams?",
+      "author": {
+        "id": "570743756270075937",
+        "name": "sjurfilip",
+        "discriminator": "0000",
+        "nickname": "Sjur",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/570743756270075937/a394b22d953d3cccc0b9b4a19968e2c1.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1513941539934703738",
+      "type": "Default",
+      "timestamp": "2026-06-09T21:53:10.794+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Yeah... probably. That's how I understand it, at least",
+      "author": {
+        "id": "749193147531132928",
+        "name": "_lhyunn_",
+        "discriminator": "0000",
+        "nickname": "바나나맛우유",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/749193147531132928/71fc0ba1aa8fb7d18342c0d79d248244.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "✅",
+            "code": "white_check_mark",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2705.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "570743756270075937",
+              "name": "sjurfilip",
+              "discriminator": "0000",
+              "nickname": "Sjur",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/570743756270075937/a394b22d953d3cccc0b9b4a19968e2c1.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1514034237068541993",
+      "type": "Default",
+      "timestamp": "2026-06-10T04:01:31.513+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "The evaluation system will begin accepting submissions once the preliminary stage begins on June 15, 14:00 KST. @Sjur You will have plenty of time to compete with other teams after that!",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "570743756270075937",
+          "name": "sjurfilip",
+          "discriminator": "0000",
+          "nickname": "Sjur",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "https://cdn.discordapp.com/avatars/570743756270075937/a394b22d953d3cccc0b9b4a19968e2c1.png?size=512"
+        }
+      ],
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 15
+}

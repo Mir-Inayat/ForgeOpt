@@ -1,0 +1,129 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1511277013875556352",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "예선 진행 방식과 팀 결성 관련하여 질문드립니다.",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-05T12:09:22.0406127+05:30",
+  "messages": [
+    {
+      "id": "1511277013875556352",
+      "type": "Default",
+      "timestamp": "2026-06-02T13:25:18.277+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "안녕하세요. 예선 진행 방식과 팀 구성 관련하여 문의드립니다.\n\n예선 진행 과정에서 팀별로 하루에 과제 수행 결과를 업로드할 수 있는 횟수에 제한이 있는지 궁금합니다. 또한, 팀 구성 인원 수에 따라 업로드 가능 횟수에 차등이 있는지도 함께 문의드립니다.\n\n추가로, 예선과 결선에서의 팀 구성은 동일하게 유지되어야 하는지, 혹은 단계별로 팀원 변경이 가능한지도 궁금합니다.\n\n감사합니다.",
+      "author": {
+        "id": "1456939470573015135",
+        "name": "goyeonjun_19825",
+        "discriminator": "0000",
+        "nickname": "고연준",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1511278041555406901",
+      "type": "Default",
+      "timestamp": "2026-06-02T13:29:23.295+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "problem statement 에 제출요령이 기재되어 있습니다. cooldown time, 즉 연속제출 간격이 있습니다. 팀원수에 관계 없구요. 그리고 예선, 결선 팀은 동일해야 합니다. 즉, 처음 등록한 팀이 끝까지 가는 것입니다.",
+      "author": {
+        "id": "1494869311196631061",
+        "name": "globaloptima.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chair",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1511279401029996616",
+      "type": "Reply",
+      "timestamp": "2026-06-02T13:34:47.419+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "답변 감사합니다!!",
+      "author": {
+        "id": "1456939470573015135",
+        "name": "goyeonjun_19825",
+        "discriminator": "0000",
+        "nickname": "고연준",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1494869311196631061",
+          "name": "globaloptima.",
+          "discriminator": "0000",
+          "nickname": "Organizer_Chair",
+          "color": null,
+          "isBot": false,
+          "roles": [
+            {
+              "id": "1494871044199026888",
+              "name": "organizer",
+              "color": null,
+              "position": 1
+            }
+          ],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1511278041555406901",
+        "channelId": "1511277013875556352",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 3
+}

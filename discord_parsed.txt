@@ -1,0 +1,817 @@
+=== Channel: 'OK COUNT' metric in the dashboard ===
+imangali_qant: Could you please clarify what that number means?
+chungmok.: It is the number of feasible solutions for the problem instance.
+imangali_qant: thank you!
+
+========================================
+
+=== Channel: Algo Submission ===
+pal471: Hi! Can the solution be submitted from any of the registered emails? or should it be from the email of the person who registered the team?
+
+Thanks!
+chungmok.: You must use the email address that was confirmed by the registration system. This is usually the email address of the person who completed the registration.
+pal471: My teammate registered the team, but i did receive a confirmation email, so i can use mine?
+
+Or the system will accept submissions only from one email ? (the person who completed the registration)
+chungmok.: The system recognizes only the single email that received the confirmation email (which is confirmed as valid).
+ckang_ssu: Additionally, the registration email has sent to every individual member just for notification. The confirmed email (a.k.a. team email) is the one which was used for logging into the registration system. Every team has only one team email address. Submission system only recognizes that address.
+pal471: thanks for the clarification
+
+========================================
+
+=== Channel: announce ===
+jrm.lee: 📌 Welcome to the official OGC2026 Discord server! We’re delighted to have you join us and look forward to exciting competition season ahead. 🎉
+We’re excited to kick off the OGC2026 journey with you. As you prepare the competition, please find below the information on obtaining solver licenses.
+Please note that obtaining a solver license is only necessary if you plan to hse the corressponding solver in your algorithm or solution. 
+
+[Solver License Information for OGC 2026 Participants]
+Participants requiring solver licenses for OGC 2026 may obtain them as follows:
+■ Gurobi
+Please visit the Gurobi website (https://www.gurobi.com) and submit a request via the Contact Us form. In the "WHAT CAN WE HELP YOU WITH?" section, please state that you require a license for participation in OGC 2026.
+Academic Licenses are provided through Gurobi's self-service process and do not require approval from the organizers.
+■ Xpress
+For an Xpress participant license, please send your request to:
+support@optimasolution.co.kr
+Please include a note that you are participating in OGC 2026 when submitting your request.
+
+We will continue to share important competition updates and resources in this Discord server. 😊
+If you have any questions, feel free to reach out through the Discord channels.
+Good luck, and we look forward to seeing your innovative ideas and optimization solutions throughout OGC2026!🚀
+jrm.lee: Pinned a message.
+organizer_100: Here is an announcement regarding the June 1st update.
+--------------------------------------
+Hello OGC 2026 participants,
+
+The materials on the Challenge Problem page have been updated as follows:
+The Problem Statement and The Baseline Algorithm & Development Environment has been updated with v1.1 changes.
+Additionally, you can download The Training Problem Instances.
+
+Please check the latest files from the Problem page.
+Thank you.😊
+jrm.lee: 📢 NOTICE FOR GUROBI USERS
+
+Participants who are eligible for a Gurobi Academic License should not submit requests through the Contact Us.
+
+Instead, please obtain your license directly through Gurobi’s Academic License process.
+
+The Contact Us form  is intended primarily for commercial users and licensing-related inquries that cannot be handled through the standard academic licensing process.
+
+Thank you for your understanding and cooperation.
+jrm.lee: Pinned a message.
+organizer_100: Registration Extended!
+
+In response to many requests, the registration deadline for OGC 2026 has been extended.
+The new deadline is June 12, 2026 (Fri) 13:00 KST.
+
+If you have not registered yet, please complete your registration before the new deadline.
+organizer_100: Here is an announcement regarding the June 12th update.
+Hello OGC 2026 participants,
+Registration for OGC 2026 has now closed. Thank you very much for your strong interest and participation.
+
+The materials on the Challenge Problem page have been updated as follows:
+* The Baseline Algorithm & Development Environment has been updated to v1.3.
+  - This update fixes several bugs in baseline_greedy.py.
+* Training Problem Instances Set 2 has been added.
+  - The existing training file is now available as Set 1.
+  - The newly added file can be downloaded as Set 2.
+
+Please check the latest files from the Challenge Problem page.
+Thank you.
+------------------------------------------------------------------------------------------------------------------
+6월 12일 업데이트 관련 공지입니다.
+OGC 2026 참가자 여러분께,
+OGC 2026 참가 신청이 마감되었습니다. 많은 관심과 참여에 진심으로 감사드립니다.
+
+Challenge Problem 페이지의 자료가 아래와 같이 업데이트되었습니다.
+* Baseline 알고리즘 및 개발환경이 v1.3으로 업데이트되었습니다.
+  - 이번 업데이트에서는 baseline_greedy.py의 여러 버그가 수정되었습니다.
+* 연습문제 Set 2가 추가되었습니다. 
+  - 기존 연습문제 파일은 Set 1로 제공됩니다.
+  - 새로 추가된 파일은 Set 2로 다운로드할 수 있습니다.
+
+Challenge Problem 페이지에서 최신 파일을 확인해 주세요.
+감사합니다.
+organizer_100: Hello OGC 2026 participants,
+
+This is an announcement regarding the June 15th update.
+
+Submission for OGC 2026 is now open.
+
+The materials on the Challenge Problem page have been updated as follows:
+
+The Problem Statement document has been updated to v1.2.
+In this update, Section 3.1 on the submission method has been revised.
+
+Participants must carefully review the algorithm code submission method described in the Competition Procedure and Operating Principles section before submitting their work.
+
+When submitting, participants must use the team representative email address used for registration.
+
+Please note that participants are responsible for any issues arising from information they did not review or confirm in advance.
+
+Please check the latest files from the Challenge Problem page and submit your algorithm code accordingly.
+
+Thank you.
+
+6월 15일 업데이트 관련 공지입니다.
+
+OGC 2026 참가자 여러분께,
+
+OGC 2026 제출이 오픈되었습니다.
+
+Challenge Problem 페이지의 자료가 아래와 같이 업데이트되었습니다.
+
+문제정의 문서가 v1.2로 업데이트되었습니다.
+이번 업데이트에서는 Section 3.1 제출 방법이 수정되었습니다.
+
+참가자 여러분께서는 제출 전 반드시 대회 진행방식 및 운영원칙에 안내된 알고리즘 코드 제출 방법을 꼼꼼히 확인하신 후 제출해 주시기 바랍니다.
+
+제출 시에는 반드시 참가 신청 등록에 사용한 팀 대표 이메일 주소를 사용해야 합니다.
+
+참가자 본인이 사전에 확인하지 않은 사항으로 인해 발생하는 문제에 대해서는 참가자 본인에게 책임이 있음을 안내드립니다.
+
+Challenge Problem 페이지에서 최신 파일을 확인하시고, 안내된 제출 방법에 따라 알고리즘 코드를 제출해 주세요.
+
+감사합니다.
+
+========================================
+
+=== Channel: Block ENTRY/EXIT order ===
+.renelle: Hello! Stages 2 and 3 of the solution checker don't seem to take into account the order of placing/removing blocks within the same bay & day.
+Attached is a simple example with two blocks. The solution should be allowed if we put block 1 before block 0, but not if we put block 0 before block 1, but both are rejected by the checker.
+
+Do we need to assume blocks can be placed/removed in an arbitrary order within the same day/bay? or should our algorithm provide the order?
+If the latter case, how should we provide the order in the .json output file? (is it just the order of the list of operations per day?)
+.renelle: [Attachment: valid_solution1.json]
+.renelle: [Attachment: example1.json]
+.renelle: [Attachment: test.py]
+.renelle: [Attachment: Capture_decran_du_2026-06-02_22-13-44.png]
+pal471: Hi i had the same question, its mentioned that the algo should decide the order. But i am not sure how to convey the order
+pal471: [Attachment: IMG_7674.png]
+chungmok.: This seems like a bug in the solution checker code. The operation (ENTRY/EXIT) order is determined by the list order, so your solution example says that block 1 enters before block 0, which should be feasible. We will fix and update util.py. Thanks for catching a bug!
+chungmok.: A little further explanation: Stage 2/3 should check the crane's operational feasibility against blocks ALREADY placed in the bay. Stage 5 is supposed to check the feasibility of the operation sequence for the same day. So, an infeasible operation order for the same day should be detected by Stage 5.
+
+========================================
+
+=== Channel: Block Processing Space ===
+lh8922: The layers' collision constraints allow blocks to share edges, so they could be arranged without any gaps in between. 
+
+Is any horizontal clearance around a block required for the processing team to physically access it during its stay in the bay? If so, the bounding area could be approximated with a convex shape.
+
+Thank you for support and efforts.
+chungmok.: No gap or passage is required. The feasibility of solutions is determined by explicitly stated constraints only. No hidden or implied requirements exist.
+lh8922: All right, thank you for the response. So it's a simplification of the problem as it probably wouldn't work for a real shipyard.
+chungmok.: You may think that the block shape was defined (slightly oversized relative to the real blocks) to account for workforce accessibility.
+
+========================================
+
+=== Channel: Blocks being stacked over one another ===
+shari_new: Can blocks be stacked over one another? Or does the layer 0 of a block necessarily have to occupy the area of layer 0 on the bay?
+chungmok.: Blocks cannot be stacked over. Block layer levels are constants and cannot be increased or decreased.
+shari_new: Got it!
+Thanks.
+
+========================================
+
+=== Channel: Can we get a confirmation email when our entry is received? ===
+alvaro_02703: I have sent a couple of entries but have not heard back from any of them.
+ckang_ssu: We send an automatic confirmation email from register@optichallenge.com. Please check whether it is in your spam folder.
+Otherwise, we will review your registration manually. Could you please let us know your team name?
+alvaro_02703: I got the confirmation email for registration. I mean the submission at submission@optichallenge.com. The team is called CHIVAS, the email is alvarochavestef@gmail.com
+chungmok.: The submission will be accepted from June 15, which is the beginning of the preliminary stage. Edit: July->June
+renjun_03395: Wasn't it supposed to be June 15?
+chungmok.: Yes June 15. My mistake.
+
+========================================
+
+=== Channel: Can we get timeout values for the training instances? ===
+soulslayer0101: I was wondering if it would be possible to get approximate timeout values for the training problems, so we can get a real understanding of performance and not over/underestimate our solutions.
+globaloptima.: During the preliminary and final stages, the time limits for the hidden test instances are expected to range from tens of seconds to tens of minutes.
+
+​Since the exact limits for a given instnace may vary, we highly recommend testing your algorithm across a variety of time bounds on the training instances to ensure both efficiency and robustness.
+renjun_03395: Could you provide more concrete info? For example, what approximate time limits apply to instances with 100 blocks and 300 blocks respectively? thanks
+soulslayer0101: Yeah the main reason I wanted to ask this was just to get an approximate idea. So that we know what is considered to be a 10 minute problem and what is considered to be a 10 sec problem
+globaloptima.: As mentioned, the ranges provided are the most concrete guidelines we can offer at this stage.
+​In this competition, the time limit is not determined solely by the number of blocks. Even for instances with the same size (e.g., 100 or 300 blocks), the computational complexity can vary significantly depending on the internal data structure, constraint density, and tight bounds. Therefore, a 100-block instance might have a tighter or looser time limit than expected.
+​This is why we highly recommend testing your algorithm under various time constraints for the same instance size (for example, benchmarking a 100-block training instance at 30 seconds, 2 minutes, and 5 minutes). Developing a solution that adapts well to different time allocations is a key part of the challenge.
+globaloptima.: One more tip:
+As a practical starting point, we recommend using the execution time of the provided baseline code as your initial reference. You can measure how long the baseline takes on a specific training instance, and then test your own algorithm by allocating more or less time around that benchmark.
+imangali_qant: When the preliminary stage opens, will we be able to see on which exact instances our submission failed (if any), and when did they timeout?
+imangali_qant: Thank you for the helpful advice!
+globaloptima.: Yes. Once your submission is processed, you will receive a status report at the email address used for submission. This report will include information on whether your code successfully completed or timed out,
+
+========================================
+
+=== Channel: Feasibility 계산 관련 문의 ===
+wbpark.pusan.ac.kr: 안녕하십니까, 금일 training 문제를 풀다가 겹치지 않는데 겹침 판정이 나오는 경우를 보고  문의드립니다.
+
+Training set의 Prob 35번의 두 개의 도형을 보면 겹침 판정이 나오는데, 사실 해당 부분은 겹치지 않는 것으로 보입니다.
+Block_id 110번(orientation 5)과 15번(orientation 0)를 (50,25)와 (75,0)에 배치하면 위 부분의 변에 겹침이 발생한다고 판정하는데, 겹치는 변의 좌표로 보면 겹침이 발생하지 않는 것으로 판단됩니다.
+
+110번(orientation 5) 상대 좌표 표시 변: (0.0, 0.0) -> (6.1354, -6.1354) [기울기 -1]
+                                       절대 좌표 표시 변: (50.0, 25.0) -> (56.1354, 18.8646)
+15번(orientation 0) 상대 좌표 표시 변: (-19.1932, 19.1932) -> (-11.5159,11.5159) [기울기 -1] /
+                                      절대 좌표 표시 변: (55.8068, 19.1932) -> (63.4841, 11.5159)
+
+둘다 동일한 직선의 방정식 x + y = 75를 가져서 edge를 share 하는 것으로 보이는데,  겹침 판정이 발생하는 것으로 보여 부동소수점 계산 오류가 아닌가하여 문의드립니다.
+wbpark.pusan.ac.kr: [Attachment: gui_alg_tester.png]
+chungmok.: Yes, there can be a numerical error in calculating the intersection of two polygons. This is why we provide the function check_feasibility(), which has the final say on whether the solution is feasible. Your judgment on the feasibility should be based on the provided function, not other methods (such as the analytical method you showed).
+chungmok.: Another note: when you zoom in on the attached screenshot, you can see a red segment between two blocks. This is the supposedly intersection area calculated by the function check_feasibility().
+wbpark.pusan.ac.kr: 답변 감사합니다. 말씀대로 제공된 check_feasibility를 기준으로 삼겠습니다.
+다만 채점기 개선에 참고가 될까 하여 한 가지 조심스럽게 제안드립니다: 모든 좌표가 4자리 소수라, 좌표를 10000배하여 정수로 변환한 뒤 교집합을 계산하면 이런 부동소수점 노이즈가 사라질 것으로 보입니다. 
+밀도가 높은 배치에서 같은 영향을 받을 수 있어 공유드립니다. 감사합니다.
+chungmok.: Thanks for a good suggestion. Actually, it's impossible to address all edge cases because the block shape can be quite arbitrary. For example, the shown example is a special case in which many block edges are orthogonal. For more complex block shapes, simple scaling may not work. How to address this technical difficulty is another interesting point we want the teams to ponder.
+
+========================================
+
+=== Channel: general ===
+ckang_ssu: Joined the server.
+globaloptima.: Joined the server.
+globaloptima.: Hi!
+organizer_100: Joined the server.
+wise_parrot_43452: Joined the server.
+jrm.lee: Joined the server.
+banu2520: Joined the server.
+kwonkm_: Joined the server.
+yongs_: Joined the server.
+tenacious_chipmunk_90175: Joined the server.
+byurureung: Joined the server.
+baeofthechoo: Joined the server.
+studynono: Joined the server.
+multiplier__: Joined the server.
+nairi3577: Joined the server.
+choiseoyeo: Joined the server.
+yinka0437: Glad to be here
+lei072370: hi
+batty__: Heya!
+shari_new: Hi guys!
+wenjianwu_39308: hi guys
+prof.iterol_64994: Hi!
+santanu_banerjee: Hi everyone, good evening from Kolkata
+shari_new: Anybody able to beat 1055 for the baseline problem instance? I am able to reach 1022 but not able to go further below than that.
+randyj2407: 👀
+.thunderroar: Hello everyone!
+kalki55: https://h01.devpost.com/?ref_feature=challenge&ref_medium=discover&_gl=1*166rfv7*_gcl_au*MjA3MDcyMTA2Ny4xNzc5OTM4OTM1*_ga*MTQyMzUxNDE4OC4xNjgxMjM3Mjgz*_ga_0YHJK3Y10M*czE3Nzk5OTQ1NzUkbzIyNSRnMSR0MTc3OTk5NDk3NyRqNTgkbDAkaDA.
+
+
+Anyone is interested to collaborate with us in this hackathon competition then dm .
+godfather55555_19651: Because thats the best possible solution for the sample set. 1022.7.
+christ3.14: Hello everyone I m new here nice to meet you
+baymaster16_63927: hlw all
+baymaster16_63927: what is the lowest for L anyone got?
+balo_60009: For which problem instance?
+balo_60009: Is this for prob_1?
+baymaster16_63927: first one
+balo_60009: Could I also ask, just to check if my implementation is correct, what are the scores for the baseline algorithm for problem 1 with say timelimit of 60s.
+baymaster16_63927: 1022,  imbalance is 14 then P is 46 wby?
+balo_60009: How about using the baseline algorithm? What scores do people get?
+mir_i30: Guys when can we start sending submissions to the mail ? After 15th right?
+renjun_03395: 1018
+_lhyunn_: 1018 and 1022 are the same score. Please use the updated baseline code.
+rajababu_81595: is there any chance to get the registration reopened , i was knowing the date but missed the time ,
+request to please reopen if possible
+kalki55: Anyone interested to collaborate with us in Amazon hackathon competition on Devpost dm me fast
+an_nindouph: @OGC2026 Organizer JERIMI 
+I registered under a different team by mistake.
+
+Since the competition has not started yet, would it be possible to merge the teams?
+ckang_ssu: Team formation and modifications are only permitted during the registration period. Unfortunately, once the registration period has ended, team compositions cannot be changed or merged.
+an_nindouph: Ok, thank you.
+elangovanvp: Hi @Organizer_CK , We're a 3-person student team who built a complete, working solver for the Grand Shipyard Puzzle (feasible on all 20 official instances + technical report), but we missed the June 12 registration cut-off — our own oversight. We deeply want to take part. Understanding your policy on post-registration changes, we still wanted to share our willingness and ask: is there any possibility for our team to be considered for the preliminary round, under any conditions? We'd be grateful for any guidance, and fully understand if it's not possible. Thank you
+globaloptima.: I am sorry, but it is not possible.
+balo_60009: Good Luck Everyone! and may the branches be forever in your favor 🤣
+imangali_qant: Haha, thanks! Good luck to you too! Does the leaderboard update every hour?
+organizer_100: Yes, it is updated every hour.
+
+From now on, please send any inquiries related to questions only via Q&A.
+
+========================================
+
+=== Channel: Greeting Supervisors i have just sent the email to submissions, ===
+wardaddy9274: how long before i get any info regarding i my submission ?
+jy._.1107: In my case, I submitted it at 2:30 pm and received the results at 5:27 pm
+wardaddy9274: well the server just confirmed it recieved my exe file and porperly extracted so now i guess i wait and all the good luck to you my friend
+
+========================================
+
+=== Channel: Gurobi/Xpress License ===
+branransom: Are we able to obtain a Gurobi/Xpress license for this competition?
+globaloptima.: Please, check the reply to the previous question.
+globaloptima.: https://discord.com/channels/1494471373945438288/1508013829198712913/1508622964671778917
+branransom: Ack. I saw that question, but it does not clarify whether we can get a license. I suppose the answer is no?
+chungmok.: We are negotiating with the solver providers to provide temporary licenses upon request. Stay tuned!
+chungmok.: Hi, @branransom. Please refer to #announce for the solver license request procedure.
+branransom: Thanks! Would it fall under "academic license" for Gurobi? And what should we put if we're not actively in academia in that case?
+chungmok.: You should ask Gurobi for further information.
+
+========================================
+
+=== Channel: Hackathon mode? ===
+manswini.: It's an Online hackathon right? Can someone confirm it
+globaloptima.: Please, refer to the document you can download from the official website.
+abhishekkumar2672: Can you please guide me to download the official document? Actually I have also the same doubt.
+globaloptima.: Please visit the website, and click "CHALLENGE PROBLEM"
+abhishekkumar2672: OK, Thank You
+
+========================================
+
+=== Channel: Hidden problem instances complexity ===
+imangali_qant: Can we expect that the hidden problem set will be similar to complexity to the problem instances published? Should we account for much more complex instances compared to the public problem set?
+chungmok.: They have similar characteristics. We are planning to add more training and testing instances during the competition by evaluating performance of submissions. In principle, you can expect that the hidden instances always have similar difficulty to the public instances becoming available at the same time.
+
+========================================
+
+=== Channel: How the CPU limit is enforced in the  evaluation environment ===
+_lhyunn_: The problem statement specifies that the evaluation environment allows "at most 4 CPU cores (400% CPU usage), enforced by firejail and cpulimit." Our algorithm spawns multiple processes via Python's multiprocessing to make use of the 4 cores (solvers such as OR-Tools CP-SAT are also internally multi-threaded), and it determines its number of workers at startup by detecting the number of available cores. Since the detected value depends on how the limit is implemented, we would appreciate clarification on the following:
+
+ 1. (Whether multiprocessing is allowed) Is a submitted program permitted to create multiple processes/threads (e.g., via multiprocessing) and run them in parallel within the 4-core limit?
+
+ 2. (How the limit is implemented) Is the 4-core limit enforced as: 
+  - (a) restricting the set of available cores to 4 (CPU affinity — in which case Python's os.cpu_count() /
+  os.sched_getaffinity() would return 4)
+  - (b) keeping all of the server's cores visible but capping total CPU usage at 400% (throttling — in which case os.cpu_count() would return the total number of cores on the evaluation server)?
+
+ 3. (Behavior when the cap is exceeded) If the answer to (2) is (b) throttling: when a program momentarily attempts to use more than 400% CPU, is it merely slowed down, or does it face penalties such as process termination (e.g., the instance being scored as a failure)?
+
+  We need this to set our worker count consistently with the evaluation environment.
+chungmok.: 1. Yes. 2. (b). 3. It will slow down whenever it tries to use more than 400% cpu.
+chungmok.: Additional note: Even though total CPU usage is limited to 400% regardless of the number of cores, we recommend that the algorithm set the number of cores to 4, if possible, as this may reduce context switches.
+_lhyunn_: Thank you for the quick and clear answer.
+
+========================================
+
+=== Channel: i cant see my team till now in the leaderboard ===
+dyx6088: my team name is ycom, im taking part as a individual and my email is adityasai3230@gmail.com
+dyx6088: country: india
+dyx6088: @Organizer_Chungmok
+dyx6088: i have also submitted once
+chungmok.: You will appear in the leaderboard once your algorithm is solved. It is currently in the queue.
+dyx6088: also i am confused about the leaderboard tiers
+dyx6088: so they are not score based right
+dyx6088: what are they based on
+chungmok.: Refer to other qna and the problem statement. It is all there.
+dyx6088: https://discord.com/channels/1494471373945438288/1516026610124328971
+dyx6088: thankyou
+
+========================================
+
+=== Channel: Inquiry About Competition Registration ===
+donyoung_91796: I only learned about the competition yesterday afternoon, so unfortunately I missed the registration deadline.
+
+Would it still be possible to submit an application and participate at this point?
+
+I would greatly appreciate your consideration. Thank you for your time.
+ckang_ssu: Thank you for your interest in the competition. Unfortunately, the registration deadline has already passed, and we are unable to accept any additional applications at this stage.
+
+========================================
+
+=== Channel: Inquiry Regarding Competition Registration Confirmation ===
+im_not_doctor: Hello,
+
+I completed my registration for the competition on June 2, but I have not received a confirmation email indicating that my registration was successful. I did receive the login verification email, and after logging in, I completed the competition registration process. Could you please confirm whether my registration has been successfully completed?
+
+I was not aware that an email would be sent after team registration.
+
+Thank you.
+chungmok.: What was the email address you have used for the registration?
+im_not_doctor: whensick1204@gmail.com
+chungmok.: I cannot find your email in the registration records. I am sorry but it seems that you didn't complete the registration.
+im_not_doctor: Hmm... I understand. However, when I checked my Google website visit history, there is a record of me visiting the register page. Is there absolutely no chance that there is a system error?
+chungmok.: Sorry there is nothing we can do.
+
+========================================
+
+=== Channel: Long queue? ===
+tminnq: We have submitted our solution more than an hour ago but still have not received results. Does the evaluation server have enough capacity to make sure that results will come within 12 hours of submission so that we can assess and improve for the next submission?
+chungmok.: We hope so 😅 .
+balo_60009: Unoffical: I think its around an hour for every four teams for the 6 problems set. So if your the 50th team then it would be around 12 hours
+chungmok.: The length of the queue is way shorter than 50 now, fortunately. We expect the queue length to get shorter in a while.
+hwangjinug: As there are reportedly around 950 participating teams, I am concerned that the current evaluation system appears to process only about four submissions per hour, resulting in extremely long queue times. Given that evaluations are performed on hidden instances and submissions are limited to once every 12 hours, could you please consider increasing the evaluation capacity or improving the feedback cycle for participants?
+chungmok.: We are observing the status and will do necessary measures as the competition goes.
+routecapitan_13403: Would it be possible to include the queue position in the automated email that you send for our submissions? This will help us to estimate the time it would take to get the results.
+balo_60009: Agreed^ if not it would be nice to have some indicators of how many many are in the queue currently, not only seeing how many have gone through
+
+========================================
+
+=== Channel: Multiple submissions? ===
+wardaddy9274: if we see that after updating of leaderboard our team isnt in any tier then can we re submit for better resuts??
+ckang_ssu: From Problem Statement: A new submission cannot be accepted if the previous accepted submission time is not before the predefined cooldown period (12 hours).
+
+========================================
+
+=== Channel: new Training Problem Instances ===
+dodohan72_20578: 앞으로 새로운 Training Problem Instances가 더 올라오는지 알 수 있을까요?
+chungmok.: Yes probably.
+
+========================================
+
+=== Channel: No need to include utils.py in the submission .zip? ===
+imangali_qant: According to the problem statement document. Asking this just to make sure I understand that part correctly and it will not cause any issues with my submission
+chungmok.: You are correct.
+imangali_qant: thank you!
+
+========================================
+
+=== Channel: nquiry on submission evaluation status & leaderboard ===
+chungmok.: Please understand we cannot check/confirm each submission's detailed status unless the system is not working properly. There can be too many submissions, so the automatic submission was developed to minimize human interactions. The system eventually informs you of the results, which will appear in the leaderboard.
+
+========================================
+
+=== Channel: Objective discrepancy between code & problem statement ===
+.renelle: Hello, in the problem statement, Z2 is defined with a floor function, which doesn't seem to be the case in the utils.py file.
+Which version of the objective should we implement in practice?
+.renelle: [Attachment: image.png]
+.renelle: [Attachment: image.png]
+chungmok.: Good catch! The code is incorrect and now fixed. An updated version will be posted tomorrow.
+
+========================================
+
+=== Channel: Other programming languages ===
+prof.iterol_64994: The challenge currently states the usage of Python. But are we allowed to develop the algorithm in another programming language and call this from within "myalgorithm.py" using a subprocess ?
+chungmok.: Of course. You are supposed to compile the code as a library and call it from python. Make sure it runs inside the evaluation server without further compilation or dependency error.
+
+========================================
+
+=== Channel: Paper Writing ===
+golden_dove_94660: After submission of the algorithm & finishing the contest, is it okay to write paper about this problem?? Is there any copyright issue? I know that algorithm & source code should be opened.
+chungmok.: Of course you can! You are expected to cite the OGC properly. We will archive the problem statement and instances with permanent URLs on GitHub so that future research can reference them.
+
+========================================
+
+=== Channel: Python Dependency Management ===
+lh8922: *When the algorithm reads or loads libraries, avoid using absolute paths. Put
+everything alongside myalgorithm.py and use relative paths for other files.*
+
+Does this mean any dependencies beyond what's listed in the environment.yaml are to be user-supplied? Is there an option for customizing the python project dependencies? 🙂
+chungmok.: Yes, you can include all your dependencies in a single zip file, which will be extracted to a folder. Then, you directly import the dependencies from the local folder.
+lh8922: All right, as long as they don't exceed the 15MB, this sounds fine. Thank you.
+
+========================================
+
+=== Channel: Question about Gurobi license type on evaluation server ===
+sangwoo9975: Hi, could you share what type of Gurobi license is installed on the evaluation server? (e.g., Named-User, Compute Server, WLS, etc.) Just want to make sure our code handles the license setup correctly. Thanks!
+chungmok.: In the server, you don't need to manage the license in your code. Just build the Gurobi model directly, and it should work.
+pal471: Hi I assume same applies to xpress?
+chungmok.: Same to xpress.
+
+========================================
+
+=== Channel: Question on the Orientation IDs in the input JSON ===
+jinbostar: I have a question regarding the orientation IDs in the input JSON.
+
+For a given block, are the orientation IDs (`"orientation"`) guaranteed to be ranged from `0` to `O_i - 1`, where `O_i` is the length of the `"shape"` array?
+chungmok.: Not really. Because the orientation IDs are provided explicitly, we recommend that you do not assume anything beyond what is provided. For example, there might be missing orientation IDs for some reason.
+jinbostar: Thank you
+
+========================================
+
+=== Channel: Question regarding commercial and open-source solvers. ===
+shari_new: I found that only Gurobi and FICO are the commercial solvers allowed. If we have license/access to other solvers - is there any chance we are allowed to use them? Should we ask the organizers before using them? 
+And of-course, are other open-source(free) solvers allowed - I am guessing they are and we just need to inform you beforehand so that it is available in the server?
+
+Thanks
+chungmok.: Yes, you are supposed to ask the organizers to use other solvers. However, it would be unlikely to add additional commercial solvers because they require licenses on the evaluation servers. On the other hand, open-source solvers can be added as long as they get along well with other packages and solvers. We will conduct internal testing to determine whether the requested solvers can be used.
+shari_new: Got it - Thanks
+soulslayer0101: Hi @Organizer_Chungmok , is there any way we could get licenses for these solvers (e.g. Gurobi) for the duration of the competition? Some participants aren't in academia, so the usual free academic licenses may be hard to obtain. Thanks!
+chungmok.: Please refer to #announce channel, where you can find a way to request the license.
+
+========================================
+
+=== Channel: Question regarding dashboard ===
+balo_60009: It says only 4 submissions from 4 teams. We have submitted our solution, the server accepted the zip file and I have not gotten any replies from the server.
+chungmok.: It will take time to solve all submissions in the queue. Your results will appear on the leaderboard once you receive the evaluation results email. Remember, you are not submitting solutions, but an algorithm, so it should be solved first.
+balo_60009: I only ask this since I see 6 problems have been solved. So the algorithm is given 6 problem instances at a time?
+chungmok.: Yes, the algorithm solves 6 hidden instances at the moment. The number of hidden instances to solve may vary in the future.
+
+========================================
+
+=== Channel: Question Regarding the Use of Gurobi and Other Optimization Solvers ===
+kiyeon_52902: I have a question regarding the problem-solving process.
+
+Is it required or expected to use an optimization solver such as Gurobi when solving the problem? Additionally, if a solution is developed without relying on a solver, would there be any additional consideration or bonus points given for that approach?
+globaloptima.: 1. That is not required or expected. 2. No bonus for not using them.
+chungmok.: Nothing is required as long as the algorithm runs correctly inside the evaluation server. Read the official problem statement for ranking and scoring methods.
+
+========================================
+
+=== Channel: Script Libraries ===
+nebu6928: Hello, we want to use a java library (or any other language) for our algorithm via a python wrapper, is it possible to use it in our submissions ?
+chungmok.: Yes, it is. We will update the problem statement to specify the Java version you can use.
+
+========================================
+
+=== Channel: Submission of Algorithm: Registration Extension to 12th of June ===
+tobimichigan_04517: Please, how do we submit? I noticed the registration was extended to 12th of June 2026 but no link for formal submission till 12th of June, 2026.  Any valid pointers?
+buhbeef: Correct me if im wrong but I think you just email your submission to them and they will open a leaderboard on june15
+globaloptima.: Please please, read the official document and the q&a threads.
+tobimichigan_04517: Thanks for the update Sir! I was too engrossed with the Algorithm. I just printed the 14 page official document.
+
+========================================
+
+=== Channel: Submission received, but team not on leaderboard after 12+ hours: Team ShipShape ===
+ujwal240: Hi, 
+
+we submitted our algorithm code and its been around today (Team ShipShape,) 
+but our team name still doesn't appear on the leaderboard after 12+ hours. 
+Could you confirm whether our submission was received and is being evaluated? 
+Thank you!
+
+========================================
+
+=== Channel: Submission Result Timing Inquery ===
+jy._.1107: 안녕하세요. 제출 메일 발송 후, 보통 몇 분 정도 뒤에 결과를 확인할 수 있을까요?
+chungmok.: It is hard to guess because it depends on how many submissions are already in the queue.
+
+========================================
+
+=== Channel: Team Formation ===
+shari_new: Suppose we decide to form a team of 2 members and we officially register on the platform. But then later on perhaps before the preliminary round ends we decide to add one other team member - can we write an email and perhaps add them?
+Like ofcourse, the official team registration has to be done within the deadline which ends in 10 days or so, but say if we would like to add a member after the deadline -can we add them?
+chungmok.: We strongly recommend to add all potential team members before the end of the registration period. We cannot guarantee any modifications on the team members after beginning of the completion.
+
+========================================
+
+=== Channel: Team members to attend final stage in Korea? ===
+imangali_qant: Hello,  on the website it is written that anyone can participate in the competition: "• Open to anyone worldwide - students, professionals, and enthusiasts interested in optimization". However, I was wondering if all of the team members are required to be physically present in the final stage of the competition? Right now, 2 of our team members are residing in Korea, while our 3rd member is in Kyrgyzstan. Wouldn't this be a problem? Thank you!
+ckang_ssu: Finalist Presentation — Attendance Policy
+As stated in the competition guidelines, all finalist teams are required to deliver a presentation before the organizing committee as part of the final evaluation. Attendance by the entire team is not required. However, at least one team member must attend the session in person to present the team's approach and respond to questions from the committee.
+This in-person requirement is intended to ensure the integrity of the competition by verifying authorship and the team's understanding of their submitted work.
+imangali_qant: Thank you for clarification!
+santanu_banerjee: Is there any possibility of online presentation?
+
+I just completed my Master's from IIT Kharagpur, India and will be able to travel and present physically only with travel grants support
+chungmok.: The principal is to present your work in person. We do not consider providing travel expenses at the moment. Note that the final presentation will be required only for the selected finalists with guaranteed award money, which can be used as travel expenses. Should the presentation policy changes, you will be notified by announcement.
+phtg2026: All finalist teams are required to deliver a presentation before the organizing committee as part of the final evaluation. Must the presentation be delivered in English or Korean?
+ckang_ssu: As this is a global competition, we strongly encourage teams to deliver their presentations in English.
+
+========================================
+
+=== Channel: Temporal Bay Constraints ===
+lh8922: Hello, and thank you for creating this great and interesting challenge. I've read through the problem statement and would like to ask how to interpret the following statement from section 1.3:
+
+`Nonetheless, we assume that **all** EXIT operations must be done before **any** ENTRY operations.`
+
+Since it appears in section 1.3, I assume this holds per bay. Consequently, it would be impossible to start any ENTRY into a bay given that the bays are initially empty. I therefore assume the rule should only apply after the first batch of entries. However, even with this assumption, I'd be very grateful if you could clarify why a bay must be locked until every block has been processed, so that all blocks are removed at once before any new block is added. It would also mean we could remove all blocks and then put back only the ones we'd like to keep longer, which is probably not what the constraint represents.
+chungmok.: That requirement concerns multiple operations on the same day. Try the algorithm tester with the baseline algorithm. You will understand what it means.
+lh8922: Thank you for the quick response and clarification. I've examined the tester app, really a good one. I could confirm that my assumption holds, a bay is locked until all blocks from one day have been removed. Only then one or more new blocks can enter within one day. Then the bay is locked again. Does this represent some kind of warehousing process, as it seems not efficient to lock a large bay until every block from a single batch has been processed, possibly taking  several days, while another block might be released and could already be placed into the bay. 🤔
+seulgi_ogc: The constraint applies only to operations on the same "day". For example, if on a given day you would like to perform one EXIT operation and two ENTRY operations, it means that the EXIT operation must be performed first, followed by the two ENTRY operations. Because an EXIT operation creates additional space in the bay, so there is no reason to perform an ENTRY operation before the EXIT operations for that day. Therefore, the constraint does not mean that a bay must remain "locked" until all blocks in the bay removed. The constraint simply specifies the order of operations within a given "day": all EXIT operations for that day must be done before any ENTRY operations.
+lh8922: Now I understand, thank you. So the constraint holds for the set of allocated operations per bay per day. I'm happy about the clarification, thanks once again.
+
+========================================
+
+=== Channel: The leaderboard will always tell us our rank bracket based on our best submission so far right? ===
+soulslayer0101: The leaderboard will always tell us our rank bracket based on our best submission so far and not just our latest submission right?
+chungmok.: The leaderboard is always based on your latest submission.
+soulslayer0101: Thanks for the clarification. I'd like to request to reconsider using the latest submission for leaderboard scoring rather than each team's best submission.
+
+There are a couple of reasons why:
+
+1. **It makes it difficult to evaluate our own progress.** If a stronger submission is followed by a weaker one, the weaker result effectively replaces the better one. Given that leaderboard updates are only published hourly, it's often hard to immediately detect when this has happened, making it challenging to understand which of our approaches is actually performing best.
+
+2. **It creates uncertainty around the leaderboard itself.** A team's ranking can change even when nobody has improved their solution, simply because other teams have submitted weaker versions more recently. As a result, the leaderboard can end up reflecting the timing of submissions rather than the quality of each team's strongest work.
+
+Could you also clarify how the final rankings will be determined? Will they be based on a final evaluation of all submissions, or is it the responsibility of each team to ensure that their best-performing solution is the last one submitted? The latter would be particularly challenging, as it would require teams to accurately predict which version is their strongest before the competition concludes.
+
+Using each team's best submission for ranking would provide a more stable and transparent view of the competition and also let teams focus on the things that really matter. It would also encourage experimentation and iteration without the risk of unintentionally harming a team's standing. If there is a specific reason the competition is structured around the latest submission, I would genuinely appreciate understanding the rationale. However, from a participant's perspective, ranking by best submission seems both fairer and more reflective of actual performance.
+
+Thank you for considering this feedback. I look forward to hearing your thoughts.
+chungmok.: It is hard to determine which is the team’s best submission because the scores are based on relative performance to other teams submissions. Your score can vary even if you haven’t submitted more submissions when other teams’ latest submissions change.
+soulslayer0101: I understand the difficulty, given the scoring mechanism, tracking a single "best submission" might be tricky without being computationally expensive. 
+I'm still curious, though, about how we might at least tell which of our own solutions is stronger.
+Could I offer two suggestions?
+1) Could we get the problem-by-problem objective values for our algorithm's runs on the test set? Even just that would let us compare two of our own submissions against each other directly, since the objective value of a solution doesn't depend on other teams.
+2) For the final standings, could you take all of a team's submissions into account rather than only the latest one? With the 12-hour cooldown already limiting submission volume, I'd hope this stays computationally feasible.
+chungmok.: 1) The evaluation will reply to the email used to submit the algorithm with objective values (if feasible) for hidden problems when the evaluation finishes. So, you will know how each submission performs for the hidden instances. 2) Every team should have an equal chance to compete. We don't want to punish teams with fewer submissions.
+soulslayer0101: And just wanted to confirm that the final selection will happen based on the “latest” submission right? 
+So it is very important that every team has to make sure their last submission is their “best”
+seulgi_ogc: Yes. The final selection will be based on each team's last submission. So its important for each team to submit the version they want evaluated.
+sjurfilip: hello! I have submitted a proposal to submission@optichallenge.com, with a .zip attached, but have not recieved a reply. Have I done something wrong?
+_lhyunn_: If you check out this link, it should have the information you need: https://discord.com/channels/1494471373945438288/1513394263637889134
+sjurfilip: Hi thank you for your reply. It is unfortunately still not clear to me. I understand that we need to wait for the email for evaluation results. The evaluation results are only distributed via email, and will be available as a dedicated webpage once the preliminary stage starts.  This is what is said in the problem statement: 
+
+"*Submitted algorithms are run on hidden problems, and results are aggregated hourly. At each aggregation point, a leaderboard is generated from algorithms that produced results on all problems and is then published on the website. We note that the “submission time” may diﬀer from the “algorithm execution complete time” because the evaluation server maintains a queue of submissions, which are processed on a first-come, first-served basis. The teams will receive reply emails from the submission system once the algorithm has finished executing."*
+
+I have waited around 18 hours and is therefore why I am asking if something is wrong. For example - if the .zip file returns an infeasible solution, will I get a reply with infeasible? Or will there be no reply?
+_lhyunn_: It seems the evaluation server isn't active yet since it's still the registration period. The preliminaries start next week.
+sjurfilip: Ah, so there is currently no way to benchmark our results with other teams?
+_lhyunn_: Yeah... probably. That's how I understand it, at least
+chungmok.: The evaluation system will begin accepting submissions once the preliminary stage begins on June 15, 14:00 KST. @Sjur You will have plenty of time to compete with other teams after that!
+
+========================================
+
+=== Channel: Tier 관련 질문 드립니다. ===
+kib_eom: Tier 1,2는 Tier가 높은 순으로 좋은 건가요? 혹시 홈페이지 상으로는 같은 Tier 안에서 등수를 확인하기 어려운데 따로 안내해줄 계획은 없는지 궁금합니다. 감사합니다!
+ckang_ssu: Tier 1 includes the top 10 teams, Tier 2 includes the top 20 teams, and so on. Rankings within each tier are intentionally hidden to encourage competition!
+kib_eom: 감사합니다!
+random123_: Will all of the teams who submitted be shown on the leaderboard or only some no. of the top teams?
+chungmok.: All teams that have submitted at least once.
+random123_: Oh k thanks
+
+========================================
+
+=== Channel: Time limit question ===
+balo_60009: The time limit for each problem is given as an input to our code correct? It is not "hidden" to the code while it runs on the server.
+chungmok.: Of course, it is given as a parameter `timelimit` of function `algorithm(prob_info , timelimit)`
+balo_60009: Prefect, thank you. Just wanst sure I was understanding the hidden time limit part correctly.
+
+========================================
+
+=== Channel: Training instance represents evaluation problem sizes? ===
+abhi_ramesh: Hi Organizers, I'm Abhi. 
+
+Are the training instances provided representative of the real problem sizes that will be used to evaluate? I'm asking this specifically as I'm looking at cuts and other heurisitics that are problem size dependent. Thank you!
+lei072370: Some people has already asked this question,check it
+abhi_ramesh: Thanks - just saw it.
+
+========================================
+
+=== Channel: Two quick questions ===
+anony4185: 1. Is the evaluation checker already updated with the June 2 same-day operation-order fix?
+
+2. Are OR-Tools CP-SAT and Shapely accepted in the final environment, or should we request explicit package approval?
+chungmok.: 1. Yes. 2. Check the ogc2026 conda environment provided with the baseline code for packages available.
+chungmok.: [Attachment: ogc2026_env.yml]
+
+========================================
+
+=== Channel: Updating the affiliations of my team ===
+erdadde.: Hi,
+
+I registered my team on the 5th of June. I received an email from the organizers requiring that we update our affiliations. 
+
+I asked for more information regarding this and regarding the procedure to update the affiliations immediately on the 5th of June. I only got the response back 10 minutes ago, with no info on the procedure to follow to update those. How can I do it?
+
+Thank you
+ckang_ssu: You can send your information to register@optichallenge.com.
+
+========================================
+
+=== Channel: was wondering where can i send over my solution and how ===
+dyx6088: was wondering where can i send over my solution and how
+dyx6088: nvm its mentioned in the problem statement
+
+========================================
+
+=== Channel: What is the last date of Algorithm Submission ===
+krixna_01: The registration window has been extended on the platform, but I have a doubt regarding the submission deadline. Do I need to submit my solution today by 12 June, or will the submission phase run from 15 June to 28 July?
+chungmok.: As mentioned several times in response to other questions, the submission period will run from 15 June to 28 July.
+
+========================================
+
+=== Channel: Where and how to submit ===
+balo_60009: Hello,
+This might be a silly question but I have looked throught he problem statement file and have not found the email and format for submission. Do I just call it myalgorithm or is there something specific with the team name. Can any team member submit to the server?
+chungmok.: Read sections 3 and 4 in the problem statement. In short, you are supposed to send an email to submission@optichallenge,com using the registration email with the algorithm zip file attached.
+balo_60009: Thank you
+
+========================================
+
+=== Channel: Where to submit the solution? ===
+astar313: I have two questions:
+1) Where to submit the code
+2) What all needs to be submitted apart from code zip file
+globaloptima.: Please, take a look at the official document.
+astar313: oh the problem statement file right got it.
+astar313: thanks
+astar313: Hi Admin, I submitted my code on the given email submission@optichallenge.com. How can I check the leaderboard or the evaluation results if my code is properly submitted (passed/failed). Will I get an email? I am planning to submit multiple versions so asking if my new submission scores are improved, how will I be able to cross check the same.
+globaloptima.: https://discord.com/channels/1494471373945438288/1512070223946059926/1512215898868682873
+astar313: ok noted so I will wait for the email for evaluation results.
+astar313: thanks
+globaloptima.: https://discord.com/channels/1494471373945438288/1513255416316821566/1513363358999380079
+globaloptima.: Please, check the schedule and Q&A threads.
+renjun_03395: Is there a dedicated webpage for the real-time leaderboard? Or do we only receive the current leaderboard results via email after each submission?
+globaloptima.: yes. you can see that on the official webpage once the preliminary stage starts.
+
+========================================
+
+=== Channel: 등록 중복 ===
+seungmin_54921: 안녕하세요! 참가팀 등록을 했는데 2번 해서 중복으로 인정된것 같아서 문의 드립니다 확인 부탁드려요
+ckang_ssu: If you enter the registration page with the same team email, the system will just update your information without duplication. 
+Note that you will receive confirmation email at every update.
+seungmin_54921: than, I don't concern about registiration?
+ckang_ssu: No worries!
+
+========================================
+
+=== Channel: 등록시에 한국어 팀명도 가능한가요? ===
+nairi3577: 이번 대회가 글로벌하게 진행되는것으로 확인해서 혹시 한국어를 어느정도로 사용하면 될지 궁금합니다. (Ex 팀명, 발표시에)
+globaloptima.: Korean team names are completely fine, as many teams have already registered in Korean. However, we generally recommend using English for official display purposes. Regarding the presentation, the official language for the final presentation will be announced later.
+
+========================================
+
+=== Channel: 비-Python 실행파일에서 Gurobi 사용 관련 문의 ===
+p51lee: 제출한 C++ Rust 등의 비-Python 실행파일이 서버에 설치된 Gurobi 공유 라이브러리(libgurobi130.so)를 동적으로 링크하여 사용하는 것이 가능한지 궁금합니다.
+
+문서에는 gurobipy 13.0.2가 설치되어 있다고 되어 있는데, 비-Python 실행파일도 서버에 설치된 Gurobi 런타임을 사용할 수 있다고 가정해도 될까요?
+chungmok.: Yes you can. Make sure your compiled code be linked with exactly the same version of gurobi runtime that is 13.0.2.
+
+========================================
+
+=== Channel: 연습문제 Set2 관련 질문 ===
+_lhyunn_: 새로 업로드 해 주신 연습문제(Set 2)를 보니 문제의 성격이 좀 달라진 것 같습니다. (산업공학회에서 문제설명 당시 인스턴스들을 미리 만들어놓고 추출하셨다고 한 이야기를 들은 기억이 있습니다!) 
+
+앞으로도 추가될 연습문제 or 예선 이후의 본선에서 바뀔 가능성이 있다고 봐야 할까요?
+seulgi_ogc: Yes. The future instances may have different characteristics.
+
+========================================
+
+=== Channel: 연습문제 관련 ===
+kib_eom: 안녕하세요. 혹시 연습 문제는 언제쯤 공개가 될 예정인가요?
+chungmok.: The training problem instances will be available by the end of this week!
+
+========================================
+
+=== Channel: 예선 진행 방식과 팀 결성 관련하여 질문드립니다. ===
+goyeonjun_19825: 안녕하세요. 예선 진행 방식과 팀 구성 관련하여 문의드립니다.
+
+예선 진행 과정에서 팀별로 하루에 과제 수행 결과를 업로드할 수 있는 횟수에 제한이 있는지 궁금합니다. 또한, 팀 구성 인원 수에 따라 업로드 가능 횟수에 차등이 있는지도 함께 문의드립니다.
+
+추가로, 예선과 결선에서의 팀 구성은 동일하게 유지되어야 하는지, 혹은 단계별로 팀원 변경이 가능한지도 궁금합니다.
+
+감사합니다.
+globaloptima.: problem statement 에 제출요령이 기재되어 있습니다. cooldown time, 즉 연속제출 간격이 있습니다. 팀원수에 관계 없구요. 그리고 예선, 결선 팀은 동일해야 합니다. 즉, 처음 등록한 팀이 끝까지 가는 것입니다.
+goyeonjun_19825: 답변 감사합니다!!
+
+========================================
+
+=== Channel: 예선진행방식은 어떻게 되는 건지 궁금합니다. ===
+rianyang_: 6/15부터 매일매일 업데이트나 수행해야하는 과제가 있는 건가요? 아니면 6/15~7/28 이내에만 주어지는 과제를 수행하면 되는 건가요?
+ckang_ssu: There’s no daily mission. You can upload your solution algorithm anytime during the competition.
+
+========================================
+
+=== Channel: 이전 대회 소스코드는 어디서 볼 수 있나요? ===
+dondondon0222: 이전 대회 소스코드는 어디서 볼 수 있나요?
+ckang_ssu: Here are the past challenge archives. 
+https://ogchallenge.github.io/ogc/
+
+========================================
+
+=== Channel: 재참여 관련 질문 ===
+ijiu_56420: 혹시 이번 대회에 참여하고 다음번에 열리는 대회에 한 번 더 참여 가능한가요? 대회 참여 횟수에 제한이 있을까요?
+jrm.lee: hello, there’s no limit on the number of entries. Thank you
+
+========================================
+
+=== Channel: 제출 메일을 보냈는데 확인을 안합니다. ===
+seungmin_54921: 제출메일을 보냈으나, 운영진에서 수신확인을 안합니다. 확인 부탁드립니다.
+chungmok.: The submission system runs automatically, so there is no "운영진" to read emails and give a read receipt. You should receive reply emails from the system stating whether your submission is accepted or rejected. Read the problem statement Section 3.1 for details.
+seungmin_54921: 3.1 바탕으로 제출됐으면 ok, 거절됐다면 사유와 함께 답장을 준다고 하는데, 답장도 안 왔습니다.
+chungmok.: Team name? Email address?
+ckang_ssu: No, that address is not the team email for CSI. Please check. Team email was used for logging into the registration system.
+chungmok.: You are supposed to send emails from hsm5839@gmail.com. Please read the official document and Q&A carefully.
+chungmok.: The system never received emails from kbhetrr@gmail.com. Check the sent box in your email account.
+kbhetrr: 다시 메일을 발송하니 접수되는군요. 감사합니다.
+혹시 메일 본문이나 메일 제목 / 압축파일 명에 제한이 있거나 금칙어 등이 있는 건가요?
+chungmok.: There is no such thing, as far as we are aware. However, it is each team's responsibility to make sure the submission email is delivered correctly. We cannot do anything if the system does not receive the emails.
+
+========================================
+
+=== Channel: 제출 인스턴스 ===
+noujin0604: 제출환경의 인스턴스의 수는 비공개인가요 ?
+chungmok.: Yes, but you will know once you successfully submit an algorithm. The evaluation system will reply you with each problem’s objective value, which also lets you know how many hidden instances you have to solve.
+
+========================================
+
+=== Channel: 참가 신청 문의 ===
+seohee_36943: 안녕하세요, 다름이 아니라 신청 기간에 맞게 팀 등록 완료하였는데 등록이 제대로 되었는지 확인할 수 있는 방법이 있을지 궁금합니다. 감사합니다.
+chungmok.: 등록 시 사용한 이메일이 뭔가요?
+ckang_ssu: You should have received the confirmation email. Check the spam or junk folder.
+seohee_36943: lxxsxoh@gmail.com 입니다
+globaloptima.: You should have received the confirmation email. If not, your registration has not been completed.
+ckang_ssu: 해당 이메일은 등록되어 있지 않습니다. 등록을 완료하지 않은 것으로 보입니다. 등록 완료시 완료 메일이 발송되었다고 안내됩니다. 
+안타깝지만 등록기간이 종료되어 추가 등록은 어렵습니다.
+seohee_36943: 네 답장주셔서 감사합니다 🙂
+
+========================================
+
+=== Channel: 참가 신청 문의 ===
+heojinhyeog7817: 안녕하세요,
+신청 기간에 맞게 팀 등록 완료하였는데 참여 확정 메일을 받지 못해 등록 여부 확인을 부탁드리기 위해 문의 드립니다.
+팀 명은 OPTLSL로 신청하였으며, 대표 메일은 jheo.ms@kau.kr입니다. 감사합니다.
+ckang_ssu: jheo.ms@kau.kr로 등록되어 있습니다.
+heojinhyeog7817: 등록 확정 메일이 spam, junk를 확인해도 없어서,,
+등록 메일 수신여부와 상관없이 진행하면 되는걸까요 ?
+ckang_ssu: 네 등록내역에서 확인되므로 제출 진행하시면 됩니다.
+heojinhyeog7817: 답변 감사드립니다 🙂
+
+========================================
+
+=== Channel: 참가 신청 및 팀 생성 ===
+goyeonjun_19825: 안녕하세요 어제 참가 신청 및 팀원 등록을 완료하였습니다.
+다름이 아니라, member를 적는 칸에 저 스스로를 적지 않고 나머지 2명의 다른 팀원의 정보만 기입하였는데 괜찮은지 궁금합니다. 감사합니다.
+ckang_ssu: 팀장을 포함하여 팀원 전체의 정보를 입력해야 합니다. 팀대표 메일로 다시 로그인 하셔서 입력 바랍니다.
+goyeonjun_19825: 넵 수정하였습니다. 감사합니다.
+
+========================================
+
+=== Channel: 팀 결성 관련 질문 ===
+iljjiggisang_55472: 1인으로 참가 신청을 하고 이후 팀원을 추가할 수 있나요? 신청 페이지에서 한번 신청하면 확정되는 것인가요?
+ckang_ssu: You can add or remove team members during the registration period, through the registration system. Please try! 
+But, after the registration closes, please mind that you can never change the team members.
+
+========================================
+
+=== Channel: 팀원 수정 문의 ===
+ckang_ssu: As officially announced, team information, including team members, cannot be modified after the registration period has closed.
+
+========================================

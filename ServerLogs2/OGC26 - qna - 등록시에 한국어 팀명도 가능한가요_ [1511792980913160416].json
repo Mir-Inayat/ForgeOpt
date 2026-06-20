@@ -1,0 +1,102 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1511792980913160416",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "등록시에 한국어 팀명도 가능한가요?",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:42:02.4060746+05:30",
+  "messages": [
+    {
+      "id": "1511792980913160416",
+      "type": "Default",
+      "timestamp": "2026-06-03T23:35:34.405+05:30",
+      "timestampEdited": "2026-06-03T23:36:15.026+05:30",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "이번 대회가 글로벌하게 진행되는것으로 확인해서 혹시 한국어를 어느정도로 사용하면 될지 궁금합니다. (Ex 팀명, 발표시에)",
+      "author": {
+        "id": "442986411919147008",
+        "name": "nairi3577",
+        "discriminator": "0000",
+        "nickname": "Jongmin",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1511794861735673979",
+      "type": "Default",
+      "timestamp": "2026-06-03T23:43:02.828+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Korean team names are completely fine, as many teams have already registered in Korean. However, we generally recommend using English for official display purposes. Regarding the presentation, the official language for the final presentation will be announced later.",
+      "author": {
+        "id": "1494869311196631061",
+        "name": "globaloptima.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chair",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "❤️",
+            "code": "heart",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2764.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "442986411919147008",
+              "name": "nairi3577",
+              "discriminator": "0000",
+              "nickname": "Jongmin",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 2
+}

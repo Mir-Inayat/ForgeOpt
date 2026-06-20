@@ -1,0 +1,80 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1509785514020966470",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "재참여 관련 질문",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:43:26.1196697+05:30",
+  "messages": [
+    {
+      "id": "1509785514020966470",
+      "type": "Default",
+      "timestamp": "2026-05-29T10:38:37.001+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "혹시 이번 대회에 참여하고 다음번에 열리는 대회에 한 번 더 참여 가능한가요? 대회 참여 횟수에 제한이 있을까요?",
+      "author": {
+        "id": "1509784639747784765",
+        "name": "ijiu_56420",
+        "discriminator": "0000",
+        "nickname": "이지우",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/2.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1509786066796941382",
+      "type": "Default",
+      "timestamp": "2026-05-29T10:40:48.793+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "hello, there’s no limit on the number of entries. Thank you",
+      "author": {
+        "id": "1503980591631040532",
+        "name": "jrm.lee",
+        "discriminator": "0000",
+        "nickname": "OGC2026 Organizer JERIMI",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 2
+}

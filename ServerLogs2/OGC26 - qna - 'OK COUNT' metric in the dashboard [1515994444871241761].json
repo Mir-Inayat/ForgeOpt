@@ -1,0 +1,129 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1515994444871241761",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "'OK COUNT' metric in the dashboard",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:38:56.4656654+05:30",
+  "messages": [
+    {
+      "id": "1515994444871241761",
+      "type": "Default",
+      "timestamp": "2026-06-15T13:50:41.472+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Could you please clarify what that number means?",
+      "author": {
+        "id": "591693664183386121",
+        "name": "imangali_qant",
+        "discriminator": "0000",
+        "nickname": "Arseniy",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/591693664183386121/9778a33fd8510bf37d7b351369d19251.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1515994624148111371",
+      "type": "Default",
+      "timestamp": "2026-06-15T13:51:24.215+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "It is the number of feasible solutions for the problem instance.",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1515994949466722395",
+      "type": "Reply",
+      "timestamp": "2026-06-15T13:52:41.777+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "thank you!",
+      "author": {
+        "id": "591693664183386121",
+        "name": "imangali_qant",
+        "discriminator": "0000",
+        "nickname": "Arseniy",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/591693664183386121/9778a33fd8510bf37d7b351369d19251.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1487692375089483797",
+          "name": "chungmok.",
+          "discriminator": "0000",
+          "nickname": "Organizer_Chungmok",
+          "color": null,
+          "isBot": false,
+          "roles": [
+            {
+              "id": "1494871044199026888",
+              "name": "organizer",
+              "color": null,
+              "position": 1
+            }
+          ],
+          "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1515994624148111371",
+        "channelId": "1515994444871241761",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 3
+}

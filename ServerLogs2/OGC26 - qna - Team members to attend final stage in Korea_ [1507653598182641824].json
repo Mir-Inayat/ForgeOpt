@@ -1,0 +1,330 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1507653598182641824",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "Team members to attend final stage in Korea?",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:43:16.2266339+05:30",
+  "messages": [
+    {
+      "id": "1507653598182641824",
+      "type": "Default",
+      "timestamp": "2026-05-23T13:27:08.656+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Hello,  on the website it is written that anyone can participate in the competition: \"• Open to anyone worldwide - students, professionals, and enthusiasts interested in optimization\". However, I was wondering if all of the team members are required to be physically present in the final stage of the competition? Right now, 2 of our team members are residing in Korea, while our 3rd member is in Kyrgyzstan. Wouldn't this be a problem? Thank you!",
+      "author": {
+        "id": "591693664183386121",
+        "name": "imangali_qant",
+        "discriminator": "0000",
+        "nickname": "Arseniy",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/591693664183386121/9778a33fd8510bf37d7b351369d19251.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1507737121455214773",
+      "type": "Default",
+      "timestamp": "2026-05-23T18:59:02.156+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Finalist Presentation — Attendance Policy\nAs stated in the competition guidelines, all finalist teams are required to deliver a presentation before the organizing committee as part of the final evaluation. Attendance by the entire team is not required. However, at least one team member must attend the session in person to present the team's approach and respond to questions from the committee.\nThis in-person requirement is intended to ensure the integrity of the competition by verifying authorship and the team's understanding of their submitted work.",
+      "author": {
+        "id": "1487685303073378505",
+        "name": "ckang_ssu",
+        "discriminator": "0000",
+        "nickname": "Organizer_CK",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4D\uD83C\uDFFB",
+            "code": "thumbsup_tone1",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f44d-1f3fb.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "591693664183386121",
+              "name": "imangali_qant",
+              "discriminator": "0000",
+              "nickname": "Arseniy",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/591693664183386121/9778a33fd8510bf37d7b351369d19251.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1507737341278683288",
+      "type": "Reply",
+      "timestamp": "2026-05-23T18:59:54.566+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Thank you for clarification!",
+      "author": {
+        "id": "591693664183386121",
+        "name": "imangali_qant",
+        "discriminator": "0000",
+        "nickname": "Arseniy",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/591693664183386121/9778a33fd8510bf37d7b351369d19251.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1487685303073378505",
+          "name": "ckang_ssu",
+          "discriminator": "0000",
+          "nickname": "Organizer_CK",
+          "color": null,
+          "isBot": false,
+          "roles": [
+            {
+              "id": "1494871044199026888",
+              "name": "organizer",
+              "color": null,
+              "position": 1
+            }
+          ],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1507737121455214773",
+        "channelId": "1507653598182641824",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1509190248666501231",
+      "type": "Reply",
+      "timestamp": "2026-05-27T19:13:14.681+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Is there any possibility of online presentation?\n\nI just completed my Master's from IIT Kharagpur, India and will be able to travel and present physically only with travel grants support",
+      "author": {
+        "id": "838373749869772800",
+        "name": "santanu_banerjee",
+        "discriminator": "0000",
+        "nickname": "Santanu Banerjee",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/838373749869772800/977a7471a1d9c47f5366997a8a159ef5.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1487685303073378505",
+          "name": "ckang_ssu",
+          "discriminator": "0000",
+          "nickname": "Organizer_CK",
+          "color": null,
+          "isBot": false,
+          "roles": [
+            {
+              "id": "1494871044199026888",
+              "name": "organizer",
+              "color": null,
+              "position": 1
+            }
+          ],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1507737121455214773",
+        "channelId": "1507653598182641824",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1509319171845132459",
+      "type": "Default",
+      "timestamp": "2026-05-28T03:45:32.362+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "The principal is to present your work in person. We do not consider providing travel expenses at the moment. Note that the final presentation will be required only for the selected finalists with guaranteed award money, which can be used as travel expenses. Should the presentation policy changes, you will be notified by announcement.",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1509877163820712097",
+      "type": "Reply",
+      "timestamp": "2026-05-29T16:42:48.016+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "All finalist teams are required to deliver a presentation before the organizing committee as part of the final evaluation. Must the presentation be delivered in English or Korean?",
+      "author": {
+        "id": "1509863111123800185",
+        "name": "phtg2026",
+        "discriminator": "0000",
+        "nickname": "phtg",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1487685303073378505",
+          "name": "ckang_ssu",
+          "discriminator": "0000",
+          "nickname": "Organizer_CK",
+          "color": null,
+          "isBot": false,
+          "roles": [
+            {
+              "id": "1494871044199026888",
+              "name": "organizer",
+              "color": null,
+              "position": 1
+            }
+          ],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1507737121455214773",
+        "channelId": "1507653598182641824",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1510288427416027398",
+      "type": "Reply",
+      "timestamp": "2026-05-30T19:57:00.898+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "As this is a global competition, we strongly encourage teams to deliver their presentations in English.",
+      "author": {
+        "id": "1487685303073378505",
+        "name": "ckang_ssu",
+        "discriminator": "0000",
+        "nickname": "Organizer_CK",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1509863111123800185",
+          "name": "phtg2026",
+          "discriminator": "0000",
+          "nickname": "phtg",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1509877163820712097",
+        "channelId": "1507653598182641824",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 7
+}

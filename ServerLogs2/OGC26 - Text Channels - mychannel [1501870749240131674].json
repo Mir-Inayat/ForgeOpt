@@ -1,0 +1,22 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1501870749240131674",
+    "type": "GuildTextChat",
+    "categoryId": "1494471373945438289",
+    "category": "Text Channels",
+    "name": "mychannel",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:37:42.4395544+05:30",
+  "messages": [],
+  "messageCount": 0
+}

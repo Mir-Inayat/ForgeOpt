@@ -1,0 +1,102 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1515952504775639110",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "Submission Result Timing Inquery",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:39:08.7717372+05:30",
+  "messages": [
+    {
+      "id": "1515952504775639110",
+      "type": "Default",
+      "timestamp": "2026-06-15T11:04:02.174+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "안녕하세요. 제출 메일 발송 후, 보통 몇 분 정도 뒤에 결과를 확인할 수 있을까요?",
+      "author": {
+        "id": "580667331714351105",
+        "name": "jy._.1107",
+        "discriminator": "0000",
+        "nickname": "최재영",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/0.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "➕",
+            "code": "heavy_plus_sign",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2795.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "689887727356739693",
+              "name": "soulslayer0101",
+              "discriminator": "0000",
+              "nickname": "Chirag",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/689887727356739693/33e7d42b36e5d3158aaf8487965e0523.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1515955705784438887",
+      "type": "Default",
+      "timestamp": "2026-06-15T11:16:45.354+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "It is hard to guess because it depends on how many submissions are already in the queue.",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 2
+}

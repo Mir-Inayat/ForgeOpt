@@ -1,0 +1,102 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1511320118800683048",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "비-Python 실행파일에서 Gurobi 사용 관련 문의",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-05T12:09:17.6590222+05:30",
+  "messages": [
+    {
+      "id": "1511320118800683048",
+      "type": "Default",
+      "timestamp": "2026-06-02T16:16:35.292+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "제출한 C++ Rust 등의 비-Python 실행파일이 서버에 설치된 Gurobi 공유 라이브러리(libgurobi130.so)를 동적으로 링크하여 사용하는 것이 가능한지 궁금합니다.\n\n문서에는 gurobipy 13.0.2가 설치되어 있다고 되어 있는데, 비-Python 실행파일도 서버에 설치된 Gurobi 런타임을 사용할 수 있다고 가정해도 될까요?",
+      "author": {
+        "id": "398831300548755476",
+        "name": "p51lee",
+        "discriminator": "0000",
+        "nickname": "Kanguk Lee",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/398831300548755476/849498082f4c6358d723baaea1e56daf.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "❤️",
+            "code": "heart",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2764.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "1275569154379878553",
+              "name": "balo_60009",
+              "discriminator": "0000",
+              "nickname": "Balo",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1511325932890230876",
+      "type": "Default",
+      "timestamp": "2026-06-02T16:39:41.479+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Yes you can. Make sure your compiled code be linked with exactly the same version of gurobi runtime that is 13.0.2.",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 2
+}

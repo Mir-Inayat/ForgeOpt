@@ -1,0 +1,129 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1515724572857471209",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "Question on the Orientation IDs in the input JSON",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:39:34.7448472+05:30",
+  "messages": [
+    {
+      "id": "1515724572857471209",
+      "type": "Default",
+      "timestamp": "2026-06-14T19:58:18.97+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "I have a question regarding the orientation IDs in the input JSON.\n\nFor a given block, are the orientation IDs (`\"orientation\"`) guaranteed to be ranged from `0` to `O_i - 1`, where `O_i` is the length of the `\"shape\"` array?",
+      "author": {
+        "id": "849282580599013399",
+        "name": "jinbostar",
+        "discriminator": "0000",
+        "nickname": "jinbo",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/0.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1515728434008162387",
+      "type": "Default",
+      "timestamp": "2026-06-14T20:13:39.54+05:30",
+      "timestampEdited": "2026-06-14T20:14:15.43+05:30",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Not really. Because the orientation IDs are provided explicitly, we recommend that you do not assume anything beyond what is provided. For example, there might be missing orientation IDs for some reason.",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1515898962559762573",
+      "type": "Reply",
+      "timestamp": "2026-06-15T07:31:16.715+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Thank you",
+      "author": {
+        "id": "849282580599013399",
+        "name": "jinbostar",
+        "discriminator": "0000",
+        "nickname": "jinbo",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/0.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1487692375089483797",
+          "name": "chungmok.",
+          "discriminator": "0000",
+          "nickname": "Organizer_Chungmok",
+          "color": null,
+          "isBot": false,
+          "roles": [
+            {
+              "id": "1494871044199026888",
+              "name": "organizer",
+              "color": null,
+              "position": 1
+            }
+          ],
+          "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1515728434008162387",
+        "channelId": "1515724572857471209",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 3
+}

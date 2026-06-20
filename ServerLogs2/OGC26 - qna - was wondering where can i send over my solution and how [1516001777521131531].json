@@ -1,0 +1,73 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1516001777521131531",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "was wondering where can i send over my solution and how",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:38:29.248017+05:30",
+  "messages": [
+    {
+      "id": "1516001777521131531",
+      "type": "Default",
+      "timestamp": "2026-06-15T14:19:49.712+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "was wondering where can i send over my solution and how",
+      "author": {
+        "id": "1045679137962070087",
+        "name": "dyx6088",
+        "discriminator": "0000",
+        "nickname": "dyx6088",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1045679137962070087/18033c054f2af85644b7633445ab94b7.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1516002199619113000",
+      "type": "Default",
+      "timestamp": "2026-06-15T14:21:30.348+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "nvm its mentioned in the problem statement",
+      "author": {
+        "id": "1045679137962070087",
+        "name": "dyx6088",
+        "discriminator": "0000",
+        "nickname": "dyx6088",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1045679137962070087/18033c054f2af85644b7633445ab94b7.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 2
+}

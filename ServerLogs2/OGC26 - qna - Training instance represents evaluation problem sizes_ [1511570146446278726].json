@@ -1,0 +1,129 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1511570146446278726",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "Training instance represents evaluation problem sizes?",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:42:13.2636486+05:30",
+  "messages": [
+    {
+      "id": "1511570146446278726",
+      "type": "Default",
+      "timestamp": "2026-06-03T08:50:06.528+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Hi Organizers, I'm Abhi. \n\nAre the training instances provided representative of the real problem sizes that will be used to evaluate? I'm asking this specifically as I'm looking at cuts and other heurisitics that are problem size dependent. Thank you!",
+      "author": {
+        "id": "829854955040014397",
+        "name": "abhi_ramesh",
+        "discriminator": "0000",
+        "nickname": "Abhi Ramesh",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1511570735166918859",
+      "type": "Default",
+      "timestamp": "2026-06-03T08:52:26.89+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Some people has already asked this question,check it",
+      "author": {
+        "id": "1508790258886639732",
+        "name": "lei072370",
+        "discriminator": "0000",
+        "nickname": "lei",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/0.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4D",
+            "code": "thumbsup",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f44d.svg"
+          },
+          "count": 2,
+          "users": [
+            {
+              "id": "829854955040014397",
+              "name": "abhi_ramesh",
+              "discriminator": "0000",
+              "nickname": "Abhi Ramesh",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+            },
+            {
+              "id": "1508790258886639732",
+              "name": "lei072370",
+              "discriminator": "0000",
+              "nickname": "lei",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/0.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1511570836447035404",
+      "type": "Default",
+      "timestamp": "2026-06-03T08:52:51.037+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Thanks - just saw it.",
+      "author": {
+        "id": "829854955040014397",
+        "name": "abhi_ramesh",
+        "discriminator": "0000",
+        "nickname": "Abhi Ramesh",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 3
+}

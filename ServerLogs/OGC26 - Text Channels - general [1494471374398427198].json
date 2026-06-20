@@ -1,0 +1,1373 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1494471374398427198",
+    "type": "GuildTextChat",
+    "categoryId": "1494471373945438289",
+    "category": "Text Channels",
+    "name": "general",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-05T12:08:04.8828585+05:30",
+  "messages": [
+    {
+      "id": "1494857352648720535",
+      "type": "GuildMemberJoin",
+      "timestamp": "2026-04-18T05:59:25.978+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Joined the server.",
+      "author": {
+        "id": "1487685303073378505",
+        "name": "ckang_ssu",
+        "discriminator": "0000",
+        "nickname": "Organizer_CK",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1494870107157954571",
+      "type": "GuildMemberJoin",
+      "timestamp": "2026-04-18T06:50:06.89+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Joined the server.",
+      "author": {
+        "id": "1494869311196631061",
+        "name": "globaloptima.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chair",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1494870312859468037",
+      "type": "Reply",
+      "timestamp": "2026-04-18T06:50:55.933+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [
+        {
+          "id": "819128604311027752",
+          "name": "Scream",
+          "format": "Lottie",
+          "sourceUrl": "https://cdn.discordapp.com/stickers/819128604311027752.json"
+        }
+      ],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1494869311196631061",
+          "name": "globaloptima.",
+          "discriminator": "0000",
+          "nickname": "Organizer_Chair",
+          "color": null,
+          "isBot": false,
+          "roles": [
+            {
+              "id": "1494871044199026888",
+              "name": "organizer",
+              "color": null,
+              "position": 1
+            }
+          ],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1494870107157954571",
+        "channelId": "1494471374398427198",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1494870320023081120",
+      "type": "Reply",
+      "timestamp": "2026-04-18T06:50:57.641+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [
+        {
+          "id": "751606379340365864",
+          "name": "Wave",
+          "format": "Lottie",
+          "sourceUrl": "https://cdn.discordapp.com/stickers/751606379340365864.json"
+        }
+      ],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1487685303073378505",
+          "name": "ckang_ssu",
+          "discriminator": "0000",
+          "nickname": "Organizer_CK",
+          "color": null,
+          "isBot": false,
+          "roles": [
+            {
+              "id": "1494871044199026888",
+              "name": "organizer",
+              "color": null,
+              "position": 1
+            }
+          ],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1494857352648720535",
+        "channelId": "1494471374398427198",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1494870507542282321",
+      "type": "Default",
+      "timestamp": "2026-04-18T06:51:42.349+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Hi!",
+      "author": {
+        "id": "1494869311196631061",
+        "name": "globaloptima.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chair",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1494871710095118377",
+      "type": "Default",
+      "timestamp": "2026-04-18T06:56:29.06+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "",
+      "author": {
+        "id": "1487685303073378505",
+        "name": "ckang_ssu",
+        "discriminator": "0000",
+        "nickname": "Organizer_CK",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [
+        {
+          "id": "796140656941989888",
+          "name": "Wink",
+          "format": "Lottie",
+          "sourceUrl": "https://cdn.discordapp.com/stickers/796140656941989888.json"
+        }
+      ],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1496066830836699250",
+      "type": "GuildMemberJoin",
+      "timestamp": "2026-04-21T14:05:28.049+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Joined the server.",
+      "author": {
+        "id": "1496065982114959361",
+        "name": "organizer_100",
+        "discriminator": "0000",
+        "nickname": "Organizer_100",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1496065982114959361/56e767b828cb3155d62fb44a5527e06a.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1497148404395016354",
+      "type": "GuildMemberJoin",
+      "timestamp": "2026-04-24T13:43:15.28+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Joined the server.",
+      "author": {
+        "id": "1497148204830163085",
+        "name": "wise_parrot_43452",
+        "discriminator": "0000",
+        "nickname": "MO솔루션팀_정연우팀장",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1503983831139618946",
+      "type": "GuildMemberJoin",
+      "timestamp": "2026-05-13T10:24:48.012+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Joined the server.",
+      "author": {
+        "id": "1503980591631040532",
+        "name": "jrm.lee",
+        "discriminator": "0000",
+        "nickname": "OGC2026 Organizer JERIMI",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1505850273422245978",
+      "type": "GuildMemberJoin",
+      "timestamp": "2026-05-18T14:01:22.529+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Joined the server.",
+      "author": {
+        "id": "611898488417943569",
+        "name": "banu2520",
+        "discriminator": "0000",
+        "nickname": "Banu",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1505878969117839402",
+      "type": "GuildMemberJoin",
+      "timestamp": "2026-05-18T15:55:24.116+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Joined the server.",
+      "author": {
+        "id": "946069968754208818",
+        "name": "kwonkm_",
+        "discriminator": "0000",
+        "nickname": "kwonkm",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/946069968754208818/95428c97d4381f35078b592993563fd1.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1505894062853455902",
+      "type": "GuildMemberJoin",
+      "timestamp": "2026-05-18T16:55:22.743+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Joined the server.",
+      "author": {
+        "id": "243764802185461761",
+        "name": "yongs_",
+        "discriminator": "0000",
+        "nickname": "YONGS",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/243764802185461761/98e9e9bc3d8c45296282db8825e00aed.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1506147389239726180",
+      "type": "GuildMemberJoin",
+      "timestamp": "2026-05-19T09:42:00.46+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Joined the server.",
+      "author": {
+        "id": "1506147158045360250",
+        "name": "tenacious_chipmunk_90175",
+        "discriminator": "0000",
+        "nickname": "mat",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1506163641089658980",
+      "type": "GuildMemberJoin",
+      "timestamp": "2026-05-19T10:46:35.203+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Joined the server.",
+      "author": {
+        "id": "379122163434782730",
+        "name": "byurureung",
+        "discriminator": "0000",
+        "nickname": "두토막눈썹참갯지렁이",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/379122163434782730/95d021b3597f5a5040d6430fb1abee76.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1506163767099260928",
+      "type": "GuildMemberJoin",
+      "timestamp": "2026-05-19T10:47:05.246+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Joined the server.",
+      "author": {
+        "id": "367592186092453891",
+        "name": "baeofthechoo",
+        "discriminator": "0000",
+        "nickname": "baechoo",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/367592186092453891/799ba0160c7081c96323a68fa9f9ec5d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1506163856907440198",
+      "type": "GuildMemberJoin",
+      "timestamp": "2026-05-19T10:47:26.658+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Joined the server.",
+      "author": {
+        "id": "1113099740050108446",
+        "name": "studynono",
+        "discriminator": "0000",
+        "nickname": "흰눈썹북방긴발톱할미새",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1113099740050108446/ae7aefc69a00ac9c57b99cb5c7a3865a.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1506199041699090492",
+      "type": "GuildMemberJoin",
+      "timestamp": "2026-05-19T13:07:15.366+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Joined the server.",
+      "author": {
+        "id": "414761844868120586",
+        "name": "multiplier__",
+        "discriminator": "0000",
+        "nickname": "GGGEO",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1506200212014760036",
+      "type": "Reply",
+      "timestamp": "2026-05-19T13:11:54.391+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "",
+      "author": {
+        "id": "414761844868120586",
+        "name": "multiplier__",
+        "discriminator": "0000",
+        "nickname": "GGGEO",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [
+        {
+          "id": "751606379340365864",
+          "name": "Wave",
+          "format": "Lottie",
+          "sourceUrl": "https://cdn.discordapp.com/stickers/751606379340365864.json"
+        }
+      ],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "414761844868120586",
+          "name": "multiplier__",
+          "discriminator": "0000",
+          "nickname": "GGGEO",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1506199041699090492",
+        "channelId": "1494471374398427198",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1506359247766814831",
+      "type": "GuildMemberJoin",
+      "timestamp": "2026-05-19T23:43:51.469+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Joined the server.",
+      "author": {
+        "id": "442986411919147008",
+        "name": "nairi3577",
+        "discriminator": "0000",
+        "nickname": "Jongmin",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1506365957910822982",
+      "type": "GuildMemberJoin",
+      "timestamp": "2026-05-20T00:10:31.292+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Joined the server.",
+      "author": {
+        "id": "1065226935350853702",
+        "name": "choiseoyeo",
+        "discriminator": "0000",
+        "nickname": "최서여",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1508658874687819829",
+      "type": "Default",
+      "timestamp": "2026-05-26T08:01:45.252+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Glad to be here",
+      "author": {
+        "id": "1318836720640196640",
+        "name": "yinka0437",
+        "discriminator": "0000",
+        "nickname": "Yinka",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "❤️",
+            "code": "heart",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2764.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "518117247772786689",
+              "name": "youngyojun",
+              "discriminator": "0000",
+              "nickname": "Gyojun Youn",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/518117247772786689/7227e9c61a0b9491ed55ca9ebdff9572.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1508791625860648960",
+      "type": "Default",
+      "timestamp": "2026-05-26T16:49:15.598+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "hi",
+      "author": {
+        "id": "1508790258886639732",
+        "name": "lei072370",
+        "discriminator": "0000",
+        "nickname": "lei",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/0.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1508791752226635797",
+      "type": "Default",
+      "timestamp": "2026-05-26T16:49:45.726+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Heya!",
+      "author": {
+        "id": "674930580047265793",
+        "name": "batty__",
+        "discriminator": "0000",
+        "nickname": "batty__",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/674930580047265793/e1e39c5003249956948b778069aae2fe.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1508807045288165406",
+      "type": "Default",
+      "timestamp": "2026-05-26T17:50:31.876+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Hi guys!",
+      "author": {
+        "id": "1154392319341101238",
+        "name": "shari_new",
+        "discriminator": "0000",
+        "nickname": "SHARI_NEW",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1509075611170246686",
+      "type": "Default",
+      "timestamp": "2026-05-27T11:37:42.972+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "hi guys",
+      "author": {
+        "id": "1509074347317395536",
+        "name": "wenjianwu_39308",
+        "discriminator": "0000",
+        "nickname": "Butterfly",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/0.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1509173043191087205",
+      "type": "Default",
+      "timestamp": "2026-05-27T18:04:52.576+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Hi!",
+      "author": {
+        "id": "1509167218728898702",
+        "name": "prof.iterol_64994",
+        "discriminator": "0000",
+        "nickname": "Prof.Iterol",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/2.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1509189711997178026",
+      "type": "Default",
+      "timestamp": "2026-05-27T19:11:06.729+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Hi everyone, good evening from Kolkata",
+      "author": {
+        "id": "838373749869772800",
+        "name": "santanu_banerjee",
+        "discriminator": "0000",
+        "nickname": "Santanu Banerjee",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/838373749869772800/977a7471a1d9c47f5366997a8a159ef5.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4F",
+            "code": "clap",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f44f.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "759451293898113114",
+              "name": "benz0206",
+              "discriminator": "0000",
+              "nickname": "benz_mercedes",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/759451293898113114/9f8e5715808ce0a327717abde989e9bd.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1509195649243943004",
+      "type": "Default",
+      "timestamp": "2026-05-27T19:34:42.279+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Anybody able to beat 1055 for the baseline problem instance? I am able to reach 1022 but not able to go further below than that.",
+      "author": {
+        "id": "1154392319341101238",
+        "name": "shari_new",
+        "discriminator": "0000",
+        "nickname": "SHARI_NEW",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4D",
+            "code": "thumbsup",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f44d.svg"
+          },
+          "count": 2,
+          "users": [
+            {
+              "id": "711399251619479612",
+              "name": "roberto2143",
+              "discriminator": "0000",
+              "nickname": "Roberto",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+            },
+            {
+              "id": "1509167218728898702",
+              "name": "prof.iterol_64994",
+              "discriminator": "0000",
+              "nickname": "Prof.Iterol",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/2.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1509383396701241425",
+      "type": "Default",
+      "timestamp": "2026-05-28T08:00:44.761+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "\uD83D\uDC40",
+      "author": {
+        "id": "1085135169024970812",
+        "name": "randyj2407",
+        "discriminator": "0000",
+        "nickname": "Randy",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/0.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDC40",
+          "code": "eyes",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f440.svg"
+        }
+      ]
+    },
+    {
+      "id": "1509563308460605580",
+      "type": "Default",
+      "timestamp": "2026-05-28T19:55:39.067+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Hello everyone!",
+      "author": {
+        "id": "436216046915944449",
+        "name": ".thunderroar",
+        "discriminator": "0000",
+        "nickname": "Thunder Roar",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/436216046915944449/94c0a609b87443615329570ed8a11b97.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1510155846133485699",
+      "type": "Default",
+      "timestamp": "2026-05-30T11:10:11.057+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "https://h01.devpost.com/?ref_feature=challenge&ref_medium=discover&_gl=1*166rfv7*_gcl_au*MjA3MDcyMTA2Ny4xNzc5OTM4OTM1*_ga*MTQyMzUxNDE4OC4xNjgxMjM3Mjgz*_ga_0YHJK3Y10M*czE3Nzk5OTQ1NzUkbzIyNSRnMSR0MTc3OTk5NDk3NyRqNTgkbDAkaDA.\n\n\nAnyone is interested to collaborate with us in this hackathon competition then dm .",
+      "author": {
+        "id": "1461357113023398143",
+        "name": "kalki55",
+        "discriminator": "0000",
+        "nickname": "Kk",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+      },
+      "attachments": [],
+      "embeds": [
+        {
+          "title": "H0: Hack the Zero Stack with Vercel v0 and AWS Databases",
+          "url": "https://h01.devpost.com/?ref_feature=challenge&ref_medium=discover&_gl=1*166rfv7*_gcl_au*MjA3MDcyMTA2Ny4xNzc5OTM4OTM1*_ga*MTQyMzUxNDE4OC4xNjgxMjM3Mjgz*_ga_0YHJK3Y10M*czE3Nzk5OTQ1NzUkbzIyNSRnMSR0MTc3OTk5NDk3NyRqNTgkbDAkaDA.",
+          "timestamp": null,
+          "description": "Front-end in minutes. Back-end designed for scale.",
+          "thumbnail": {
+            "url": "https://images-ext-1.discordapp.net/external/L6myumreH3ywa0_vG8ZKxG1vUhtx-aElzqviWuPAU_4/https/d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/004/686/189/datas/original.png",
+            "canonicalUrl": "https://d112y698adiu2z.cloudfront.net/photos/production/challenge_thumbnails/004/686/189/datas/original.png",
+            "width": 1080,
+            "height": 1080
+          },
+          "images": [],
+          "fields": [],
+          "inlineEmojis": []
+        }
+      ],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1510285482465165343",
+      "type": "Reply",
+      "timestamp": "2026-05-30T19:45:18.767+05:30",
+      "timestampEdited": "2026-05-30T21:57:10.738+05:30",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Because thats the best possible solution for the sample set. 1022.7.",
+      "author": {
+        "id": "1286030338987921506",
+        "name": "godfather55555_19651",
+        "discriminator": "0000",
+        "nickname": "godfather55555",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4D",
+            "code": "thumbsup",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f44d.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "813399551321833472",
+              "name": "coco278",
+              "discriminator": "0000",
+              "nickname": "coco278",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/2.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [
+        {
+          "id": "1154392319341101238",
+          "name": "shari_new",
+          "discriminator": "0000",
+          "nickname": "SHARI_NEW",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1509195649243943004",
+        "channelId": "1494471374398427198",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1511359395915632640",
+      "type": "Default",
+      "timestamp": "2026-06-02T18:52:39.686+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Hello everyone I m new here nice to meet you",
+      "author": {
+        "id": "1499427421277917197",
+        "name": "christ3.14",
+        "discriminator": "0000",
+        "nickname": "Chris",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1499427421277917197/1c4134132fb440fd12cafe7026217560.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4F",
+            "code": "clap",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f44f.svg"
+          },
+          "count": 4,
+          "users": [
+            {
+              "id": "322041167627812864",
+              "name": ".renelle",
+              "discriminator": "0000",
+              "nickname": "Renelle",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/322041167627812864/21a7a3afc80d12af164314115351e520.png?size=512"
+            },
+            {
+              "id": "759451293898113114",
+              "name": "benz0206",
+              "discriminator": "0000",
+              "nickname": "benz_mercedes",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/759451293898113114/9f8e5715808ce0a327717abde989e9bd.png?size=512"
+            },
+            {
+              "id": "1436386608927477993",
+              "name": "hellomynameisis_57716",
+              "discriminator": "0000",
+              "nickname": "☆6",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1436386608927477993/ccb3c779199ca2ce17bb43d7a285d0c8.png?size=512"
+            },
+            {
+              "id": "1509053661421109318",
+              "name": "renjun_03395",
+              "discriminator": "0000",
+              "nickname": "renjun",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/2.png"
+            }
+          ]
+        },
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4B",
+            "code": "wave",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f44b.svg"
+          },
+          "count": 4,
+          "users": [
+            {
+              "id": "322041167627812864",
+              "name": ".renelle",
+              "discriminator": "0000",
+              "nickname": "Renelle",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/322041167627812864/21a7a3afc80d12af164314115351e520.png?size=512"
+            },
+            {
+              "id": "808440986661290013",
+              "name": "nebu6928",
+              "discriminator": "0000",
+              "nickname": "Nebu",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/808440986661290013/4c9809cd950ba6a20b9e5fdb91dde91d.png?size=512"
+            },
+            {
+              "id": "945250741621260329",
+              "name": "r3m0r5e",
+              "discriminator": "0000",
+              "nickname": "R3M0R5E",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/945250741621260329/c996b80a24afd6cd1315eda31ce2b5da.png?size=512"
+            },
+            {
+              "id": "1509053661421109318",
+              "name": "renjun_03395",
+              "discriminator": "0000",
+              "nickname": "renjun",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/2.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1511829435907702845",
+      "type": "Default",
+      "timestamp": "2026-06-04T02:00:25.953+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "hlw all",
+      "author": {
+        "id": "1511559829695631501",
+        "name": "baymaster16_63927",
+        "discriminator": "0000",
+        "nickname": "baymaster16",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1511831234190512169",
+      "type": "Default",
+      "timestamp": "2026-06-04T02:07:34.697+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "what is the lowest for L anyone got?",
+      "author": {
+        "id": "1511559829695631501",
+        "name": "baymaster16_63927",
+        "discriminator": "0000",
+        "nickname": "baymaster16",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1512316691441520760",
+      "type": "Reply",
+      "timestamp": "2026-06-05T10:16:36.725+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "For which problem instance?",
+      "author": {
+        "id": "1275569154379878553",
+        "name": "balo_60009",
+        "discriminator": "0000",
+        "nickname": "Balo",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1511559829695631501",
+          "name": "baymaster16_63927",
+          "discriminator": "0000",
+          "nickname": "baymaster16",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1511831234190512169",
+        "channelId": "1494471374398427198",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1512316763583283261",
+      "type": "Reply",
+      "timestamp": "2026-06-05T10:16:53.925+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Is this for prob_1?",
+      "author": {
+        "id": "1275569154379878553",
+        "name": "balo_60009",
+        "discriminator": "0000",
+        "nickname": "Balo",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1286030338987921506",
+          "name": "godfather55555_19651",
+          "discriminator": "0000",
+          "nickname": "godfather55555",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1510285482465165343",
+        "channelId": "1494471374398427198",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 37
+}

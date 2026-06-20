@@ -1,0 +1,6 @@
+VERSION                   | FILE            | STATUS | TIME   | OBJECTIVE    | Z1 (Tardiness) | Z2 (Imbalance) | Z3 (Pref) 
+------------------------------------------------------------------------------------------------------------------------
+V1 Tuned                  | prob_5.json     | PASS  | 9.44s  | 4086400.00   | Z1:251.00      | Z2:3050.00     | Z3:327.00 
+Hybrid Oracle             | prob_5.json     | PASS  | 15.89s | 3999675.00   | Z1:246.00      | Z2:2025.00     | Z3:330.00 
+V1 Tuned                  | prob_12.json    | PASS  | 29.56s | 8682945.00   | Z1:390.00      | Z2:1453.00     | Z3:938.00 
+Hybrid Oracle             | prob_12.json    | PASS  | 59.06s | 10097576.00  | Z1:454.00      | Z2:376.00      | Z3:1084.00

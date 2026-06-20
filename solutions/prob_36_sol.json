@@ -1,0 +1,3708 @@
+{
+    "operations": {
+        "0": [
+            {
+                "type": "ENTRY",
+                "block_id": 70,
+                "bay_id": 0,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 74,
+                "bay_id": 1,
+                "x": 14,
+                "y": 0,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 187,
+                "bay_id": 2,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "2": [
+            {
+                "type": "ENTRY",
+                "block_id": 89,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "7": [
+            {
+                "type": "EXIT",
+                "block_id": 74,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 160,
+                "bay_id": 1,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "9": [
+            {
+                "type": "EXIT",
+                "block_id": 70,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 147,
+                "bay_id": 0,
+                "x": 3,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "11": [
+            {
+                "type": "EXIT",
+                "block_id": 187,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 208,
+                "bay_id": 2,
+                "x": 4,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "17": [
+            {
+                "type": "EXIT",
+                "block_id": 89,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 110,
+                "bay_id": 3,
+                "x": 4,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "20": [
+            {
+                "type": "EXIT",
+                "block_id": 160,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 193,
+                "bay_id": 1,
+                "x": 3,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "21": [
+            {
+                "type": "EXIT",
+                "block_id": 147,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 64,
+                "bay_id": 0,
+                "x": 5,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "22": [
+            {
+                "type": "EXIT",
+                "block_id": 208,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 142,
+                "bay_id": 2,
+                "x": 5,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "26": [
+            {
+                "type": "EXIT",
+                "block_id": 110,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 75,
+                "bay_id": 3,
+                "x": 13,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "28": [
+            {
+                "type": "EXIT",
+                "block_id": 142,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 151,
+                "bay_id": 2,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "30": [
+            {
+                "type": "EXIT",
+                "block_id": 64,
+                "bay_id": 0
+            },
+            {
+                "type": "EXIT",
+                "block_id": 193,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 84,
+                "bay_id": 0,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 152,
+                "bay_id": 1,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "38": [
+            {
+                "type": "EXIT",
+                "block_id": 152,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 163,
+                "bay_id": 1,
+                "x": 0,
+                "y": 3,
+                "orient_idx": 0
+            }
+        ],
+        "39": [
+            {
+                "type": "EXIT",
+                "block_id": 75,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 150,
+                "bay_id": 3,
+                "x": 18,
+                "y": 10,
+                "orient_idx": 0
+            }
+        ],
+        "42": [
+            {
+                "type": "EXIT",
+                "block_id": 151,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 242,
+                "bay_id": 2,
+                "x": 3,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "44": [
+            {
+                "type": "EXIT",
+                "block_id": 84,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 69,
+                "bay_id": 0,
+                "x": 22,
+                "y": 0,
+                "orient_idx": 2
+            }
+        ],
+        "47": [
+            {
+                "type": "EXIT",
+                "block_id": 163,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 99,
+                "bay_id": 1,
+                "x": 7,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "50": [
+            {
+                "type": "EXIT",
+                "block_id": 150,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 32,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "53": [
+            {
+                "type": "EXIT",
+                "block_id": 242,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 137,
+                "bay_id": 2,
+                "x": 13,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "54": [
+            {
+                "type": "EXIT",
+                "block_id": 99,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 123,
+                "bay_id": 1,
+                "x": 10,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "59": [
+            {
+                "type": "EXIT",
+                "block_id": 69,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 80,
+                "bay_id": 0,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 230,
+                "bay_id": 0,
+                "x": 14,
+                "y": 7,
+                "orient_idx": 0
+            }
+        ],
+        "62": [
+            {
+                "type": "EXIT",
+                "block_id": 32,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 220,
+                "bay_id": 3,
+                "x": 0,
+                "y": 9,
+                "orient_idx": 0
+            }
+        ],
+        "63": [
+            {
+                "type": "EXIT",
+                "block_id": 137,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 204,
+                "bay_id": 2,
+                "x": 7,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "66": [
+            {
+                "type": "EXIT",
+                "block_id": 80,
+                "bay_id": 0
+            }
+        ],
+        "71": [
+            {
+                "type": "EXIT",
+                "block_id": 123,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 154,
+                "bay_id": 1,
+                "x": 14,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "72": [
+            {
+                "type": "EXIT",
+                "block_id": 204,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 6,
+                "bay_id": 2,
+                "x": 3,
+                "y": 1,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 214,
+                "bay_id": 2,
+                "x": 20,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "75": [
+            {
+                "type": "EXIT",
+                "block_id": 220,
+                "bay_id": 3
+            },
+            {
+                "type": "EXIT",
+                "block_id": 230,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 28,
+                "bay_id": 0,
+                "x": 15,
+                "y": 0,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 238,
+                "bay_id": 3,
+                "x": 4,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "81": [
+            {
+                "type": "EXIT",
+                "block_id": 6,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 12,
+                "bay_id": 2,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "86": [
+            {
+                "type": "EXIT",
+                "block_id": 154,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 209,
+                "bay_id": 1,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "87": [
+            {
+                "type": "EXIT",
+                "block_id": 214,
+                "bay_id": 2
+            },
+            {
+                "type": "EXIT",
+                "block_id": 238,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 18,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 148,
+                "bay_id": 2,
+                "x": 16,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "89": [
+            {
+                "type": "EXIT",
+                "block_id": 12,
+                "bay_id": 2
+            }
+        ],
+        "90": [
+            {
+                "type": "EXIT",
+                "block_id": 28,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 117,
+                "bay_id": 0,
+                "x": 12,
+                "y": 5,
+                "orient_idx": 0
+            }
+        ],
+        "98": [
+            {
+                "type": "EXIT",
+                "block_id": 18,
+                "bay_id": 3
+            },
+            {
+                "type": "EXIT",
+                "block_id": 148,
+                "bay_id": 2
+            },
+            {
+                "type": "EXIT",
+                "block_id": 209,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 7,
+                "bay_id": 1,
+                "x": 11,
+                "y": 0,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 47,
+                "bay_id": 2,
+                "x": 6,
+                "y": 0,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 98,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "104": [
+            {
+                "type": "EXIT",
+                "block_id": 7,
+                "bay_id": 1
+            },
+            {
+                "type": "EXIT",
+                "block_id": 117,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 82,
+                "bay_id": 1,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 222,
+                "bay_id": 0,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 249,
+                "bay_id": 1,
+                "x": 10,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "107": [
+            {
+                "type": "EXIT",
+                "block_id": 47,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 167,
+                "bay_id": 2,
+                "x": 10,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "110": [
+            {
+                "type": "EXIT",
+                "block_id": 98,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 175,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "112": [
+            {
+                "type": "EXIT",
+                "block_id": 82,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 102,
+                "bay_id": 1,
+                "x": 5,
+                "y": 5,
+                "orient_idx": 0
+            }
+        ],
+        "114": [
+            {
+                "type": "EXIT",
+                "block_id": 222,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 61,
+                "bay_id": 0,
+                "x": 12,
+                "y": 0,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 199,
+                "bay_id": 0,
+                "x": 6,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "118": [
+            {
+                "type": "EXIT",
+                "block_id": 249,
+                "bay_id": 1
+            }
+        ],
+        "120": [
+            {
+                "type": "EXIT",
+                "block_id": 102,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 141,
+                "bay_id": 1,
+                "x": 6,
+                "y": 2,
+                "orient_idx": 0
+            }
+        ],
+        "122": [
+            {
+                "type": "EXIT",
+                "block_id": 167,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 52,
+                "bay_id": 2,
+                "x": 12,
+                "y": 4,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 156,
+                "bay_id": 2,
+                "x": 6,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "123": [
+            {
+                "type": "EXIT",
+                "block_id": 175,
+                "bay_id": 3
+            },
+            {
+                "type": "EXIT",
+                "block_id": 199,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 44,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "130": [
+            {
+                "type": "EXIT",
+                "block_id": 61,
+                "bay_id": 0
+            },
+            {
+                "type": "EXIT",
+                "block_id": 141,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 71,
+                "bay_id": 1,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 228,
+                "bay_id": 0,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "132": [
+            {
+                "type": "EXIT",
+                "block_id": 156,
+                "bay_id": 2
+            }
+        ],
+        "136": [
+            {
+                "type": "EXIT",
+                "block_id": 44,
+                "bay_id": 3
+            },
+            {
+                "type": "EXIT",
+                "block_id": 52,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 46,
+                "bay_id": 2,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 90,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "142": [
+            {
+                "type": "EXIT",
+                "block_id": 71,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 103,
+                "bay_id": 1,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "146": [
+            {
+                "type": "EXIT",
+                "block_id": 228,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 118,
+                "bay_id": 0,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "148": [
+            {
+                "type": "EXIT",
+                "block_id": 46,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 81,
+                "bay_id": 2,
+                "x": 7,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "150": [
+            {
+                "type": "EXIT",
+                "block_id": 90,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 126,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "151": [
+            {
+                "type": "EXIT",
+                "block_id": 103,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 164,
+                "bay_id": 1,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "157": [
+            {
+                "type": "EXIT",
+                "block_id": 81,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 93,
+                "bay_id": 2,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "158": [
+            {
+                "type": "EXIT",
+                "block_id": 118,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 72,
+                "bay_id": 0,
+                "x": 12,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "160": [
+            {
+                "type": "EXIT",
+                "block_id": 126,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 127,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "162": [
+            {
+                "type": "EXIT",
+                "block_id": 164,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 191,
+                "bay_id": 1,
+                "x": 13,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "167": [
+            {
+                "type": "EXIT",
+                "block_id": 72,
+                "bay_id": 0
+            },
+            {
+                "type": "EXIT",
+                "block_id": 93,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 168,
+                "bay_id": 0,
+                "x": 12,
+                "y": 0,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 200,
+                "bay_id": 2,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "172": [
+            {
+                "type": "EXIT",
+                "block_id": 127,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 236,
+                "bay_id": 3,
+                "x": 6,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "173": [
+            {
+                "type": "EXIT",
+                "block_id": 191,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 8,
+                "bay_id": 1,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "176": [
+            {
+                "type": "EXIT",
+                "block_id": 168,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 79,
+                "bay_id": 0,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "178": [
+            {
+                "type": "EXIT",
+                "block_id": 200,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 211,
+                "bay_id": 2,
+                "x": 4,
+                "y": 5,
+                "orient_idx": 0
+            }
+        ],
+        "181": [
+            {
+                "type": "EXIT",
+                "block_id": 8,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 45,
+                "bay_id": 1,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "184": [
+            {
+                "type": "EXIT",
+                "block_id": 79,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 97,
+                "bay_id": 0,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "186": [
+            {
+                "type": "EXIT",
+                "block_id": 236,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 22,
+                "bay_id": 3,
+                "x": 21,
+                "y": 0,
+                "orient_idx": 2
+            }
+        ],
+        "188": [
+            {
+                "type": "EXIT",
+                "block_id": 211,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 57,
+                "bay_id": 2,
+                "x": 6,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "196": [
+            {
+                "type": "EXIT",
+                "block_id": 45,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 192,
+                "bay_id": 1,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "197": [
+            {
+                "type": "EXIT",
+                "block_id": 57,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 231,
+                "bay_id": 2,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "198": [
+            {
+                "type": "EXIT",
+                "block_id": 97,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 184,
+                "bay_id": 0,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "202": [
+            {
+                "type": "EXIT",
+                "block_id": 22,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 212,
+                "bay_id": 3,
+                "x": 24,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "205": [
+            {
+                "type": "EXIT",
+                "block_id": 192,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 131,
+                "bay_id": 1,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "206": [
+            {
+                "type": "EXIT",
+                "block_id": 184,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 235,
+                "bay_id": 0,
+                "x": 5,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "212": [
+            {
+                "type": "EXIT",
+                "block_id": 231,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 68,
+                "bay_id": 2,
+                "x": 5,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "213": [
+            {
+                "type": "EXIT",
+                "block_id": 235,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 50,
+                "bay_id": 0,
+                "x": 5,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "215": [
+            {
+                "type": "EXIT",
+                "block_id": 131,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 78,
+                "bay_id": 1,
+                "x": 8,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "216": [
+            {
+                "type": "EXIT",
+                "block_id": 212,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 48,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "223": [
+            {
+                "type": "EXIT",
+                "block_id": 68,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 120,
+                "bay_id": 2,
+                "x": 6,
+                "y": 7,
+                "orient_idx": 0
+            }
+        ],
+        "227": [
+            {
+                "type": "EXIT",
+                "block_id": 48,
+                "bay_id": 3
+            },
+            {
+                "type": "EXIT",
+                "block_id": 78,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 159,
+                "bay_id": 1,
+                "x": 4,
+                "y": 0,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 182,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "228": [
+            {
+                "type": "EXIT",
+                "block_id": 50,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 216,
+                "bay_id": 0,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "236": [
+            {
+                "type": "EXIT",
+                "block_id": 216,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 217,
+                "bay_id": 0,
+                "x": 11,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "237": [
+            {
+                "type": "EXIT",
+                "block_id": 159,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 178,
+                "bay_id": 1,
+                "x": 0,
+                "y": 4,
+                "orient_idx": 0
+            }
+        ],
+        "238": [
+            {
+                "type": "EXIT",
+                "block_id": 182,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 30,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "239": [
+            {
+                "type": "EXIT",
+                "block_id": 120,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 27,
+                "bay_id": 2,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "244": [
+            {
+                "type": "EXIT",
+                "block_id": 217,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 41,
+                "bay_id": 0,
+                "x": 8,
+                "y": 3,
+                "orient_idx": 0
+            }
+        ],
+        "246": [
+            {
+                "type": "EXIT",
+                "block_id": 178,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 0,
+                "bay_id": 1,
+                "x": 2,
+                "y": 4,
+                "orient_idx": 0
+            }
+        ],
+        "248": [
+            {
+                "type": "EXIT",
+                "block_id": 27,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 40,
+                "bay_id": 2,
+                "x": 3,
+                "y": 4,
+                "orient_idx": 0
+            }
+        ],
+        "253": [
+            {
+                "type": "EXIT",
+                "block_id": 30,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 119,
+                "bay_id": 3,
+                "x": 10,
+                "y": 5,
+                "orient_idx": 0
+            }
+        ],
+        "257": [
+            {
+                "type": "EXIT",
+                "block_id": 0,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 39,
+                "bay_id": 1,
+                "x": 11,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "259": [
+            {
+                "type": "EXIT",
+                "block_id": 41,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 104,
+                "bay_id": 0,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "263": [
+            {
+                "type": "EXIT",
+                "block_id": 40,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 112,
+                "bay_id": 2,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "266": [
+            {
+                "type": "EXIT",
+                "block_id": 119,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 136,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "268": [
+            {
+                "type": "EXIT",
+                "block_id": 104,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 210,
+                "bay_id": 0,
+                "x": 10,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "273": [
+            {
+                "type": "EXIT",
+                "block_id": 39,
+                "bay_id": 1
+            },
+            {
+                "type": "EXIT",
+                "block_id": 112,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 143,
+                "bay_id": 2,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 176,
+                "bay_id": 1,
+                "x": 0,
+                "y": 4,
+                "orient_idx": 0
+            }
+        ],
+        "274": [
+            {
+                "type": "EXIT",
+                "block_id": 136,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 186,
+                "bay_id": 3,
+                "x": 20,
+                "y": 7,
+                "orient_idx": 2
+            }
+        ],
+        "275": [
+            {
+                "type": "EXIT",
+                "block_id": 210,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 111,
+                "bay_id": 0,
+                "x": 19,
+                "y": 5,
+                "orient_idx": 0
+            }
+        ],
+        "281": [
+            {
+                "type": "EXIT",
+                "block_id": 176,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 24,
+                "bay_id": 1,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "285": [
+            {
+                "type": "EXIT",
+                "block_id": 111,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 171,
+                "bay_id": 0,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "289": [
+            {
+                "type": "EXIT",
+                "block_id": 186,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 73,
+                "bay_id": 3,
+                "x": 8,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "290": [
+            {
+                "type": "EXIT",
+                "block_id": 143,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 49,
+                "bay_id": 2,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "295": [
+            {
+                "type": "EXIT",
+                "block_id": 24,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 116,
+                "bay_id": 1,
+                "x": 6,
+                "y": 8,
+                "orient_idx": 0
+            }
+        ],
+        "297": [
+            {
+                "type": "EXIT",
+                "block_id": 171,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 65,
+                "bay_id": 0,
+                "x": 17,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "300": [
+            {
+                "type": "EXIT",
+                "block_id": 49,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 179,
+                "bay_id": 2,
+                "x": 6,
+                "y": 2,
+                "orient_idx": 0
+            }
+        ],
+        "303": [
+            {
+                "type": "EXIT",
+                "block_id": 73,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 114,
+                "bay_id": 3,
+                "x": 0,
+                "y": 2,
+                "orient_idx": 0
+            }
+        ],
+        "306": [
+            {
+                "type": "EXIT",
+                "block_id": 116,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 33,
+                "bay_id": 1,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "310": [
+            {
+                "type": "EXIT",
+                "block_id": 65,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 108,
+                "bay_id": 0,
+                "x": 8,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "314": [
+            {
+                "type": "EXIT",
+                "block_id": 33,
+                "bay_id": 1
+            },
+            {
+                "type": "EXIT",
+                "block_id": 114,
+                "bay_id": 3
+            },
+            {
+                "type": "EXIT",
+                "block_id": 179,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 87,
+                "bay_id": 2,
+                "x": 5,
+                "y": 2,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 194,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 240,
+                "bay_id": 1,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "320": [
+            {
+                "type": "EXIT",
+                "block_id": 240,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 58,
+                "bay_id": 1,
+                "x": 10,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "321": [
+            {
+                "type": "EXIT",
+                "block_id": 108,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 3,
+                "bay_id": 0,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "323": [
+            {
+                "type": "EXIT",
+                "block_id": 87,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 169,
+                "bay_id": 2,
+                "x": 15,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "326": [
+            {
+                "type": "EXIT",
+                "block_id": 194,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 56,
+                "bay_id": 3,
+                "x": 4,
+                "y": 2,
+                "orient_idx": 0
+            }
+        ],
+        "330": [
+            {
+                "type": "EXIT",
+                "block_id": 3,
+                "bay_id": 0
+            },
+            {
+                "type": "EXIT",
+                "block_id": 58,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 76,
+                "bay_id": 1,
+                "x": 6,
+                "y": 0,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 170,
+                "bay_id": 0,
+                "x": 5,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "336": [
+            {
+                "type": "EXIT",
+                "block_id": 169,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 207,
+                "bay_id": 2,
+                "x": 7,
+                "y": 2,
+                "orient_idx": 0
+            }
+        ],
+        "337": [
+            {
+                "type": "EXIT",
+                "block_id": 56,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 85,
+                "bay_id": 3,
+                "x": 8,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "340": [
+            {
+                "type": "EXIT",
+                "block_id": 170,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 177,
+                "bay_id": 0,
+                "x": 7,
+                "y": 0,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 213,
+                "bay_id": 0,
+                "x": 14,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "345": [
+            {
+                "type": "EXIT",
+                "block_id": 76,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 113,
+                "bay_id": 1,
+                "x": 12,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "348": [
+            {
+                "type": "EXIT",
+                "block_id": 177,
+                "bay_id": 0
+            },
+            {
+                "type": "EXIT",
+                "block_id": 207,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 9,
+                "bay_id": 2,
+                "x": 3,
+                "y": 0,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 95,
+                "bay_id": 0,
+                "x": 3,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "350": [
+            {
+                "type": "EXIT",
+                "block_id": 85,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 101,
+                "bay_id": 3,
+                "x": 8,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "352": [
+            {
+                "type": "EXIT",
+                "block_id": 113,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 201,
+                "bay_id": 1,
+                "x": 11,
+                "y": 6,
+                "orient_idx": 0
+            }
+        ],
+        "355": [
+            {
+                "type": "EXIT",
+                "block_id": 95,
+                "bay_id": 0
+            },
+            {
+                "type": "EXIT",
+                "block_id": 213,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 165,
+                "bay_id": 0,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "356": [
+            {
+                "type": "EXIT",
+                "block_id": 9,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 221,
+                "bay_id": 2,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "357": [
+            {
+                "type": "EXIT",
+                "block_id": 101,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 190,
+                "bay_id": 3,
+                "x": 25,
+                "y": 0,
+                "orient_idx": 2
+            }
+        ],
+        "361": [
+            {
+                "type": "EXIT",
+                "block_id": 201,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 232,
+                "bay_id": 1,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "366": [
+            {
+                "type": "EXIT",
+                "block_id": 165,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 43,
+                "bay_id": 0,
+                "x": 13,
+                "y": 0,
+                "orient_idx": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 203,
+                "bay_id": 0,
+                "x": 3,
+                "y": 2,
+                "orient_idx": 0
+            }
+        ],
+        "371": [
+            {
+                "type": "EXIT",
+                "block_id": 221,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 233,
+                "bay_id": 2,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "372": [
+            {
+                "type": "EXIT",
+                "block_id": 232,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 77,
+                "bay_id": 1,
+                "x": 0,
+                "y": 5,
+                "orient_idx": 0
+            }
+        ],
+        "373": [
+            {
+                "type": "EXIT",
+                "block_id": 190,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 244,
+                "bay_id": 3,
+                "x": 13,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "377": [
+            {
+                "type": "EXIT",
+                "block_id": 203,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 122,
+                "bay_id": 0,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "381": [
+            {
+                "type": "EXIT",
+                "block_id": 43,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 144,
+                "bay_id": 0,
+                "x": 14,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "382": [
+            {
+                "type": "EXIT",
+                "block_id": 233,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 149,
+                "bay_id": 2,
+                "x": 5,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "386": [
+            {
+                "type": "EXIT",
+                "block_id": 77,
+                "bay_id": 1
+            },
+            {
+                "type": "EXIT",
+                "block_id": 244,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 96,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 241,
+                "bay_id": 1,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "387": [
+            {
+                "type": "EXIT",
+                "block_id": 122,
+                "bay_id": 0
+            }
+        ],
+        "394": [
+            {
+                "type": "EXIT",
+                "block_id": 144,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 37,
+                "bay_id": 0,
+                "x": 18,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "397": [
+            {
+                "type": "EXIT",
+                "block_id": 241,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 25,
+                "bay_id": 1,
+                "x": 8,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "398": [
+            {
+                "type": "EXIT",
+                "block_id": 149,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 38,
+                "bay_id": 2,
+                "x": 4,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "402": [
+            {
+                "type": "EXIT",
+                "block_id": 96,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 11,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "406": [
+            {
+                "type": "EXIT",
+                "block_id": 38,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 138,
+                "bay_id": 2,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "407": [
+            {
+                "type": "EXIT",
+                "block_id": 37,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 35,
+                "bay_id": 0,
+                "x": 11,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "409": [
+            {
+                "type": "EXIT",
+                "block_id": 25,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 29,
+                "bay_id": 1,
+                "x": 10,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "416": [
+            {
+                "type": "EXIT",
+                "block_id": 11,
+                "bay_id": 3
+            },
+            {
+                "type": "EXIT",
+                "block_id": 138,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 129,
+                "bay_id": 2,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 146,
+                "bay_id": 3,
+                "x": 12,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "420": [
+            {
+                "type": "EXIT",
+                "block_id": 35,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 55,
+                "bay_id": 0,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "422": [
+            {
+                "type": "EXIT",
+                "block_id": 29,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 92,
+                "bay_id": 1,
+                "x": 12,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "428": [
+            {
+                "type": "EXIT",
+                "block_id": 129,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 195,
+                "bay_id": 2,
+                "x": 14,
+                "y": 5,
+                "orient_idx": 0
+            }
+        ],
+        "429": [
+            {
+                "type": "EXIT",
+                "block_id": 146,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 124,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "430": [
+            {
+                "type": "EXIT",
+                "block_id": 55,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 60,
+                "bay_id": 0,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "436": [
+            {
+                "type": "EXIT",
+                "block_id": 92,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 157,
+                "bay_id": 1,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "439": [
+            {
+                "type": "EXIT",
+                "block_id": 60,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 20,
+                "bay_id": 0,
+                "x": 13,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "442": [
+            {
+                "type": "EXIT",
+                "block_id": 124,
+                "bay_id": 3
+            },
+            {
+                "type": "EXIT",
+                "block_id": 195,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 26,
+                "bay_id": 2,
+                "x": 3,
+                "y": 0,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 181,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "445": [
+            {
+                "type": "EXIT",
+                "block_id": 157,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 145,
+                "bay_id": 1,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "449": [
+            {
+                "type": "EXIT",
+                "block_id": 181,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 218,
+                "bay_id": 3,
+                "x": 6,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "450": [
+            {
+                "type": "EXIT",
+                "block_id": 20,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 42,
+                "bay_id": 0,
+                "x": 4,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "451": [
+            {
+                "type": "EXIT",
+                "block_id": 26,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 86,
+                "bay_id": 2,
+                "x": 4,
+                "y": 3,
+                "orient_idx": 0
+            }
+        ],
+        "456": [
+            {
+                "type": "EXIT",
+                "block_id": 145,
+                "bay_id": 1
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 13,
+                "bay_id": 1,
+                "x": 0,
+                "y": 6,
+                "orient_idx": 0
+            }
+        ],
+        "460": [
+            {
+                "type": "EXIT",
+                "block_id": 42,
+                "bay_id": 0
+            },
+            {
+                "type": "EXIT",
+                "block_id": 86,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 62,
+                "bay_id": 0,
+                "x": 13,
+                "y": 0,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 248,
+                "bay_id": 2,
+                "x": 11,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "464": [
+            {
+                "type": "EXIT",
+                "block_id": 218,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 17,
+                "bay_id": 3,
+                "x": 6,
+                "y": 0,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 227,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "470": [
+            {
+                "type": "EXIT",
+                "block_id": 13,
+                "bay_id": 1
+            },
+            {
+                "type": "EXIT",
+                "block_id": 227,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 237,
+                "bay_id": 1,
+                "x": 12,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "474": [
+            {
+                "type": "EXIT",
+                "block_id": 248,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 15,
+                "bay_id": 2,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "475": [
+            {
+                "type": "EXIT",
+                "block_id": 62,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 226,
+                "bay_id": 0,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "479": [
+            {
+                "type": "EXIT",
+                "block_id": 17,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 140,
+                "bay_id": 3,
+                "x": 3,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "484": [
+            {
+                "type": "EXIT",
+                "block_id": 15,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 19,
+                "bay_id": 2,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "485": [
+            {
+                "type": "EXIT",
+                "block_id": 237,
+                "bay_id": 1
+            }
+        ],
+        "487": [
+            {
+                "type": "EXIT",
+                "block_id": 226,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 133,
+                "bay_id": 0,
+                "x": 4,
+                "y": 2,
+                "orient_idx": 0
+            }
+        ],
+        "489": [
+            {
+                "type": "EXIT",
+                "block_id": 140,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 173,
+                "bay_id": 3,
+                "x": 11,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "494": [
+            {
+                "type": "EXIT",
+                "block_id": 19,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 36,
+                "bay_id": 2,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "496": [
+            {
+                "type": "EXIT",
+                "block_id": 133,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 185,
+                "bay_id": 0,
+                "x": 1,
+                "y": 3,
+                "orient_idx": 0
+            }
+        ],
+        "499": [
+            {
+                "type": "EXIT",
+                "block_id": 173,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 162,
+                "bay_id": 3,
+                "x": 9,
+                "y": 2,
+                "orient_idx": 1
+            }
+        ],
+        "502": [
+            {
+                "type": "EXIT",
+                "block_id": 36,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 83,
+                "bay_id": 2,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "503": [
+            {
+                "type": "EXIT",
+                "block_id": 185,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 4,
+                "bay_id": 0,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "516": [
+            {
+                "type": "EXIT",
+                "block_id": 83,
+                "bay_id": 2
+            },
+            {
+                "type": "EXIT",
+                "block_id": 162,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 121,
+                "bay_id": 2,
+                "x": 17,
+                "y": 0,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 172,
+                "bay_id": 3,
+                "x": 14,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "518": [
+            {
+                "type": "EXIT",
+                "block_id": 4,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 54,
+                "bay_id": 0,
+                "x": 11,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "526": [
+            {
+                "type": "EXIT",
+                "block_id": 172,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 139,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "529": [
+            {
+                "type": "EXIT",
+                "block_id": 54,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 234,
+                "bay_id": 0,
+                "x": 16,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "531": [
+            {
+                "type": "EXIT",
+                "block_id": 121,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 161,
+                "bay_id": 2,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "536": [
+            {
+                "type": "EXIT",
+                "block_id": 139,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 155,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "538": [
+            {
+                "type": "EXIT",
+                "block_id": 161,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 16,
+                "bay_id": 2,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "543": [
+            {
+                "type": "EXIT",
+                "block_id": 234,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 14,
+                "bay_id": 0,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "544": [
+            {
+                "type": "EXIT",
+                "block_id": 155,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 5,
+                "bay_id": 3,
+                "x": 8,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "546": [
+            {
+                "type": "EXIT",
+                "block_id": 16,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 88,
+                "bay_id": 2,
+                "x": 15,
+                "y": 10,
+                "orient_idx": 0
+            }
+        ],
+        "553": [
+            {
+                "type": "EXIT",
+                "block_id": 14,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 125,
+                "bay_id": 0,
+                "x": 7,
+                "y": 3,
+                "orient_idx": 0
+            }
+        ],
+        "558": [
+            {
+                "type": "EXIT",
+                "block_id": 5,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 53,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "560": [
+            {
+                "type": "EXIT",
+                "block_id": 88,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 63,
+                "bay_id": 2,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "562": [
+            {
+                "type": "EXIT",
+                "block_id": 125,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 132,
+                "bay_id": 0,
+                "x": 18,
+                "y": 14,
+                "orient_idx": 2
+            }
+        ],
+        "568": [
+            {
+                "type": "EXIT",
+                "block_id": 53,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 66,
+                "bay_id": 3,
+                "x": 15,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "573": [
+            {
+                "type": "EXIT",
+                "block_id": 63,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 107,
+                "bay_id": 2,
+                "x": 9,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "577": [
+            {
+                "type": "EXIT",
+                "block_id": 132,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 224,
+                "bay_id": 0,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "580": [
+            {
+                "type": "EXIT",
+                "block_id": 107,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 223,
+                "bay_id": 2,
+                "x": 0,
+                "y": 3,
+                "orient_idx": 0
+            }
+        ],
+        "582": [
+            {
+                "type": "EXIT",
+                "block_id": 66,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 2,
+                "bay_id": 3,
+                "x": 12,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "586": [
+            {
+                "type": "EXIT",
+                "block_id": 224,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 180,
+                "bay_id": 0,
+                "x": 9,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "590": [
+            {
+                "type": "EXIT",
+                "block_id": 223,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 247,
+                "bay_id": 2,
+                "x": 5,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "596": [
+            {
+                "type": "EXIT",
+                "block_id": 180,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 188,
+                "bay_id": 0,
+                "x": 18,
+                "y": 1,
+                "orient_idx": 1
+            }
+        ],
+        "597": [
+            {
+                "type": "EXIT",
+                "block_id": 2,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 115,
+                "bay_id": 3,
+                "x": 7,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "602": [
+            {
+                "type": "EXIT",
+                "block_id": 247,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 166,
+                "bay_id": 2,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "604": [
+            {
+                "type": "EXIT",
+                "block_id": 115,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 1,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "612": [
+            {
+                "type": "EXIT",
+                "block_id": 166,
+                "bay_id": 2
+            },
+            {
+                "type": "EXIT",
+                "block_id": 188,
+                "bay_id": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 225,
+                "bay_id": 2,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "617": [
+            {
+                "type": "EXIT",
+                "block_id": 1,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 128,
+                "bay_id": 3,
+                "x": 7,
+                "y": 5,
+                "orient_idx": 0
+            }
+        ],
+        "623": [
+            {
+                "type": "EXIT",
+                "block_id": 225,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 153,
+                "bay_id": 2,
+                "x": 5,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "629": [
+            {
+                "type": "EXIT",
+                "block_id": 128,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 67,
+                "bay_id": 3,
+                "x": 8,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "631": [
+            {
+                "type": "EXIT",
+                "block_id": 153,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 100,
+                "bay_id": 2,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "639": [
+            {
+                "type": "EXIT",
+                "block_id": 67,
+                "bay_id": 3
+            },
+            {
+                "type": "EXIT",
+                "block_id": 100,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 196,
+                "bay_id": 2,
+                "x": 5,
+                "y": 2,
+                "orient_idx": 0
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 246,
+                "bay_id": 3,
+                "x": 5,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "646": [
+            {
+                "type": "EXIT",
+                "block_id": 196,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 215,
+                "bay_id": 2,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "648": [
+            {
+                "type": "EXIT",
+                "block_id": 246,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 34,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "656": [
+            {
+                "type": "EXIT",
+                "block_id": 215,
+                "bay_id": 2
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 229,
+                "bay_id": 2,
+                "x": 11,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "661": [
+            {
+                "type": "EXIT",
+                "block_id": 34,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 91,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "664": [
+            {
+                "type": "EXIT",
+                "block_id": 229,
+                "bay_id": 2
+            }
+        ],
+        "673": [
+            {
+                "type": "EXIT",
+                "block_id": 91,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 130,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "687": [
+            {
+                "type": "EXIT",
+                "block_id": 130,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 134,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "703": [
+            {
+                "type": "EXIT",
+                "block_id": 134,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 219,
+                "bay_id": 3,
+                "x": 0,
+                "y": 8,
+                "orient_idx": 0
+            }
+        ],
+        "718": [
+            {
+                "type": "EXIT",
+                "block_id": 219,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 59,
+                "bay_id": 3,
+                "x": 5,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "727": [
+            {
+                "type": "EXIT",
+                "block_id": 59,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 105,
+                "bay_id": 3,
+                "x": 13,
+                "y": 4,
+                "orient_idx": 0
+            }
+        ],
+        "738": [
+            {
+                "type": "EXIT",
+                "block_id": 105,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 183,
+                "bay_id": 3,
+                "x": 7,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "750": [
+            {
+                "type": "EXIT",
+                "block_id": 183,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 198,
+                "bay_id": 3,
+                "x": 12,
+                "y": 5,
+                "orient_idx": 0
+            }
+        ],
+        "761": [
+            {
+                "type": "EXIT",
+                "block_id": 198,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 135,
+                "bay_id": 3,
+                "x": 9,
+                "y": 0,
+                "orient_idx": 2
+            }
+        ],
+        "774": [
+            {
+                "type": "EXIT",
+                "block_id": 135,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 94,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "790": [
+            {
+                "type": "EXIT",
+                "block_id": 94,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 158,
+                "bay_id": 3,
+                "x": 7,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "799": [
+            {
+                "type": "EXIT",
+                "block_id": 158,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 174,
+                "bay_id": 3,
+                "x": 5,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "807": [
+            {
+                "type": "EXIT",
+                "block_id": 174,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 197,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "818": [
+            {
+                "type": "EXIT",
+                "block_id": 197,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 205,
+                "bay_id": 3,
+                "x": 8,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "827": [
+            {
+                "type": "EXIT",
+                "block_id": 205,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 109,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "840": [
+            {
+                "type": "EXIT",
+                "block_id": 109,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 10,
+                "bay_id": 3,
+                "x": 6,
+                "y": 2,
+                "orient_idx": 0
+            }
+        ],
+        "847": [
+            {
+                "type": "EXIT",
+                "block_id": 10,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 106,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "855": [
+            {
+                "type": "EXIT",
+                "block_id": 106,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 189,
+                "bay_id": 3,
+                "x": 23,
+                "y": 0,
+                "orient_idx": 2
+            }
+        ],
+        "872": [
+            {
+                "type": "EXIT",
+                "block_id": 189,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 23,
+                "bay_id": 3,
+                "x": 4,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "881": [
+            {
+                "type": "EXIT",
+                "block_id": 23,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 239,
+                "bay_id": 3,
+                "x": 6,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "899": [
+            {
+                "type": "EXIT",
+                "block_id": 239,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 245,
+                "bay_id": 3,
+                "x": 0,
+                "y": 3,
+                "orient_idx": 0
+            }
+        ],
+        "910": [
+            {
+                "type": "EXIT",
+                "block_id": 245,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 51,
+                "bay_id": 3,
+                "x": 20,
+                "y": 0,
+                "orient_idx": 2
+            }
+        ],
+        "923": [
+            {
+                "type": "EXIT",
+                "block_id": 51,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 202,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "938": [
+            {
+                "type": "EXIT",
+                "block_id": 202,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 21,
+                "bay_id": 3,
+                "x": 7,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "952": [
+            {
+                "type": "EXIT",
+                "block_id": 21,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 206,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "965": [
+            {
+                "type": "EXIT",
+                "block_id": 206,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 243,
+                "bay_id": 3,
+                "x": 9,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "980": [
+            {
+                "type": "EXIT",
+                "block_id": 243,
+                "bay_id": 3
+            },
+            {
+                "type": "ENTRY",
+                "block_id": 31,
+                "bay_id": 3,
+                "x": 0,
+                "y": 0,
+                "orient_idx": 0
+            }
+        ],
+        "988": [
+            {
+                "type": "EXIT",
+                "block_id": 31,
+                "bay_id": 3
+            }
+        ]
+    }
+}

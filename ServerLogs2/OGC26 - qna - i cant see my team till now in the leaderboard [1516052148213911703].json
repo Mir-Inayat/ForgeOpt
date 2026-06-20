@@ -1,0 +1,330 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1516052148213911703",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "i cant see my team till now in the leaderboard",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:37:58.6770424+05:30",
+  "messages": [
+    {
+      "id": "1516052148213911703",
+      "type": "Default",
+      "timestamp": "2026-06-15T17:39:59.021+05:30",
+      "timestampEdited": "2026-06-15T17:41:24.859+05:30",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "my team name is ycom, im taking part as a individual and my email is adityasai3230@gmail.com",
+      "author": {
+        "id": "1045679137962070087",
+        "name": "dyx6088",
+        "discriminator": "0000",
+        "nickname": "dyx6088",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1045679137962070087/18033c054f2af85644b7633445ab94b7.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1516052328338423840",
+      "type": "Default",
+      "timestamp": "2026-06-15T17:40:41.966+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "country: india",
+      "author": {
+        "id": "1045679137962070087",
+        "name": "dyx6088",
+        "discriminator": "0000",
+        "nickname": "dyx6088",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1045679137962070087/18033c054f2af85644b7633445ab94b7.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1516052441890816121",
+      "type": "Default",
+      "timestamp": "2026-06-15T17:41:09.039+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "@Organizer_Chungmok",
+      "author": {
+        "id": "1045679137962070087",
+        "name": "dyx6088",
+        "discriminator": "0000",
+        "nickname": "dyx6088",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1045679137962070087/18033c054f2af85644b7633445ab94b7.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1487692375089483797",
+          "name": "chungmok.",
+          "discriminator": "0000",
+          "nickname": "Organizer_Chungmok",
+          "color": null,
+          "isBot": false,
+          "roles": [
+            {
+              "id": "1494871044199026888",
+              "name": "organizer",
+              "color": null,
+              "position": 1
+            }
+          ],
+          "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+        }
+      ],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1516052947392528406",
+      "type": "Default",
+      "timestamp": "2026-06-15T17:43:09.56+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "i have also submitted once",
+      "author": {
+        "id": "1045679137962070087",
+        "name": "dyx6088",
+        "discriminator": "0000",
+        "nickname": "dyx6088",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1045679137962070087/18033c054f2af85644b7633445ab94b7.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1516053345314275398",
+      "type": "Default",
+      "timestamp": "2026-06-15T17:44:44.432+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "You will appear in the leaderboard once your algorithm is solved. It is currently in the queue.",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1516053464394760296",
+      "type": "Default",
+      "timestamp": "2026-06-15T17:45:12.823+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "also i am confused about the leaderboard tiers",
+      "author": {
+        "id": "1045679137962070087",
+        "name": "dyx6088",
+        "discriminator": "0000",
+        "nickname": "dyx6088",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1045679137962070087/18033c054f2af85644b7633445ab94b7.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1516053512864268360",
+      "type": "Default",
+      "timestamp": "2026-06-15T17:45:24.379+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "so they are not score based right",
+      "author": {
+        "id": "1045679137962070087",
+        "name": "dyx6088",
+        "discriminator": "0000",
+        "nickname": "dyx6088",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1045679137962070087/18033c054f2af85644b7633445ab94b7.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1516053593915129946",
+      "type": "Default",
+      "timestamp": "2026-06-15T17:45:43.703+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "what are they based on",
+      "author": {
+        "id": "1045679137962070087",
+        "name": "dyx6088",
+        "discriminator": "0000",
+        "nickname": "dyx6088",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1045679137962070087/18033c054f2af85644b7633445ab94b7.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1516053650710204557",
+      "type": "Default",
+      "timestamp": "2026-06-15T17:45:57.244+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Refer to other qna and the problem statement. It is all there.",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1516053811838582784",
+      "type": "Default",
+      "timestamp": "2026-06-15T17:46:35.66+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "https://discord.com/channels/1494471373945438288/1516026610124328971",
+      "author": {
+        "id": "1045679137962070087",
+        "name": "dyx6088",
+        "discriminator": "0000",
+        "nickname": "dyx6088",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1045679137962070087/18033c054f2af85644b7633445ab94b7.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1516053873402577149",
+      "type": "Default",
+      "timestamp": "2026-06-15T17:46:50.338+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "thankyou",
+      "author": {
+        "id": "1045679137962070087",
+        "name": "dyx6088",
+        "discriminator": "0000",
+        "nickname": "dyx6088",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1045679137962070087/18033c054f2af85644b7633445ab94b7.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 11
+}

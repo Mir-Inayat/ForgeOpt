@@ -1,0 +1,120 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1516000802190393504",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "Greeting Supervisors i have just sent the email to submissions,",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:38:32.1033419+05:30",
+  "messages": [
+    {
+      "id": "1516000802190393504",
+      "type": "Default",
+      "timestamp": "2026-06-15T14:15:57.175+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "how long before i get any info regarding i my submission ?",
+      "author": {
+        "id": "725081294333149314",
+        "name": "wardaddy9274",
+        "discriminator": "0000",
+        "nickname": "wardaddy",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/725081294333149314/3a3a53aaa22a08cdc837ef75762e0f7d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1516001304575479818",
+      "type": "Default",
+      "timestamp": "2026-06-15T14:17:56.953+05:30",
+      "timestampEdited": "2026-06-15T14:18:27.533+05:30",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "In my case, I submitted it at 2:30 pm and received the results at 5:27 pm",
+      "author": {
+        "id": "580667331714351105",
+        "name": "jy._.1107",
+        "discriminator": "0000",
+        "nickname": "최재영",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/0.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1516001659321585705",
+      "type": "Default",
+      "timestamp": "2026-06-15T14:19:21.531+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "well the server just confirmed it recieved my exe file and porperly extracted so now i guess i wait and all the good luck to you my friend",
+      "author": {
+        "id": "725081294333149314",
+        "name": "wardaddy9274",
+        "discriminator": "0000",
+        "nickname": "wardaddy",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/725081294333149314/3a3a53aaa22a08cdc837ef75762e0f7d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4D",
+            "code": "thumbsup",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f44d.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "580667331714351105",
+              "name": "jy._.1107",
+              "discriminator": "0000",
+              "nickname": "최재영",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/0.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 3
+}

@@ -1,0 +1,87 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1513469566263754894",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "Two quick questions",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:41:26.154087+05:30",
+  "messages": [
+    {
+      "id": "1513469566263754894",
+      "type": "Default",
+      "timestamp": "2026-06-08T14:37:43.502+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "1. Is the evaluation checker already updated with the June 2 same-day operation-order fix?\n\n2. Are OR-Tools CP-SAT and Shapely accepted in the final environment, or should we request explicit package approval?",
+      "author": {
+        "id": "549564145175887887",
+        "name": "anony4185",
+        "discriminator": "0000",
+        "nickname": "anony4185",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/549564145175887887/5b771cc299acbdfc768e2dabd0040f33.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1513477631331270757",
+      "type": "Default",
+      "timestamp": "2026-06-08T15:09:46.364+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "1. Yes. 2. Check the ogc2026 conda environment provided with the baseline code for packages available.",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [
+        {
+          "id": "1513477630790340778",
+          "url": "https://cdn.discordapp.com/attachments/1513469566263754894/1513477630790340778/ogc2026_env.yml?ex=6a3119e2&is=6a2fc862&hm=fc30af72bcafd37f1056aa4400b876124144757a339704d2668fc0ef257a7a63&",
+          "fileName": "ogc2026_env.yml",
+          "fileSizeBytes": 555
+        }
+      ],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 2
+}

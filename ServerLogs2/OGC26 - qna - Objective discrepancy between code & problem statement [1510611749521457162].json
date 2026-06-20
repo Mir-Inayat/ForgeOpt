@@ -1,0 +1,115 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1510611749521457162",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "Objective discrepancy between code & problem statement",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:42:41.0219639+05:30",
+  "messages": [
+    {
+      "id": "1510611749521457162",
+      "type": "Default",
+      "timestamp": "2026-05-31T17:21:46.895+05:30",
+      "timestampEdited": "2026-05-31T17:22:03.694+05:30",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Hello, in the problem statement, Z2 is defined with a floor function, which doesn't seem to be the case in the utils.py file.\nWhich version of the objective should we implement in practice?",
+      "author": {
+        "id": "322041167627812864",
+        "name": ".renelle",
+        "discriminator": "0000",
+        "nickname": "Renelle",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/322041167627812864/21a7a3afc80d12af164314115351e520.png?size=512"
+      },
+      "attachments": [
+        {
+          "id": "1510611749714264165",
+          "url": "https://cdn.discordapp.com/attachments/1510611749521457162/1510611749714264165/image.png?ex=6a3138d2&is=6a2fe752&hm=b01e43714fd4618ca93ed8a7023060d68af3af5ef9fdab6393dbcd201b9198a5&",
+          "fileName": "image.png",
+          "fileSizeBytes": 4282
+        },
+        {
+          "id": "1510611750020710631",
+          "url": "https://cdn.discordapp.com/attachments/1510611749521457162/1510611750020710631/image.png?ex=6a3138d3&is=6a2fe753&hm=efe48e86e5ec2de2c24435a07f3fe551ee31ddee7082d2a53c0ffbd52181080f&",
+          "fileName": "image.png",
+          "fileSizeBytes": 11164
+        }
+      ],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4D\uD83C\uDFFB",
+            "code": "thumbsup_tone1",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f44d-1f3fb.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "591693664183386121",
+              "name": "imangali_qant",
+              "discriminator": "0000",
+              "nickname": "Arseniy",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/591693664183386121/9778a33fd8510bf37d7b351369d19251.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1510616946297802782",
+      "type": "Default",
+      "timestamp": "2026-05-31T17:42:25.903+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Good catch! The code is incorrect and now fixed. An updated version will be posted tomorrow.",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 2
+}

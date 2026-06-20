@@ -1,0 +1,242 @@
+import time
+import math
+from geometry_oracle import ShapeCacher, GeometryOracle
+from itertools import groupby
+from micro_sa import optimize_daily_batch
+from benders_master import BendersMaster, add_benders_cut
+from benders_sub import evaluate_schedule
+from ortools.sat.python import cp_model
+
+def _candidate_positions(bay_w: float, bay_h: float,
+                         placed_blocks: list,
+                         blk_bb: tuple[float, float, float, float]) -> list[tuple[int, int]]:
+    lx0, ly0, lx1, ly1 = blk_bb
+    candidates = set()
+    
+    candidates.add((max(0, math.ceil(-lx0)), max(0, math.ceil(-ly0))))
+    
+    for b in placed_blocks:
+        bb = b['bbox']
+        x_right = math.ceil(bb[2] - lx0)
+        y_top = math.ceil(bb[3] - ly0)
+        
+        candidates.add((x_right, y_top))
+        candidates.add((max(0, math.ceil(-lx0)), y_top))
+        candidates.add((x_right, max(0, math.ceil(-ly0))))
+
+    valid_candidates = []
+    for x, y in candidates:
+        if x + lx1 <= bay_w + 1e-6 and y + ly1 <= bay_h + 1e-6:
+            valid_candidates.append((int(x), int(y)))
+            
+    valid_candidates.sort(key=lambda p: p[0] + p[1])
+    return valid_candidates[:50]
+
+def _build_operations(assignments: list[dict]) -> dict:
+    buckets = {}
+    for a in assignments:
+        t_entry = int(a["entry_time"])
+        t_exit  = int(a["exit_time"])
+        bid     = a["block_id"]
+        bay     = a["bay_id"]
+        buckets.setdefault(t_exit,  []).append((0, "EXIT",  bid, bay, None,    None,    None))
+        buckets.setdefault(t_entry, []).append((1, "ENTRY", bid, bay, a["x"], a["y"], a["orient_idx"]))
+
+    operations = {}
+    for t in sorted(buckets):
+        ops = sorted(buckets[t], key=lambda x: (x[0], x[2]))
+        result = []
+        for _, kind, bid, bay, x, y, orient_idx in ops:
+            op = {"type": kind, "block_id": bid, "bay_id": bay}
+            if kind == "ENTRY":
+                op["x"] = x
+                op["y"] = y
+                op["orient_idx"] = orient_idx
+            result.append(op)
+        operations[str(t)] = result
+    return operations
+
+def _calculate_score(assignments, prob_info):
+    w1 = prob_info.get("weights", {}).get("w1", 1.0)
+    w2 = prob_info.get("weights", {}).get("w2", 1.0)
+    w3 = prob_info.get("weights", {}).get("w3", 1.0)
+    
+    bays_data = prob_info["bays"]
+    blocks_data = prob_info["blocks"]
+    n_bays = len(bays_data)
+    
+    bay_areas = [b["width"] * b["height"] for b in bays_data]
+    avg_area = sum(bay_areas) / n_bays if n_bays > 0 else 1
+    u_factors = [avg_area / a for a in bay_areas]
+    
+    obj1 = 0
+    obj3 = 0
+    bay_loads = [0] * n_bays
+    
+    for a in assignments.values():
+        bi = a["block_id"]
+        bay_id = a["bay_id"]
+        exit_t = a["exit_time"]
+        
+        obj1 += max(0, exit_t - blocks_data[bi]["due_date"])
+        
+        max_pref = max(blocks_data[bi]["bay_preferences"])
+        obj3 += max_pref - blocks_data[bi]["bay_preferences"][bay_id]
+        
+        bay_loads[bay_id] += blocks_data[bi]["workload"]
+        
+    obj2 = 0
+    if n_bays >= 2:
+        obj2 = math.floor(max(abs(u_factors[j1] * bay_loads[j1] - u_factors[j2] * bay_loads[j2]) 
+                              for j1 in range(n_bays) for j2 in range(n_bays) if j1 != j2))
+                              
+    return w1 * obj1 + w2 * obj2 + w3 * obj3
+
+def algorithm(prob_info, timelimit=60):
+    t_start = time.time()
+    
+    bays_data   = prob_info["bays"]
+    blocks_data = prob_info["blocks"]
+    n_bays      = len(bays_data)
+    n_blocks    = len(blocks_data)
+    
+    shape_cacher = ShapeCacher(blocks_data)
+    
+    master = BendersMaster(prob_info)
+    
+    GLOBAL_BEST_SCORE = float('inf')
+    GLOBAL_BEST_ASSIGNMENTS = None
+    
+    iteration = 0
+    total_cuts = 0
+    previous_schedule = None
+    
+    print(f"[LBBD] Starting Anytime Benders Loop for {n_blocks} blocks. Timelimit: {timelimit}s")
+    
+    while time.time() - t_start < timelimit - 5.0:
+        time_left = timelimit - 5.0 - (time.time() - t_start)
+        
+        solve_time_limit = min(5.0, time_left)
+        status, obj, cp_schedule = master.solve(time_limit=solve_time_limit, previous_schedule=previous_schedule)
+        
+        if status not in [cp_model.OPTIMAL, cp_model.FEASIBLE]:
+            print(f"[LBBD] Master problem INFEASIBLE or timeout. Search space exhausted. Iterations: {iteration}")
+            break
+            
+        previous_schedule = cp_schedule
+            
+        print(f"[LBBD] Iter {iteration} | Master Obj: {obj:.2f} | Eval sub-problem...")
+        
+        # Path B: The Benders Cut
+        is_feasible, cuts = evaluate_schedule(cp_schedule, prob_info, shape_cacher)
+        
+        if is_feasible:
+            best_assignments = {}
+            for b, bay, start in cp_schedule:
+                proc = blocks_data[b]["processing_time"]
+                best_assignments[b] = {
+                    "block_id": b, "bay_id": bay,
+                    "x": 0, "y": 0, "orient_idx": 0,
+                    "entry_time": start, "exit_time": start + proc
+                }
+            final_obj = _calculate_score(best_assignments, prob_info)
+            if final_obj < GLOBAL_BEST_SCORE:
+                GLOBAL_BEST_SCORE = final_obj
+                GLOBAL_BEST_ASSIGNMENTS = best_assignments
+            break
+            
+        if not is_feasible:
+            cuts.sort(key=lambda c: len(c[0]))
+            top_cuts = cuts[:20]
+            total_cuts += len(top_cuts)
+            print(f"[LBBD] Extracted {len(cuts)} cuts, pruning down to top {len(top_cuts)} most lethal cuts. (Total active: {total_cuts})")
+            for c in top_cuts:
+                iis, c_bay, c_day = c
+                add_benders_cut(master.model, master.variables, iis, c_bay, c_day)
+                
+        seq = [{'block_id': b, 'bay_id': bay, 'start_time': start} for b, bay, start in cp_schedule]
+        seq.sort(key=lambda x: (x['start_time'], x['bay_id']))
+        
+        assignments = {}
+        oracles = {bay_id: GeometryOracle(bays_data[bay_id]["width"], bays_data[bay_id]["height"], shape_cacher) 
+                   for bay_id in range(n_bays)}
+                   
+        for (cp_start, bay_id), group in groupby(seq, key=lambda x: (x['start_time'], x['bay_id'])):
+            batch_items = list(group)
+            
+            for item in batch_items:
+                bi = item['block_id']
+                r_time = blocks_data[bi]["release_time"]
+                proc = blocks_data[bi]["processing_time"]
+                
+                oracle = oracles[bay_id]
+                best_placement = None
+                best_entry = float('inf')
+                search_origin = max(r_time, cp_start)
+                
+                bay_order = [bay_id]
+            
+                for bid in bay_order:
+                    oracle = oracles[bid]
+                
+                    # Check only the first orientation for maximum speed
+                    for oi in [0]:
+                        shape = shape_cacher.get_shape(bi, oi)
+                        blk_bb = shape['bbox']
+                    
+                        candidates = _candidate_positions(bays_data[bid]["width"], bays_data[bid]["height"], oracle.placed_blocks, blk_bb)
+                    
+                        for cx, cy in candidates[:1]:
+                            entry, exit_t = oracle.find_earliest_slot(bi, cx, cy, oi, search_origin, proc)
+                            if entry is not None:
+                                if entry < best_entry:
+                                    best_entry = entry
+                                    best_placement = (bid, cx, cy, oi, entry, exit_t)
+                                if entry == search_origin:
+                                    break
+                        if best_entry == search_origin:
+                            break
+                        
+                    if best_entry == search_origin:
+                        break
+                    
+                if best_placement is None:
+                    best_oi = 0
+                    for oi in range(len(blocks_data[bi]["shape"])):
+                        shape = shape_cacher.get_shape(bi, oi)
+                        blk_bb = shape['bbox']
+                        eff_w = math.ceil(-blk_bb[0] - 1e-6) + blk_bb[2]
+                        eff_h = math.ceil(-blk_bb[1] - 1e-6) + blk_bb[3]
+                        if eff_w <= bays_data[bay_id]["width"] + 1e-6 and eff_h <= bays_data[bay_id]["height"] + 1e-6:
+                            best_oi = oi
+                            break
+                    
+                    shape = shape_cacher.get_shape(bi, best_oi)
+                    cx = max(0, math.ceil(-shape['bbox'][0]))
+                    cy = max(0, math.ceil(-shape['bbox'][1]))
+                    entry = search_origin
+                    if oracles[bay_id].placed_blocks:
+                        entry = max(entry, max(b['exit_time'] for b in oracles[bay_id].placed_blocks))
+                    best_placement = (bay_id, cx, cy, best_oi, entry, entry + proc)
+                    
+                b_id, cx, cy, oi, entry, exit_t = best_placement
+                oracles[b_id].add_block(bi, cx, cy, oi, entry, exit_t)
+                assignments[bi] = {
+                    "block_id": bi, "bay_id": b_id,
+                    "x": cx, "y": cy, "orient_idx": oi,
+                    "entry_time": entry, "exit_time": exit_t
+                }
+                
+        current_score = _calculate_score(assignments, prob_info)
+        
+        if current_score < GLOBAL_BEST_SCORE:
+            GLOBAL_BEST_SCORE = current_score
+            GLOBAL_BEST_ASSIGNMENTS = assignments
+            
+        iteration += 1
+        
+    if GLOBAL_BEST_ASSIGNMENTS is None:
+        return {"operations": {}}
+        
+    print(f"[LBBD] Finished. Iterations: {iteration}, Cuts added: {total_cuts}, Final Score: {GLOBAL_BEST_SCORE:.2f}")
+    return {"operations": _build_operations(list(GLOBAL_BEST_ASSIGNMENTS.values()))}

@@ -1,0 +1,235 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1513255416316821566",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "Can we get a confirmation email when our entry is received?",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:41:30.2452554+05:30",
+  "messages": [
+    {
+      "id": "1513255416316821566",
+      "type": "Default",
+      "timestamp": "2026-06-08T00:26:46.176+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "I have sent a couple of entries but have not heard back from any of them.",
+      "author": {
+        "id": "1512621872666116107",
+        "name": "alvaro_02703",
+        "discriminator": "0000",
+        "nickname": "Alvaro",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1513301039296548957",
+      "type": "Reply",
+      "timestamp": "2026-06-08T03:28:03.542+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "We send an automatic confirmation email from register@optichallenge.com. Please check whether it is in your spam folder.\nOtherwise, we will review your registration manually. Could you please let us know your team name?",
+      "author": {
+        "id": "1487685303073378505",
+        "name": "ckang_ssu",
+        "discriminator": "0000",
+        "nickname": "Organizer_CK",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1512621872666116107",
+          "name": "alvaro_02703",
+          "discriminator": "0000",
+          "nickname": "Alvaro",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1513255416316821566",
+        "channelId": "1513255416316821566",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1513361124391780402",
+      "type": "Default",
+      "timestamp": "2026-06-08T07:26:48.945+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "I got the confirmation email for registration. I mean the submission at submission@optichallenge.com. The team is called CHIVAS, the email is alvarochavestef@gmail.com",
+      "author": {
+        "id": "1512621872666116107",
+        "name": "alvaro_02703",
+        "discriminator": "0000",
+        "nickname": "Alvaro",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1513363358999380079",
+      "type": "Default",
+      "timestamp": "2026-06-08T07:35:41.717+05:30",
+      "timestampEdited": "2026-06-08T08:52:08.653+05:30",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "The submission will be accepted from June 15, which is the beginning of the preliminary stage. Edit: July->June",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1513381829712019617",
+      "type": "Reply",
+      "timestamp": "2026-06-08T08:49:05.478+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Wasn't it supposed to be June 15?",
+      "author": {
+        "id": "1509053661421109318",
+        "name": "renjun_03395",
+        "discriminator": "0000",
+        "nickname": "renjun",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/2.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1487692375089483797",
+          "name": "chungmok.",
+          "discriminator": "0000",
+          "nickname": "Organizer_Chungmok",
+          "color": null,
+          "isBot": false,
+          "roles": [
+            {
+              "id": "1494871044199026888",
+              "name": "organizer",
+              "color": null,
+              "position": 1
+            }
+          ],
+          "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1513363358999380079",
+        "channelId": "1513255416316821566",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1513382445817532567",
+      "type": "Default",
+      "timestamp": "2026-06-08T08:51:32.369+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Yes June 15. My mistake.",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 6
+}

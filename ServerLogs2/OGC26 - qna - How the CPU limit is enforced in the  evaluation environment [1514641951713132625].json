@@ -1,0 +1,137 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1514641951713132625",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "How the CPU limit is enforced in the  evaluation environment",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:40:33.2587659+05:30",
+  "messages": [
+    {
+      "id": "1514641951713132625",
+      "type": "Default",
+      "timestamp": "2026-06-11T20:16:21.975+05:30",
+      "timestampEdited": "2026-06-11T20:18:35.263+05:30",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "The problem statement specifies that the evaluation environment allows \"at most 4 CPU cores (400% CPU usage), enforced by firejail and cpulimit.\" Our algorithm spawns multiple processes via Python's multiprocessing to make use of the 4 cores (solvers such as OR-Tools CP-SAT are also internally multi-threaded), and it determines its number of workers at startup by detecting the number of available cores. Since the detected value depends on how the limit is implemented, we would appreciate clarification on the following:\n\n 1. (Whether multiprocessing is allowed) Is a submitted program permitted to create multiple processes/threads (e.g., via multiprocessing) and run them in parallel within the 4-core limit?\n\n 2. (How the limit is implemented) Is the 4-core limit enforced as: \n  - (a) restricting the set of available cores to 4 (CPU affinity — in which case Python's os.cpu_count() /\n  os.sched_getaffinity() would return\u00A04)\n  - (b) keeping all of the server's cores visible but capping total CPU usage at 400% (throttling — in which case os.cpu_count() would return the total number of cores on the evaluation server)?\n\n 3. (Behavior when the cap is exceeded) If the answer to (2) is (b) throttling: when a program momentarily attempts to use more than 400% CPU, is it merely slowed down, or does it face penalties such as process termination (e.g., the instance being scored as a failure)?\n\n  We need this to set our worker count consistently with the evaluation environment.",
+      "author": {
+        "id": "749193147531132928",
+        "name": "_lhyunn_",
+        "discriminator": "0000",
+        "nickname": "바나나맛우유",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/749193147531132928/71fc0ba1aa8fb7d18342c0d79d248244.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1514643260885303357",
+      "type": "Default",
+      "timestamp": "2026-06-11T20:21:34.106+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "1. Yes. 2. (b). 3. It will slow down whenever it tries to use more than 400% cpu.",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1514644261533126706",
+      "type": "Default",
+      "timestamp": "2026-06-11T20:25:32.679+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Additional note: Even though total CPU usage is limited to 400% regardless of the number of cores, we recommend that the algorithm set the number of cores to 4, if possible, as this may reduce context switches.",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1514645557187055636",
+      "type": "Default",
+      "timestamp": "2026-06-11T20:30:41.587+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Thank you for the quick and clear answer.",
+      "author": {
+        "id": "749193147531132928",
+        "name": "_lhyunn_",
+        "discriminator": "0000",
+        "nickname": "바나나맛우유",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/749193147531132928/71fc0ba1aa8fb7d18342c0d79d248244.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 4
+}

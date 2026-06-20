@@ -1,0 +1,465 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1513394263637889134",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "Where to submit the solution?",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:41:20.3036551+05:30",
+  "messages": [
+    {
+      "id": "1513394263637889134",
+      "type": "Default",
+      "timestamp": "2026-06-08T09:38:29.957+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "I have two questions:\n1) Where to submit the code\n2) What all needs to be submitted apart from code zip file",
+      "author": {
+        "id": "1383714415500857344",
+        "name": "astar313",
+        "discriminator": "0000",
+        "nickname": "Ali Mirza",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1383714415500857344/c871082a93f5e71cac4be73fa50380ce.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1513394541208539279",
+      "type": "Default",
+      "timestamp": "2026-06-08T09:39:36.135+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Please, take a look at the official document.",
+      "author": {
+        "id": "1494869311196631061",
+        "name": "globaloptima.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chair",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1513394815923130490",
+      "type": "Default",
+      "timestamp": "2026-06-08T09:40:41.632+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "oh the problem statement file right got it.",
+      "author": {
+        "id": "1383714415500857344",
+        "name": "astar313",
+        "discriminator": "0000",
+        "nickname": "Ali Mirza",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1383714415500857344/c871082a93f5e71cac4be73fa50380ce.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1513394841008996496",
+      "type": "Default",
+      "timestamp": "2026-06-08T09:40:47.613+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "thanks",
+      "author": {
+        "id": "1383714415500857344",
+        "name": "astar313",
+        "discriminator": "0000",
+        "nickname": "Ali Mirza",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1383714415500857344/c871082a93f5e71cac4be73fa50380ce.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1513757336265822299",
+      "type": "Default",
+      "timestamp": "2026-06-09T09:41:13.217+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Hi Admin, I submitted my code on the given email submission@optichallenge.com. How can I check the leaderboard or the evaluation results if my code is properly submitted (passed/failed). Will I get an email? I am planning to submit multiple versions so asking if my new submission scores are improved, how will I be able to cross check the same.",
+      "author": {
+        "id": "1383714415500857344",
+        "name": "astar313",
+        "discriminator": "0000",
+        "nickname": "Ali Mirza",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1383714415500857344/c871082a93f5e71cac4be73fa50380ce.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1513761904647213126",
+      "type": "Default",
+      "timestamp": "2026-06-09T09:59:22.404+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "https://discord.com/channels/1494471373945438288/1512070223946059926/1512215898868682873",
+      "author": {
+        "id": "1494869311196631061",
+        "name": "globaloptima.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chair",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "✅",
+            "code": "white_check_mark",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2705.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "1383714415500857344",
+              "name": "astar313",
+              "discriminator": "0000",
+              "nickname": "Ali Mirza",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1383714415500857344/c871082a93f5e71cac4be73fa50380ce.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1513762071001563260",
+      "type": "Default",
+      "timestamp": "2026-06-09T10:00:02.066+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "ok noted so I will wait for the email for evaluation results.",
+      "author": {
+        "id": "1383714415500857344",
+        "name": "astar313",
+        "discriminator": "0000",
+        "nickname": "Ali Mirza",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1383714415500857344/c871082a93f5e71cac4be73fa50380ce.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1513762084846829679",
+      "type": "Default",
+      "timestamp": "2026-06-09T10:00:05.367+05:30",
+      "timestampEdited": "2026-06-09T10:00:14.697+05:30",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "thanks",
+      "author": {
+        "id": "1383714415500857344",
+        "name": "astar313",
+        "discriminator": "0000",
+        "nickname": "Ali Mirza",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1383714415500857344/c871082a93f5e71cac4be73fa50380ce.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1513762113888194671",
+      "type": "Default",
+      "timestamp": "2026-06-09T10:00:12.291+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "https://discord.com/channels/1494471373945438288/1513255416316821566/1513363358999380079",
+      "author": {
+        "id": "1494869311196631061",
+        "name": "globaloptima.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chair",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "✅",
+            "code": "white_check_mark",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2705.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "1383714415500857344",
+              "name": "astar313",
+              "discriminator": "0000",
+              "nickname": "Ali Mirza",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1383714415500857344/c871082a93f5e71cac4be73fa50380ce.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1513762449059217478",
+      "type": "Default",
+      "timestamp": "2026-06-09T10:01:32.202+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Please, check the schedule and Q&A threads.",
+      "author": {
+        "id": "1494869311196631061",
+        "name": "globaloptima.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chair",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4D",
+            "code": "thumbsup",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f44d.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "1383714415500857344",
+              "name": "astar313",
+              "discriminator": "0000",
+              "nickname": "Ali Mirza",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1383714415500857344/c871082a93f5e71cac4be73fa50380ce.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1513842454850441216",
+      "type": "Reply",
+      "timestamp": "2026-06-09T15:19:27.069+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Is there a dedicated webpage for the real-time leaderboard? Or do we only receive the current leaderboard results via email after each submission?",
+      "author": {
+        "id": "1509053661421109318",
+        "name": "renjun_03395",
+        "discriminator": "0000",
+        "nickname": "renjun",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/2.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1494869311196631061",
+          "name": "globaloptima.",
+          "discriminator": "0000",
+          "nickname": "Organizer_Chair",
+          "color": null,
+          "isBot": false,
+          "roles": [
+            {
+              "id": "1494871044199026888",
+              "name": "organizer",
+              "color": null,
+              "position": 1
+            }
+          ],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1513762449059217478",
+        "channelId": "1513394263637889134",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1513849096518238208",
+      "type": "Reply",
+      "timestamp": "2026-06-09T15:45:50.566+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "yes. you can see that on the official webpage once the preliminary stage starts.",
+      "author": {
+        "id": "1494869311196631061",
+        "name": "globaloptima.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chair",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1509053661421109318",
+          "name": "renjun_03395",
+          "discriminator": "0000",
+          "nickname": "renjun",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/2.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1513842454850441216",
+        "channelId": "1513394263637889134",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 12
+}

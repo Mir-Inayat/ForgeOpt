@@ -1,0 +1,213 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1511463829974814911",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "Block ENTRY/EXIT order",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:42:17.1000086+05:30",
+  "messages": [
+    {
+      "id": "1511463829974814911",
+      "type": "Default",
+      "timestamp": "2026-06-03T01:47:38.706+05:30",
+      "timestampEdited": "2026-06-03T02:19:27.504+05:30",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Hello! Stages 2 and 3 of the solution checker don't seem to take into account the order of placing/removing blocks within the same bay & day.\nAttached is a simple example with two blocks. The solution should be allowed if we put block 1 before block 0, but not if we put block 0 before block 1, but both are rejected by the checker.\n\nDo we need to assume blocks can be placed/removed in an arbitrary order within the same day/bay? or should our algorithm provide the order?\nIf the latter case, how should we provide the order in the .json output file? (is it just the order of the list of operations per day?)",
+      "author": {
+        "id": "322041167627812864",
+        "name": ".renelle",
+        "discriminator": "0000",
+        "nickname": "Renelle",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/322041167627812864/21a7a3afc80d12af164314115351e520.png?size=512"
+      },
+      "attachments": [
+        {
+          "id": "1511463830126071979",
+          "url": "https://cdn.discordapp.com/attachments/1511463829974814911/1511463830126071979/valid_solution1.json?ex=6a3106a2&is=6a2fb522&hm=a2800579359a418305e755c5bb6777b31e1553ba314dc115c71d703399848a3f&",
+          "fileName": "valid_solution1.json",
+          "fileSizeBytes": 510
+        },
+        {
+          "id": "1511463830692167800",
+          "url": "https://cdn.discordapp.com/attachments/1511463829974814911/1511463830692167800/example1.json?ex=6a3106a2&is=6a2fb522&hm=d6a3e1d2cd964913f53d2242ec8583f378208be9ade4d7167bfdcbab919db37c&",
+          "fileName": "example1.json",
+          "fileSizeBytes": 857
+        },
+        {
+          "id": "1511463831207940136",
+          "url": "https://cdn.discordapp.com/attachments/1511463829974814911/1511463831207940136/test.py?ex=6a3106a3&is=6a2fb523&hm=3b7cad99a7ec791c208d710fbe6b88cee34ea1a09a493e3df519c619ddd533a1&",
+          "fileName": "test.py",
+          "fileSizeBytes": 384
+        },
+        {
+          "id": "1511463831736418364",
+          "url": "https://cdn.discordapp.com/attachments/1511463829974814911/1511463831736418364/Capture_decran_du_2026-06-02_22-13-44.png?ex=6a3106a3&is=6a2fb523&hm=d84e8c5790380f5387eaa08b8b07d5e2a539fcf53ac1e2f7c8be8f7e54e78232&",
+          "fileName": "Capture_decran_du_2026-06-02_22-13-44.png",
+          "fileSizeBytes": 13708
+        }
+      ],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1511468378378735938",
+      "type": "Default",
+      "timestamp": "2026-06-03T02:05:43.13+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Hi i had the same question, its mentioned that the algo should decide the order. But i am not sure how to convey the order",
+      "author": {
+        "id": "1378182176134402128",
+        "name": "pal471",
+        "discriminator": "0000",
+        "nickname": "Palani (Pal)",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1378182176134402128/5445ffd7ffb201a98393cbdf684ea4b1.png?size=512"
+      },
+      "attachments": [
+        {
+          "id": "1511468378102042836",
+          "url": "https://cdn.discordapp.com/attachments/1511463829974814911/1511468378102042836/IMG_7674.png?ex=6a310adf&is=6a2fb95f&hm=7d929885f863cc91f12c7583791c2bb598c312982281631cdba8a8785dade91d&",
+          "fileName": "IMG_7674.png",
+          "fileSizeBytes": 322664
+        }
+      ],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1511481219563388938",
+      "type": "Default",
+      "timestamp": "2026-06-03T02:56:44.707+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "This seems like a bug in the solution checker code. The operation (ENTRY/EXIT) order is determined by the list order, so your solution example says that block 1 enters before block 0, which should be feasible. We will fix and update util.py. Thanks for catching a bug!",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "❤️",
+            "code": "heart",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2764.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "322041167627812864",
+              "name": ".renelle",
+              "discriminator": "0000",
+              "nickname": "Renelle",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/322041167627812864/21a7a3afc80d12af164314115351e520.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1511482233154965585",
+      "type": "Default",
+      "timestamp": "2026-06-03T03:00:46.366+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "A little further explanation: Stage 2/3 should check the crane's operational feasibility against blocks ALREADY placed in the bay. Stage 5 is supposed to check the feasibility of the operation sequence for the same day. So, an infeasible operation order for the same day should be detected by Stage 5.",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4D",
+            "code": "thumbsup",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f44d.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "322041167627812864",
+              "name": ".renelle",
+              "discriminator": "0000",
+              "nickname": "Renelle",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/322041167627812864/21a7a3afc80d12af164314115351e520.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 4
+}

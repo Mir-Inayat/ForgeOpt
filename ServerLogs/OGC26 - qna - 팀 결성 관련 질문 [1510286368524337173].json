@@ -1,0 +1,97 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1510286368524337173",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "팀 결성 관련 질문",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-05T12:09:40.2827507+05:30",
+  "messages": [
+    {
+      "id": "1510286368524337173",
+      "type": "Default",
+      "timestamp": "2026-05-30T19:48:50.02+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "1인으로 참가 신청을 하고 이후 팀원을 추가할 수 있나요? 신청 페이지에서 한번 신청하면 확정되는 것인가요?",
+      "author": {
+        "id": "1510285487883948095",
+        "name": "iljjiggisang_55472",
+        "discriminator": "0000",
+        "nickname": "일찍기상",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1510442199265972244",
+      "type": "Reply",
+      "timestamp": "2026-05-31T06:08:02.964+05:30",
+      "timestampEdited": "2026-05-31T06:22:10.567+05:30",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "You can add or remove team members during the registration period, through the registration system. Please try! \nBut, after the registration closes, please mind that you can never change the team members.",
+      "author": {
+        "id": "1487685303073378505",
+        "name": "ckang_ssu",
+        "discriminator": "0000",
+        "nickname": "Organizer_CK",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1510285487883948095",
+          "name": "iljjiggisang_55472",
+          "discriminator": "0000",
+          "nickname": "일찍기상",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1510286368524337173",
+        "channelId": "1510286368524337173",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 2
+}

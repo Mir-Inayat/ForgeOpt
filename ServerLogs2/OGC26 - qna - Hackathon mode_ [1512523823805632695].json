@@ -1,0 +1,227 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1512523823805632695",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "Hackathon mode?",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:41:38.29154+05:30",
+  "messages": [
+    {
+      "id": "1512523823805632695",
+      "type": "Default",
+      "timestamp": "2026-06-05T23:59:40.929+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "It's an Online hackathon right? Can someone confirm it",
+      "author": {
+        "id": "784366554472251412",
+        "name": "manswini.",
+        "discriminator": "0000",
+        "nickname": "Manswini",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/784366554472251412/6e6cbcf1b27dc21b983b113f0872bc7f.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1512586070842150942",
+      "type": "Default",
+      "timestamp": "2026-06-06T04:07:01.779+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Please, refer to the document you can download from the official website.",
+      "author": {
+        "id": "1494869311196631061",
+        "name": "globaloptima.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chair",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1512697106886824059",
+      "type": "Reply",
+      "timestamp": "2026-06-06T11:28:14.835+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Can you please guide me to download the official document? Actually I have also the same doubt.",
+      "author": {
+        "id": "1016066326508351631",
+        "name": "abhishekkumar2672",
+        "discriminator": "0000",
+        "nickname": "Z+Security",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1016066326508351631/7f700839cbbf6f858b82764c992885e9.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1494869311196631061",
+          "name": "globaloptima.",
+          "discriminator": "0000",
+          "nickname": "Organizer_Chair",
+          "color": null,
+          "isBot": false,
+          "roles": [
+            {
+              "id": "1494871044199026888",
+              "name": "organizer",
+              "color": null,
+              "position": 1
+            }
+          ],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1512586070842150942",
+        "channelId": "1512523823805632695",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1512697927762444329",
+      "type": "Reply",
+      "timestamp": "2026-06-06T11:31:30.547+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Please visit the website, and click \"CHALLENGE PROBLEM\"",
+      "author": {
+        "id": "1494869311196631061",
+        "name": "globaloptima.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chair",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1016066326508351631",
+          "name": "abhishekkumar2672",
+          "discriminator": "0000",
+          "nickname": "Z+Security",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "https://cdn.discordapp.com/avatars/1016066326508351631/7f700839cbbf6f858b82764c992885e9.png?size=512"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1512697106886824059",
+        "channelId": "1512523823805632695",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1512698547336773692",
+      "type": "Reply",
+      "timestamp": "2026-06-06T11:33:58.265+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "OK, Thank You",
+      "author": {
+        "id": "1016066326508351631",
+        "name": "abhishekkumar2672",
+        "discriminator": "0000",
+        "nickname": "Z+Security",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1016066326508351631/7f700839cbbf6f858b82764c992885e9.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1494869311196631061",
+          "name": "globaloptima.",
+          "discriminator": "0000",
+          "nickname": "Organizer_Chair",
+          "color": null,
+          "isBot": false,
+          "roles": [
+            {
+              "id": "1494871044199026888",
+              "name": "organizer",
+              "color": null,
+              "position": 1
+            }
+          ],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1512697927762444329",
+        "channelId": "1512523823805632695",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 5
+}

@@ -1,0 +1,9 @@
+version: '3.8'
+services:
+  ogc2026:
+    build: .
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    stdin_open: true
+    tty: true

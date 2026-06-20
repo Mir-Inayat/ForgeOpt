@@ -1,0 +1,129 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1507706972428963900",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "이전 대회 소스코드는 어디서 볼 수 있나요?",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-05T12:10:34.5015036+05:30",
+  "messages": [
+    {
+      "id": "1507706972428963900",
+      "type": "Default",
+      "timestamp": "2026-05-23T16:59:14.068+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "이전 대회 소스코드는 어디서 볼 수 있나요?",
+      "author": {
+        "id": "1507706275696480309",
+        "name": "dondondon0222",
+        "discriminator": "0000",
+        "nickname": "돈돈돈",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/0.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4D",
+            "code": "thumbsup",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f44d.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "900295534022123530",
+              "name": "babatundeonabajo",
+              "discriminator": "0000",
+              "nickname": "Babatunde Onabajo",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/900295534022123530/61b2c6de85c662e8c4917b46f19fdb53.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1507739664339964118",
+      "type": "Reply",
+      "timestamp": "2026-05-23T19:09:08.427+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Here are the past challenge archives. \nhttps://ogchallenge.github.io/ogc/",
+      "author": {
+        "id": "1487685303073378505",
+        "name": "ckang_ssu",
+        "discriminator": "0000",
+        "nickname": "Organizer_CK",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+      },
+      "attachments": [],
+      "embeds": [
+        {
+          "title": "OGC - Optimization Grand Challenge",
+          "url": "https://ogchallenge.github.io/ogc/",
+          "timestamp": null,
+          "description": "Optimization Grand Challenge Portal",
+          "images": [],
+          "fields": [],
+          "inlineEmojis": []
+        }
+      ],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1507706275696480309",
+          "name": "dondondon0222",
+          "discriminator": "0000",
+          "nickname": "돈돈돈",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/0.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1507706972428963900",
+        "channelId": "1507706972428963900",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 2
+}

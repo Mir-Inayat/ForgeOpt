@@ -1,0 +1,8 @@
+VERSION            | FILE            | STATUS | TIME   | OBJECTIVE    | Z1 (Tardiness) | Z2 (Imbalance) | Z3 (Pref) 
+-------------------------------------------------------------------------------------------------------------------
+eval_compare/v1    | prob_36.json    | PASS  | 48.03s | 1771746.00   | Z1:2403.00     | Z2:2623.00     | Z3:12794.00
+eval_compare/v2    | prob_36.json    | PASS  | 59.42s | 42508878.00  | Z1:63486.00    | Z2:6637.00     | Z3:12083.00
+eval_compare/v3    | prob_36.json    | PASS  | 64.50s | 97230859.00  | Z1:145685.00   | Z2:18365.00    | Z3:3123.00
+eval_compare/v1    | prob_37.json    | PASS  | 64.37s | 17261121.00  | Z1:4945.00     | Z2:12759.00    | Z3:1214.00
+eval_compare/v2    | prob_37.json    | PASS  | 59.76s | 297927262.00 | Z1:88402.00    | Z2:18499.00    | Z3:5349.00
+eval_compare/v3    | prob_37.json    | PASS  | 60.28s | 320316119.00 | Z1:95679.00    | Z2:16103.00    | Z3:2256.00

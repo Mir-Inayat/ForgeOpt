@@ -1,0 +1,241 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1512070223946059926",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "The leaderboard will always tell us our rank bracket based on our best submission so far right?",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-05T12:08:39.4047594+05:30",
+  "messages": [
+    {
+      "id": "1512070223946059926",
+      "type": "Default",
+      "timestamp": "2026-06-04T17:57:14.295+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "The leaderboard will always tell us our rank bracket based on our best submission so far and not just our latest submission right?",
+      "author": {
+        "id": "689887727356739693",
+        "name": "soulslayer0101",
+        "discriminator": "0000",
+        "nickname": "Chirag",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/689887727356739693/33e7d42b36e5d3158aaf8487965e0523.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1512072684568186890",
+      "type": "Default",
+      "timestamp": "2026-06-04T18:07:00.953+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "The leaderboard is always based on your latest submission.",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1512076657924636843",
+      "type": "Default",
+      "timestamp": "2026-06-04T18:22:48.275+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Thanks for the clarification. I'd like to request to reconsider using the latest submission for leaderboard scoring rather than each team's best submission.\n\nThere are a couple of reasons why:\n\n1. **It makes it difficult to evaluate our own progress.** If a stronger submission is followed by a weaker one, the weaker result effectively replaces the better one. Given that leaderboard updates are only published hourly, it's often hard to immediately detect when this has happened, making it challenging to understand which of our approaches is actually performing best.\n\n2. **It creates uncertainty around the leaderboard itself.** A team's ranking can change even when nobody has improved their solution, simply because other teams have submitted weaker versions more recently. As a result, the leaderboard can end up reflecting the timing of submissions rather than the quality of each team's strongest work.\n\nCould you also clarify how the final rankings will be determined? Will they be based on a final evaluation of all submissions, or is it the responsibility of each team to ensure that their best-performing solution is the last one submitted? The latter would be particularly challenging, as it would require teams to accurately predict which version is their strongest before the competition concludes.\n\nUsing each team's best submission for ranking would provide a more stable and transparent view of the competition and also let teams focus on the things that really matter. It would also encourage experimentation and iteration without the risk of unintentionally harming a team's standing. If there is a specific reason the competition is structured around the latest submission, I would genuinely appreciate understanding the rationale. However, from a participant's perspective, ranking by best submission seems both fairer and more reflective of actual performance.\n\nThank you for considering this feedback. I look forward to hearing your thoughts.",
+      "author": {
+        "id": "689887727356739693",
+        "name": "soulslayer0101",
+        "discriminator": "0000",
+        "nickname": "Chirag",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/689887727356739693/33e7d42b36e5d3158aaf8487965e0523.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "➕",
+            "code": "heavy_plus_sign",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2795.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "1222493511748681780",
+              "name": "mir_i30",
+              "discriminator": "0000",
+              "nickname": "Mir Inayat Ahmed",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1222493511748681780/a55270a4c946934785e06aa556c17580.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1512078850862088315",
+      "type": "Default",
+      "timestamp": "2026-06-04T18:31:31.112+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "It is hard to determine which is the team’s best submission because the scores are based on relative performance to other teams submissions. Your score can vary even if you haven’t submitted more submissions when other teams’ latest submissions change.",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1512107864234262549",
+      "type": "Default",
+      "timestamp": "2026-06-04T20:26:48.439+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "I understand the difficulty, given the scoring mechanism, tracking a single \"best submission\" might be tricky without being computationally expensive. \nI'm still curious, though, about how we might at least tell which of our own solutions is stronger.\nCould I offer two suggestions?\n1) Could we get the problem-by-problem objective values for our algorithm's runs on the test set? Even just that would let us compare two of our own submissions against each other directly, since the objective value of a solution doesn't depend on other teams.\n2) For the final standings, could you take all of a team's submissions into account rather than only the latest one? With the 12-hour cooldown already limiting submission volume, I'd hope this stays computationally feasible.",
+      "author": {
+        "id": "689887727356739693",
+        "name": "soulslayer0101",
+        "discriminator": "0000",
+        "nickname": "Chirag",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/689887727356739693/33e7d42b36e5d3158aaf8487965e0523.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1512215898868682873",
+      "type": "Default",
+      "timestamp": "2026-06-05T03:36:05.903+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "1) The evaluation will reply to the email used to submit the algorithm with objective values (if feasible) for hidden problems when the evaluation finishes. So, you will know how each submission performs for the hidden instances. 2) Every team should have an equal chance to compete. We don't want to punish teams with fewer submissions.",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1512331152550002708",
+      "type": "Default",
+      "timestamp": "2026-06-05T11:14:04.522+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "And just wanted to confirm that the final selection will happen based on the “latest” submission right? \nSo it is very important that every team has to make sure their last submission is their “best”",
+      "author": {
+        "id": "689887727356739693",
+        "name": "soulslayer0101",
+        "discriminator": "0000",
+        "nickname": "Chirag",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/689887727356739693/33e7d42b36e5d3158aaf8487965e0523.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 7
+}

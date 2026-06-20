@@ -1,0 +1,97 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1515158967012032645",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "Inquiry About Competition Registration",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:40:12.7191546+05:30",
+  "messages": [
+    {
+      "id": "1515158967012032645",
+      "type": "Default",
+      "timestamp": "2026-06-13T06:30:48.028+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "I only learned about the competition yesterday afternoon, so unfortunately I missed the registration deadline.\n\nWould it still be possible to submit an application and participate at this point?\n\nI would greatly appreciate your consideration. Thank you for your time.",
+      "author": {
+        "id": "1515157743286222888",
+        "name": "donyoung_91796",
+        "discriminator": "0000",
+        "nickname": "donyoung",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1515159504138928149",
+      "type": "Reply",
+      "timestamp": "2026-06-13T06:32:56.089+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Thank you for your interest in the competition. Unfortunately, the registration deadline has already passed, and we are unable to accept any additional applications at this stage.",
+      "author": {
+        "id": "1487685303073378505",
+        "name": "ckang_ssu",
+        "discriminator": "0000",
+        "nickname": "Organizer_CK",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1515157743286222888",
+          "name": "donyoung_91796",
+          "discriminator": "0000",
+          "nickname": "donyoung",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1515158967012032645",
+        "channelId": "1515158967012032645",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 2
+}

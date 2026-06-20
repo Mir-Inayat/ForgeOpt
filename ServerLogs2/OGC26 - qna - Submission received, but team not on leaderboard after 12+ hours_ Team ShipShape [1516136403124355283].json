@@ -1,0 +1,48 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1516136403124355283",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "Submission received, but team not on leaderboard after 12+ hours: Team ShipShape",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:44:07.9184139+05:30",
+  "messages": [
+    {
+      "id": "1516136403124355283",
+      "type": "Default",
+      "timestamp": "2026-06-15T23:14:46.957+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Hi, \n\nwe submitted our algorithm code and its been around today (Team ShipShape,) \nbut our team name still doesn't appear on the leaderboard after 12+ hours. \nCould you confirm whether our submission was received and is being evaluated? \nThank you!",
+      "author": {
+        "id": "458113047324524544",
+        "name": "ujwal240",
+        "discriminator": "0000",
+        "nickname": "Stitch",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/458113047324524544/a236ea5ef71722e6a0f60d7efb26668a.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 1
+}

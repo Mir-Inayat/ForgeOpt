@@ -1,0 +1,97 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1510636247545286826",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "예선진행방식은 어떻게 되는 건지 궁금합니다.",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-05T12:09:32.3699319+05:30",
+  "messages": [
+    {
+      "id": "1510636247545286826",
+      "type": "Default",
+      "timestamp": "2026-05-31T18:59:07.679+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "6/15부터 매일매일 업데이트나 수행해야하는 과제가 있는 건가요? 아니면 6/15~7/28 이내에만 주어지는 과제를 수행하면 되는 건가요?",
+      "author": {
+        "id": "696027239569031178",
+        "name": "rianyang_",
+        "discriminator": "0000",
+        "nickname": "리아냥",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/0.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1510637558445510798",
+      "type": "Reply",
+      "timestamp": "2026-05-31T19:04:20.222+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "There’s no daily mission. You can upload your solution algorithm anytime during the competition.",
+      "author": {
+        "id": "1487685303073378505",
+        "name": "ckang_ssu",
+        "discriminator": "0000",
+        "nickname": "Organizer_CK",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "696027239569031178",
+          "name": "rianyang_",
+          "discriminator": "0000",
+          "nickname": "리아냥",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/0.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1510636247545286826",
+        "channelId": "1510636247545286826",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 2
+}

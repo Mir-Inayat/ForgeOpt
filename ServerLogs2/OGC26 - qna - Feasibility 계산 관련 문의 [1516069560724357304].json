@@ -1,0 +1,207 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1516069560724357304",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "Feasibility 계산 관련 문의",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:37:54.4259737+05:30",
+  "messages": [
+    {
+      "id": "1516069560724357304",
+      "type": "Default",
+      "timestamp": "2026-06-15T18:49:10.487+05:30",
+      "timestampEdited": "2026-06-15T18:49:53.204+05:30",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "안녕하십니까, 금일 training 문제를 풀다가 겹치지 않는데 겹침 판정이 나오는 경우를 보고  문의드립니다.\n\nTraining set의 Prob 35번의 두 개의 도형을 보면 겹침 판정이 나오는데, 사실 해당 부분은 겹치지 않는 것으로 보입니다.\nBlock_id 110번(orientation 5)과 15번(orientation 0)를 (50,25)와 (75,0)에 배치하면 위 부분의 변에 겹침이 발생한다고 판정하는데, 겹치는 변의 좌표로 보면 겹침이 발생하지 않는 것으로 판단됩니다.\n\n110번(orientation 5) 상대 좌표 표시 변: (0.0, 0.0) -> (6.1354, -6.1354) [기울기 -1]\n                                       절대 좌표 표시 변: (50.0, 25.0) -> (56.1354, 18.8646)\n15번(orientation 0) 상대 좌표 표시 변: (-19.1932, 19.1932) -> (-11.5159,11.5159) [기울기 -1] /\n                                      절대 좌표 표시 변: (55.8068, 19.1932) -> (63.4841, 11.5159)\n\n둘다 동일한 직선의 방정식 x + y = 75를 가져서 edge를 share 하는 것으로 보이는데,  겹침 판정이 발생하는 것으로 보여 부동소수점 계산 오류가 아닌가하여 문의드립니다.",
+      "author": {
+        "id": "1513387158688497719",
+        "name": "wbpark.pusan.ac.kr",
+        "discriminator": "0000",
+        "nickname": "wbpark",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+      },
+      "attachments": [
+        {
+          "id": "1516069560992927835",
+          "url": "https://cdn.discordapp.com/attachments/1516069560724357304/1516069560992927835/gui_alg_tester.png?ex=6a314d4e&is=6a2ffbce&hm=d4816373c4c59cb3279345c59ca86255883d1efbe41c5625458cb51661e5a430&",
+          "fileName": "gui_alg_tester.png",
+          "fileSizeBytes": 79778
+        }
+      ],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4D",
+            "code": "thumbsup",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f44d.svg"
+          },
+          "count": 2,
+          "users": [
+            {
+              "id": "392551439056240642",
+              "name": "zxccc__zxxxz",
+              "discriminator": "0000",
+              "nickname": "Liv",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+            },
+            {
+              "id": "749193147531132928",
+              "name": "_lhyunn_",
+              "discriminator": "0000",
+              "nickname": "이 현",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/749193147531132928/71fc0ba1aa8fb7d18342c0d79d248244.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1516073033541091398",
+      "type": "Default",
+      "timestamp": "2026-06-15T19:02:58.471+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Yes, there can be a numerical error in calculating the intersection of two polygons. This is why we provide the function check_feasibility(), which has the final say on whether the solution is feasible. Your judgment on the feasibility should be based on the provided function, not other methods (such as the analytical method you showed).",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1516075761138925729",
+      "type": "Default",
+      "timestamp": "2026-06-15T19:13:48.781+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Another note: when you zoom in on the attached screenshot, you can see a red segment between two blocks. This is the supposedly intersection area calculated by the function check_feasibility().",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1516078176730615829",
+      "type": "Default",
+      "timestamp": "2026-06-15T19:23:24.703+05:30",
+      "timestampEdited": "2026-06-15T19:24:21.402+05:30",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "답변 감사합니다. 말씀대로 제공된 check_feasibility를 기준으로 삼겠습니다.\n다만 채점기 개선에 참고가 될까 하여 한 가지 조심스럽게 제안드립니다: 모든 좌표가 4자리 소수라, 좌표를 10000배하여 정수로 변환한 뒤 교집합을 계산하면 이런 부동소수점 노이즈가 사라질 것으로 보입니다. \n밀도가 높은 배치에서 같은 영향을 받을 수 있어 공유드립니다. 감사합니다.",
+      "author": {
+        "id": "1513387158688497719",
+        "name": "wbpark.pusan.ac.kr",
+        "discriminator": "0000",
+        "nickname": "wbpark",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1516080525079613662",
+      "type": "Default",
+      "timestamp": "2026-06-15T19:32:44.593+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Thanks for a good suggestion. Actually, it's impossible to address all edge cases because the block shape can be quite arbitrary. For example, the shown example is a special case in which many block edges are orthogonal. For more complex block shapes, simple scaling may not work. How to address this technical difficulty is another interesting point we want the teams to ponder.",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 5
+}

@@ -1,0 +1,113 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1516023618167898222",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "Python Dependency Management",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:38:10.7211352+05:30",
+  "messages": [
+    {
+      "id": "1516023618167898222",
+      "type": "Default",
+      "timestamp": "2026-06-15T15:46:36.928+05:30",
+      "timestampEdited": "2026-06-15T15:47:19.842+05:30",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "*When the algorithm reads or loads libraries, avoid using absolute paths. Put\neverything alongside myalgorithm.py and use relative paths for other files.*\n\nDoes this mean any dependencies beyond what's listed in the environment.yaml are to be user-supplied? Is there an option for customizing the python project dependencies? \uD83D\uDE42",
+      "author": {
+        "id": "952341051073515521",
+        "name": "lh8922",
+        "discriminator": "0000",
+        "nickname": "Lars",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDE42",
+          "code": "slight_smile",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f642.svg"
+        }
+      ]
+    },
+    {
+      "id": "1516031040542605416",
+      "type": "Default",
+      "timestamp": "2026-06-15T16:16:06.56+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Yes, you can include all your dependencies in a single zip file, which will be extracted to a folder. Then, you directly import the dependencies from the local folder.",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1516035853351387136",
+      "type": "Default",
+      "timestamp": "2026-06-15T16:35:14.023+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "All right, as long as they don't exceed the 15MB, this sounds fine. Thank you.",
+      "author": {
+        "id": "952341051073515521",
+        "name": "lh8922",
+        "discriminator": "0000",
+        "nickname": "Lars",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 3
+}

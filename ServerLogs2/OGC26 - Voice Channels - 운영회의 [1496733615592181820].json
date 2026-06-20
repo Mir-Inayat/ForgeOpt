@@ -1,0 +1,22 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1496733615592181820",
+    "type": "GuildVoiceChat",
+    "categoryId": "1494471374398427197",
+    "category": "Voice Channels",
+    "name": "운영회의",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:37:25.7084691+05:30",
+  "messages": [],
+  "messageCount": 0
+}

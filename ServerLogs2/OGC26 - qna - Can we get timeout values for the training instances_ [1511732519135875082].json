@@ -1,0 +1,449 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1511732519135875082",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "Can we get timeout values for the training instances?",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:42:07.1158772+05:30",
+  "messages": [
+    {
+      "id": "1511732519135875082",
+      "type": "Default",
+      "timestamp": "2026-06-03T19:35:19.194+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "I was wondering if it would be possible to get approximate timeout values for the training problems, so we can get a real understanding of performance and not over/underestimate our solutions.",
+      "author": {
+        "id": "689887727356739693",
+        "name": "soulslayer0101",
+        "discriminator": "0000",
+        "nickname": "Chirag",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/689887727356739693/33e7d42b36e5d3158aaf8487965e0523.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4D",
+            "code": "thumbsup",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f44d.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "699987092977090620",
+              "name": "choiminyeong",
+              "discriminator": "0000",
+              "nickname": "lospollos",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1511738367732093038",
+      "type": "Default",
+      "timestamp": "2026-06-03T19:58:33.608+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "During the preliminary and final stages, the time limits for the hidden test instances are expected to range from tens of seconds to tens of minutes.\n\n​Since the exact limits for a given instnace may vary, we highly recommend testing your algorithm across a variety of time bounds on the training instances to ensure both efficiency and robustness.",
+      "author": {
+        "id": "1494869311196631061",
+        "name": "globaloptima.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chair",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1511741960791134339",
+      "type": "Reply",
+      "timestamp": "2026-06-03T20:12:50.26+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Could you provide more concrete info? For example, what approximate time limits apply to instances with 100 blocks and 300 blocks respectively? thanks",
+      "author": {
+        "id": "1509053661421109318",
+        "name": "renjun_03395",
+        "discriminator": "0000",
+        "nickname": "renjun",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/2.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "☝️",
+            "code": "point_up",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/261d.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "689887727356739693",
+              "name": "soulslayer0101",
+              "discriminator": "0000",
+              "nickname": "Chirag",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/689887727356739693/33e7d42b36e5d3158aaf8487965e0523.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [
+        {
+          "id": "1494869311196631061",
+          "name": "globaloptima.",
+          "discriminator": "0000",
+          "nickname": "Organizer_Chair",
+          "color": null,
+          "isBot": false,
+          "roles": [
+            {
+              "id": "1494871044199026888",
+              "name": "organizer",
+              "color": null,
+              "position": 1
+            }
+          ],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1511738367732093038",
+        "channelId": "1511732519135875082",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1511748362284830881",
+      "type": "Default",
+      "timestamp": "2026-06-03T20:38:16.495+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Yeah the main reason I wanted to ask this was just to get an approximate idea. So that we know what is considered to be a 10 minute problem and what is considered to be a 10 sec problem",
+      "author": {
+        "id": "689887727356739693",
+        "name": "soulslayer0101",
+        "discriminator": "0000",
+        "nickname": "Chirag",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/689887727356739693/33e7d42b36e5d3158aaf8487965e0523.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1511748639503024129",
+      "type": "Default",
+      "timestamp": "2026-06-03T20:39:22.589+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "As mentioned, the ranges provided are the most concrete guidelines we can offer at this stage.\n​In this competition, the time limit is not determined solely by the number of blocks. Even for instances with the same size (e.g., 100 or 300 blocks), the computational complexity can vary significantly depending on the internal data structure, constraint density, and tight bounds. Therefore, a 100-block instance might have a tighter or looser time limit than expected.\n​This is why we highly recommend testing your algorithm under various time constraints for the same instance size (for example, benchmarking a 100-block training instance at 30 seconds, 2 minutes, and 5 minutes). Developing a solution that adapts well to different time allocations is a key part of the challenge.",
+      "author": {
+        "id": "1494869311196631061",
+        "name": "globaloptima.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chair",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4D\uD83C\uDFFB",
+            "code": "thumbsup_tone1",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f44d-1f3fb.svg"
+          },
+          "count": 3,
+          "users": [
+            {
+              "id": "591693664183386121",
+              "name": "imangali_qant",
+              "discriminator": "0000",
+              "nickname": "Arseniy",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/591693664183386121/9778a33fd8510bf37d7b351369d19251.png?size=512"
+            },
+            {
+              "id": "689887727356739693",
+              "name": "soulslayer0101",
+              "discriminator": "0000",
+              "nickname": "Chirag",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/689887727356739693/33e7d42b36e5d3158aaf8487965e0523.png?size=512"
+            },
+            {
+              "id": "952341051073515521",
+              "name": "lh8922",
+              "discriminator": "0000",
+              "nickname": "Lars",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1511751147118137475",
+      "type": "Default",
+      "timestamp": "2026-06-03T20:49:20.451+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "One more tip:\nAs a practical starting point, we recommend using the execution time of the provided baseline code as your initial reference. You can measure how long the baseline takes on a specific training instance, and then test your own algorithm by allocating more or less time around that benchmark.",
+      "author": {
+        "id": "1494869311196631061",
+        "name": "globaloptima.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chair",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1511751217468932097",
+      "type": "Reply",
+      "timestamp": "2026-06-03T20:49:37.224+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "When the preliminary stage opens, will we be able to see on which exact instances our submission failed (if any), and when did they timeout?",
+      "author": {
+        "id": "591693664183386121",
+        "name": "imangali_qant",
+        "discriminator": "0000",
+        "nickname": "Arseniy",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/591693664183386121/9778a33fd8510bf37d7b351369d19251.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1494869311196631061",
+          "name": "globaloptima.",
+          "discriminator": "0000",
+          "nickname": "Organizer_Chair",
+          "color": null,
+          "isBot": false,
+          "roles": [
+            {
+              "id": "1494871044199026888",
+              "name": "organizer",
+              "color": null,
+              "position": 1
+            }
+          ],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1511748639503024129",
+        "channelId": "1511732519135875082",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1511751351820877934",
+      "type": "Reply",
+      "timestamp": "2026-06-03T20:50:09.256+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Thank you for the helpful advice!",
+      "author": {
+        "id": "591693664183386121",
+        "name": "imangali_qant",
+        "discriminator": "0000",
+        "nickname": "Arseniy",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/591693664183386121/9778a33fd8510bf37d7b351369d19251.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1494869311196631061",
+          "name": "globaloptima.",
+          "discriminator": "0000",
+          "nickname": "Organizer_Chair",
+          "color": null,
+          "isBot": false,
+          "roles": [
+            {
+              "id": "1494871044199026888",
+              "name": "organizer",
+              "color": null,
+              "position": 1
+            }
+          ],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1511751147118137475",
+        "channelId": "1511732519135875082",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1511753607257657385",
+      "type": "Reply",
+      "timestamp": "2026-06-03T20:59:06.994+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Yes. Once your submission is processed, you will receive a status report at the email address used for submission. This report will include information on whether your code successfully completed or timed out,",
+      "author": {
+        "id": "1494869311196631061",
+        "name": "globaloptima.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chair",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "591693664183386121",
+          "name": "imangali_qant",
+          "discriminator": "0000",
+          "nickname": "Arseniy",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "https://cdn.discordapp.com/avatars/591693664183386121/9778a33fd8510bf37d7b351369d19251.png?size=512"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1511751217468932097",
+        "channelId": "1511732519135875082",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 9
+}

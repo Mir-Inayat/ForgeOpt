@@ -1,0 +1,170 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1515352877558665356",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "Temporal Bay Constraints",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:39:58.3890624+05:30",
+  "messages": [
+    {
+      "id": "1515352877558665356",
+      "type": "Default",
+      "timestamp": "2026-06-13T19:21:19.905+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Hello, and thank you for creating this great and interesting challenge. I've read through the problem statement and would like to ask how to interpret the following statement from section 1.3:\n\n`Nonetheless, we assume that **all** EXIT operations must be done before **any** ENTRY operations.`\n\nSince it appears in section 1.3, I assume this holds per bay. Consequently, it would be impossible to start any ENTRY into a bay given that the bays are initially empty. I therefore assume the rule should only apply after the first batch of entries. However, even with this assumption, I'd be very grateful if you could clarify why a bay must be locked until every block has been processed, so that all blocks are removed at once before any new block is added. It would also mean we could remove all blocks and then put back only the ones we'd like to keep longer, which is probably not what the constraint represents.",
+      "author": {
+        "id": "952341051073515521",
+        "name": "lh8922",
+        "discriminator": "0000",
+        "nickname": "Lars",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1515354031747371058",
+      "type": "Default",
+      "timestamp": "2026-06-13T19:25:55.085+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "That requirement concerns multiple operations on the same day. Try the algorithm tester with the baseline algorithm. You will understand what it means.",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1515450314960932955",
+      "type": "Default",
+      "timestamp": "2026-06-14T01:48:30.792+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Thank you for the quick response and clarification. I've examined the tester app, really a good one. I could confirm that my assumption holds, a bay is locked until all blocks from one day have been removed. Only then one or more new blocks can enter within one day. Then the bay is locked again. Does this represent some kind of warehousing process, as it seems not efficient to lock a large bay until every block from a single batch has been processed, possibly taking  several days, while another block might be released and could already be placed into the bay. \uD83E\uDD14",
+      "author": {
+        "id": "952341051073515521",
+        "name": "lh8922",
+        "discriminator": "0000",
+        "nickname": "Lars",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83E\uDD14",
+          "code": "thinking",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f914.svg"
+        }
+      ]
+    },
+    {
+      "id": "1515464075423776788",
+      "type": "Default",
+      "timestamp": "2026-06-14T02:43:11.542+05:30",
+      "timestampEdited": "2026-06-14T02:47:15.981+05:30",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "The constraint applies only to operations on the same \"day\". For example, if on a given day you would like to perform one EXIT operation and two ENTRY operations, it means that the EXIT operation must be performed first, followed by the two ENTRY operations. Because an EXIT operation creates additional space in the bay, so there is no reason to perform an ENTRY operation before the EXIT operations for that day. Therefore, the constraint does not mean that a bay must remain \"locked\" until all blocks in the bay removed. The constraint simply specifies the order of operations within a given \"day\": all EXIT operations for that day must be done before any ENTRY operations.",
+      "author": {
+        "id": "1512079407907602434",
+        "name": "seulgi_ogc",
+        "discriminator": "0000",
+        "nickname": "Organizer_seulgi",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1512079407907602434/f7f2e9361e8a54ce6e72580ac7b967af.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1515475655599325214",
+      "type": "Default",
+      "timestamp": "2026-06-14T03:29:12.471+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Now I understand, thank you. So the constraint holds for the set of allocated operations per bay per day. I'm happy about the clarification, thanks once again.",
+      "author": {
+        "id": "952341051073515521",
+        "name": "lh8922",
+        "discriminator": "0000",
+        "nickname": "Lars",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 5
+}

@@ -1,0 +1,97 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1516007359539839157",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "Multiple submissions?",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:38:17.704062+05:30",
+  "messages": [
+    {
+      "id": "1516007359539839157",
+      "type": "Default",
+      "timestamp": "2026-06-15T14:42:00.569+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "if we see that after updating of leaderboard our team isnt in any tier then can we re submit for better resuts??",
+      "author": {
+        "id": "725081294333149314",
+        "name": "wardaddy9274",
+        "discriminator": "0000",
+        "nickname": "wardaddy",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/725081294333149314/3a3a53aaa22a08cdc837ef75762e0f7d.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1516010523320127530",
+      "type": "Reply",
+      "timestamp": "2026-06-15T14:54:34.873+05:30",
+      "timestampEdited": "2026-06-15T14:54:43.652+05:30",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "From Problem Statement: A new submission cannot be accepted if the previous accepted submission time is not before the predefined cooldown period (12 hours).",
+      "author": {
+        "id": "1487685303073378505",
+        "name": "ckang_ssu",
+        "discriminator": "0000",
+        "nickname": "Organizer_CK",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "725081294333149314",
+          "name": "wardaddy9274",
+          "discriminator": "0000",
+          "nickname": "wardaddy",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "https://cdn.discordapp.com/avatars/725081294333149314/3a3a53aaa22a08cdc837ef75762e0f7d.png?size=512"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1516007359539839157",
+        "channelId": "1516007359539839157",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 2
+}

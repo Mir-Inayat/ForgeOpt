@@ -1,0 +1,80 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1515458047688970310",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "연습문제 Set2 관련 질문",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:40:02.2455685+05:30",
+  "messages": [
+    {
+      "id": "1515458047688970310",
+      "type": "Default",
+      "timestamp": "2026-06-14T02:19:14.418+05:30",
+      "timestampEdited": "2026-06-14T02:22:37.824+05:30",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "새로 업로드 해 주신 연습문제(Set 2)를 보니 문제의 성격이 좀 달라진 것 같습니다. (산업공학회에서 문제설명 당시 인스턴스들을 미리 만들어놓고 추출하셨다고 한 이야기를 들은 기억이 있습니다!) \n\n앞으로도 추가될 연습문제 or 예선 이후의 본선에서 바뀔 가능성이 있다고 봐야 할까요?",
+      "author": {
+        "id": "749193147531132928",
+        "name": "_lhyunn_",
+        "discriminator": "0000",
+        "nickname": "바나나맛우유",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/749193147531132928/71fc0ba1aa8fb7d18342c0d79d248244.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1515466714735706274",
+      "type": "Default",
+      "timestamp": "2026-06-14T02:53:40.803+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Yes. The future instances may have different characteristics.",
+      "author": {
+        "id": "1512079407907602434",
+        "name": "seulgi_ogc",
+        "discriminator": "0000",
+        "nickname": "Organizer_seulgi",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1512079407907602434/f7f2e9361e8a54ce6e72580ac7b967af.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 2
+}

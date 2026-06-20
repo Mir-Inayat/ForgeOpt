@@ -1,0 +1,146 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1514793997539741706",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "참가 신청 및 팀 생성",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:40:30.1530664+05:30",
+  "messages": [
+    {
+      "id": "1514793997539741706",
+      "type": "Default",
+      "timestamp": "2026-06-12T06:20:32.525+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "안녕하세요 어제 참가 신청 및 팀원 등록을 완료하였습니다.\n다름이 아니라, member를 적는 칸에 저 스스로를 적지 않고 나머지 2명의 다른 팀원의 정보만 기입하였는데 괜찮은지 궁금합니다. 감사합니다.",
+      "author": {
+        "id": "1456939470573015135",
+        "name": "goyeonjun_19825",
+        "discriminator": "0000",
+        "nickname": "고연준",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1514794702602502144",
+      "type": "Reply",
+      "timestamp": "2026-06-12T06:23:20.625+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "팀장을 포함하여 팀원 전체의 정보를 입력해야 합니다. 팀대표 메일로 다시 로그인 하셔서 입력 바랍니다.",
+      "author": {
+        "id": "1487685303073378505",
+        "name": "ckang_ssu",
+        "discriminator": "0000",
+        "nickname": "Organizer_CK",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1456939470573015135",
+          "name": "goyeonjun_19825",
+          "discriminator": "0000",
+          "nickname": "고연준",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1514793997539741706",
+        "channelId": "1514793997539741706",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1514795762322509824",
+      "type": "Reply",
+      "timestamp": "2026-06-12T06:27:33.282+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "넵 수정하였습니다. 감사합니다.",
+      "author": {
+        "id": "1456939470573015135",
+        "name": "goyeonjun_19825",
+        "discriminator": "0000",
+        "nickname": "고연준",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1487685303073378505",
+          "name": "ckang_ssu",
+          "discriminator": "0000",
+          "nickname": "Organizer_CK",
+          "color": null,
+          "isBot": false,
+          "roles": [
+            {
+              "id": "1494871044199026888",
+              "name": "organizer",
+              "color": null,
+              "position": 1
+            }
+          ],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1514794702602502144",
+        "channelId": "1514793997539741706",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 3
+}

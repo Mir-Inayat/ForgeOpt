@@ -1,0 +1,797 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1496743190873768106",
+    "type": "GuildTextChat",
+    "categoryId": "1494471373945438289",
+    "category": "Text Channels",
+    "name": "announce",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:37:31.149542+05:30",
+  "messages": [
+    {
+      "id": "1509792116451184661",
+      "type": "Default",
+      "timestamp": "2026-05-29T11:04:51.143+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": true,
+      "content": "\uD83D\uDCCC Welcome to the official OGC2026 Discord server! We’re delighted to have you join us and look forward to exciting competition season ahead. \uD83C\uDF89\nWe’re excited to kick off the OGC2026 journey with you. As you prepare the competition, please find below the information on obtaining solver licenses.\nPlease note that obtaining a solver license is only necessary if you plan to hse the corressponding solver in your algorithm or solution. \n\n[Solver License Information for OGC 2026 Participants]\nParticipants requiring solver licenses for OGC 2026 may obtain them as follows:\n■ Gurobi\nPlease visit the Gurobi website (https://www.gurobi.com) and submit a request via the Contact Us form. In the \"WHAT CAN WE HELP YOU WITH?\" section, please state that you require a license for participation in OGC 2026.\nAcademic Licenses are provided through Gurobi's self-service process and do not require approval from the organizers.\n■ Xpress\nFor an Xpress participant license, please send your request to:\nsupport@optimasolution.co.kr\nPlease include a note that you are participating in OGC 2026 when submitting your request.\n\nWe will continue to share important competition updates and resources in this Discord server. \uD83D\uDE0A\nIf you have any questions, feel free to reach out through the Discord channels.\nGood luck, and we look forward to seeing your innovative ideas and optimization solutions throughout OGC2026!\uD83D\uDE80",
+      "author": {
+        "id": "1503980591631040532",
+        "name": "jrm.lee",
+        "discriminator": "0000",
+        "nickname": "OGC2026 Organizer JERIMI",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+      },
+      "attachments": [],
+      "embeds": [
+        {
+          "title": "The Leader in Decision Intelligence Technology | Gurobi",
+          "url": "https://www.gurobi.com/",
+          "timestamp": null,
+          "description": "Transform your complex business challenges into an optimized plan of action—powered by Gurobi's world-leading solver technology.",
+          "thumbnail": {
+            "url": "https://images-ext-1.discordapp.net/external/bduVVg2drcQEUAC_ZmmI0cJGhCnjMRY03bu499iWPn8/https/framerusercontent.com/images/FAMuYjLmJZzy8esuVJVhAeGuk.jpg",
+            "canonicalUrl": "https://framerusercontent.com/images/FAMuYjLmJZzy8esuVJVhAeGuk.jpg",
+            "width": 1200,
+            "height": 630
+          },
+          "images": [],
+          "fields": [],
+          "inlineEmojis": []
+        }
+      ],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "❤️",
+            "code": "heart",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2764.svg"
+          },
+          "count": 2,
+          "users": [
+            {
+              "id": "339306019161243649",
+              "name": "junghhwang",
+              "discriminator": "0000",
+              "nickname": "호영님",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+            },
+            {
+              "id": "910147032784715786",
+              "name": "roronoazoro6152",
+              "discriminator": "0000",
+              "nickname": "roronoazoro6152",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/910147032784715786/8eb731352d26a028bfaceccdca5cb47c.png?size=512"
+            }
+          ]
+        },
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83E\uDD29",
+            "code": "star_struck",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f929.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "1487692375089483797",
+              "name": "chungmok.",
+              "discriminator": "0000",
+              "nickname": "Chungmok",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDCCC",
+          "code": "pushpin",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4cc.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83C\uDF89",
+          "code": "tada",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f389.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDE0A",
+          "code": "blush",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f60a.svg"
+        },
+        {
+          "id": "",
+          "name": "\uD83D\uDE80",
+          "code": "rocket",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f680.svg"
+        }
+      ]
+    },
+    {
+      "id": "1509792153281499176",
+      "type": "ChannelPinnedMessage",
+      "timestamp": "2026-05-29T11:04:59.924+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Pinned a message.",
+      "author": {
+        "id": "1503980591631040532",
+        "name": "jrm.lee",
+        "discriminator": "0000",
+        "nickname": "OGC2026 Organizer JERIMI",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "reference": {
+        "type": "Default",
+        "messageId": "1509792116451184661",
+        "channelId": "1496743190873768106",
+        "guildId": null
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1510823493447450734",
+      "type": "Default",
+      "timestamp": "2026-06-01T07:23:10.581+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Here is an announcement regarding the June 1st update.\n--------------------------------------\nHello OGC 2026 participants,\n\nThe materials on the Challenge Problem page have been updated as follows:\nThe Problem Statement and The Baseline Algorithm & Development Environment has been updated with v1.1 changes.\nAdditionally, you can download The Training Problem Instances.\n\nPlease check the latest files from the Problem page.\nThank you.\uD83D\uDE0A",
+      "author": {
+        "id": "1496065982114959361",
+        "name": "organizer_100",
+        "discriminator": "0000",
+        "nickname": "Organizer_100",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1496065982114959361/56e767b828cb3155d62fb44a5527e06a.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83E\uDD29",
+            "code": "star_struck",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f929.svg"
+          },
+          "count": 7,
+          "users": [
+            {
+              "id": "322041167627812864",
+              "name": ".renelle",
+              "discriminator": "0000",
+              "nickname": "Renelle",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/322041167627812864/21a7a3afc80d12af164314115351e520.png?size=512"
+            },
+            {
+              "id": "759451293898113114",
+              "name": "benz0206",
+              "discriminator": "0000",
+              "nickname": "benz_mercedes",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/759451293898113114/9f8e5715808ce0a327717abde989e9bd.png?size=512"
+            },
+            {
+              "id": "808440986661290013",
+              "name": "nebu6928",
+              "discriminator": "0000",
+              "nickname": "Nebu",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/808440986661290013/4c9809cd950ba6a20b9e5fdb91dde91d.png?size=512"
+            },
+            {
+              "id": "829854955040014397",
+              "name": "abhi_ramesh",
+              "discriminator": "0000",
+              "nickname": "Abhi Ramesh",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+            },
+            {
+              "id": "945250741621260329",
+              "name": "r3m0r5e",
+              "discriminator": "0000",
+              "nickname": "R3M0R5E",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/945250741621260329/c996b80a24afd6cd1315eda31ce2b5da.png?size=512"
+            },
+            {
+              "id": "1487692375089483797",
+              "name": "chungmok.",
+              "discriminator": "0000",
+              "nickname": "Chungmok",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+            },
+            {
+              "id": "1509167218728898702",
+              "name": "prof.iterol_64994",
+              "discriminator": "0000",
+              "nickname": "Prof.Iterol",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/2.png"
+            }
+          ]
+        },
+        {
+          "emoji": {
+            "id": "",
+            "name": "❤️",
+            "code": "heart",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2764.svg"
+          },
+          "count": 5,
+          "users": [
+            {
+              "id": "322041167627812864",
+              "name": ".renelle",
+              "discriminator": "0000",
+              "nickname": "Renelle",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/322041167627812864/21a7a3afc80d12af164314115351e520.png?size=512"
+            },
+            {
+              "id": "808440986661290013",
+              "name": "nebu6928",
+              "discriminator": "0000",
+              "nickname": "Nebu",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/808440986661290013/4c9809cd950ba6a20b9e5fdb91dde91d.png?size=512"
+            },
+            {
+              "id": "1085105483418980402",
+              "name": "jiy8ni",
+              "discriminator": "0000",
+              "nickname": "박지윤",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1085105483418980402/708a04c73139bc2296e857adc21715cd.png?size=512"
+            },
+            {
+              "id": "1220688499452280907",
+              "name": "swiunhae._86262",
+              "discriminator": "0000",
+              "nickname": "태양처럼빛나는내얼굴",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1220688499452280907/496c5a1ed08106da9e185c900c3a305a.png?size=512"
+            },
+            {
+              "id": "1356312512957776143",
+              "name": "geonwookim0165",
+              "discriminator": "0000",
+              "nickname": "GEONWOO KIM",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1356312512957776143/9ab675ecf00fdce0df92932b606d1a66.png?size=512"
+            }
+          ]
+        },
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4D",
+            "code": "thumbsup",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f44d.svg"
+          },
+          "count": 6,
+          "users": [
+            {
+              "id": "322041167627812864",
+              "name": ".renelle",
+              "discriminator": "0000",
+              "nickname": "Renelle",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/322041167627812864/21a7a3afc80d12af164314115351e520.png?size=512"
+            },
+            {
+              "id": "808440986661290013",
+              "name": "nebu6928",
+              "discriminator": "0000",
+              "nickname": "Nebu",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/808440986661290013/4c9809cd950ba6a20b9e5fdb91dde91d.png?size=512"
+            },
+            {
+              "id": "1116664981119840416",
+              "name": "l_byeongheon",
+              "discriminator": "0000",
+              "nickname": "heon28",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1116664981119840416/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+            },
+            {
+              "id": "1154392319341101238",
+              "name": "shari_new",
+              "discriminator": "0000",
+              "nickname": "SHARI_NEW",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+            },
+            {
+              "id": "1378182176134402128",
+              "name": "pal471",
+              "discriminator": "0000",
+              "nickname": "Palani (Pal)",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1378182176134402128/5445ffd7ffb201a98393cbdf684ea4b1.png?size=512"
+            },
+            {
+              "id": "1511013825422557347",
+              "name": "hyeok_38781",
+              "discriminator": "0000",
+              "nickname": "Hyeok",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDE0A",
+          "code": "blush",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f60a.svg"
+        }
+      ]
+    },
+    {
+      "id": "1511166564487921914",
+      "type": "Default",
+      "timestamp": "2026-06-02T06:06:25.091+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": true,
+      "content": "\uD83D\uDCE2 NOTICE FOR GUROBI USERS\n\nParticipants who are eligible for a Gurobi Academic License should not submit requests through the Contact Us.\n\nInstead, please obtain your license directly through Gurobi’s Academic License process.\n\nThe Contact Us form  is intended primarily for commercial users and licensing-related inquries that cannot be handled through the standard academic licensing process.\n\nThank you for your understanding and cooperation.",
+      "author": {
+        "id": "1503980591631040532",
+        "name": "jrm.lee",
+        "discriminator": "0000",
+        "nickname": "OGC2026 Organizer JERIMI",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": [
+        {
+          "id": "",
+          "name": "\uD83D\uDCE2",
+          "code": "loudspeaker",
+          "isAnimated": false,
+          "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f4e2.svg"
+        }
+      ]
+    },
+    {
+      "id": "1511166596964421702",
+      "type": "ChannelPinnedMessage",
+      "timestamp": "2026-06-02T06:06:32.834+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Pinned a message.",
+      "author": {
+        "id": "1503980591631040532",
+        "name": "jrm.lee",
+        "discriminator": "0000",
+        "nickname": "OGC2026 Organizer JERIMI",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "reference": {
+        "type": "Default",
+        "messageId": "1511166564487921914",
+        "channelId": "1496743190873768106",
+        "guildId": null
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1511959458882781255",
+      "type": "Default",
+      "timestamp": "2026-06-04T10:37:05.846+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Registration Extended!\n\nIn response to many requests, the registration deadline for OGC 2026 has been extended.\nThe new deadline is June 12, 2026 (Fri) 13:00 KST.\n\nIf you have not registered yet, please complete your registration before the new deadline.",
+      "author": {
+        "id": "1496065982114959361",
+        "name": "organizer_100",
+        "discriminator": "0000",
+        "nickname": "Organizer_100",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1496065982114959361/56e767b828cb3155d62fb44a5527e06a.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "✅",
+            "code": "white_check_mark",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2705.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "1383714415500857344",
+              "name": "astar313",
+              "discriminator": "0000",
+              "nickname": "Ali Mirza",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1383714415500857344/c871082a93f5e71cac4be73fa50380ce.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1514853015205445632",
+      "type": "Default",
+      "timestamp": "2026-06-12T10:15:03.433+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Here is an announcement regarding the June 12th update.\nHello OGC 2026 participants,\nRegistration for OGC 2026 has now closed. Thank you very much for your strong interest and participation.\n\nThe materials on the Challenge Problem page have been updated as follows:\n* The Baseline Algorithm & Development Environment has been updated to v1.3.\n  - This update fixes several bugs in baseline_greedy.py.\n* Training Problem Instances Set 2 has been added.\n  - The existing training file is now available as Set 1.\n  - The newly added file can be downloaded as Set 2.\n\nPlease check the latest files from the Challenge Problem page.\nThank you.\n------------------------------------------------------------------------------------------------------------------\n6월 12일 업데이트 관련 공지입니다.\nOGC 2026 참가자 여러분께,\nOGC 2026 참가 신청이 마감되었습니다. 많은 관심과 참여에 진심으로 감사드립니다.\n\nChallenge Problem 페이지의 자료가 아래와 같이 업데이트되었습니다.\n* Baseline 알고리즘 및 개발환경이 v1.3으로 업데이트되었습니다.\n  - 이번 업데이트에서는 baseline_greedy.py의 여러 버그가 수정되었습니다.\n* 연습문제 Set 2가 추가되었습니다. \n  - 기존 연습문제 파일은 Set 1로 제공됩니다.\n  - 새로 추가된 파일은 Set 2로 다운로드할 수 있습니다.\n\nChallenge Problem 페이지에서 최신 파일을 확인해 주세요.\n감사합니다.",
+      "author": {
+        "id": "1496065982114959361",
+        "name": "organizer_100",
+        "discriminator": "0000",
+        "nickname": "Organizer_100",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1496065982114959361/56e767b828cb3155d62fb44a5527e06a.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "❤️",
+            "code": "heart",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/2764.svg"
+          },
+          "count": 5,
+          "users": [
+            {
+              "id": "416213221377179648",
+              "name": "mngu08",
+              "discriminator": "0000",
+              "nickname": "ㄱㅣㅁ",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/416213221377179648/2d41771f99b527d3fac0d182035b37cd.png?size=512"
+            },
+            {
+              "id": "759451293898113114",
+              "name": "benz0206",
+              "discriminator": "0000",
+              "nickname": "benz_mercedes",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/759451293898113114/9f8e5715808ce0a327717abde989e9bd.png?size=512"
+            },
+            {
+              "id": "792014651759394839",
+              "name": "taegyu_min",
+              "discriminator": "0000",
+              "nickname": "taegyumin",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/792014651759394839/61c3d463e7dc5b83c7e79fb56d982875.png?size=512"
+            },
+            {
+              "id": "945250741621260329",
+              "name": "r3m0r5e",
+              "discriminator": "0000",
+              "nickname": "R3M0R5E",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/945250741621260329/c996b80a24afd6cd1315eda31ce2b5da.png?size=512"
+            },
+            {
+              "id": "1022645771759255692",
+              "name": "buhbeef",
+              "discriminator": "0000",
+              "nickname": "Kevin Yin",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1022645771759255692/bfac42e33072d60a3e29a7e55b56888c.png?size=512"
+            }
+          ]
+        },
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC4D",
+            "code": "thumbsup",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f44d.svg"
+          },
+          "count": 5,
+          "users": [
+            {
+              "id": "416213221377179648",
+              "name": "mngu08",
+              "discriminator": "0000",
+              "nickname": "ㄱㅣㅁ",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/416213221377179648/2d41771f99b527d3fac0d182035b37cd.png?size=512"
+            },
+            {
+              "id": "730773176476237906",
+              "name": "ugi09163",
+              "discriminator": "0000",
+              "nickname": "욱이",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+            },
+            {
+              "id": "759451293898113114",
+              "name": "benz0206",
+              "discriminator": "0000",
+              "nickname": "benz_mercedes",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/759451293898113114/9f8e5715808ce0a327717abde989e9bd.png?size=512"
+            },
+            {
+              "id": "792014651759394839",
+              "name": "taegyu_min",
+              "discriminator": "0000",
+              "nickname": "taegyumin",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/792014651759394839/61c3d463e7dc5b83c7e79fb56d982875.png?size=512"
+            },
+            {
+              "id": "1116664981119840416",
+              "name": "l_byeongheon",
+              "discriminator": "0000",
+              "nickname": "heon28",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1116664981119840416/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+            }
+          ]
+        },
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDE4C",
+            "code": "raised_hands",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f64c.svg"
+          },
+          "count": 5,
+          "users": [
+            {
+              "id": "416213221377179648",
+              "name": "mngu08",
+              "discriminator": "0000",
+              "nickname": "ㄱㅣㅁ",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/416213221377179648/2d41771f99b527d3fac0d182035b37cd.png?size=512"
+            },
+            {
+              "id": "759451293898113114",
+              "name": "benz0206",
+              "discriminator": "0000",
+              "nickname": "benz_mercedes",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/759451293898113114/9f8e5715808ce0a327717abde989e9bd.png?size=512"
+            },
+            {
+              "id": "792014651759394839",
+              "name": "taegyu_min",
+              "discriminator": "0000",
+              "nickname": "taegyumin",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/792014651759394839/61c3d463e7dc5b83c7e79fb56d982875.png?size=512"
+            },
+            {
+              "id": "1263691973739417610",
+              "name": "kiyeon_52902",
+              "discriminator": "0000",
+              "nickname": "Kian",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+            },
+            {
+              "id": "1487692375089483797",
+              "name": "chungmok.",
+              "discriminator": "0000",
+              "nickname": "Chungmok",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1515945311623839775",
+      "type": "Default",
+      "timestamp": "2026-06-15T10:35:27.193+05:30",
+      "timestampEdited": "2026-06-15T10:36:03.717+05:30",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Hello OGC 2026 participants,\n\nThis is an announcement regarding the June 15th update.\n\nSubmission for OGC 2026 is now open.\n\nThe materials on the Challenge Problem page have been updated as follows:\n\nThe Problem Statement document has been updated to v1.2.\nIn this update, Section 3.1 on the submission method has been revised.\n\nParticipants must carefully review the algorithm code submission method described in the Competition Procedure and Operating Principles section before submitting their work.\n\nWhen submitting, participants must use the team representative email address used for registration.\n\nPlease note that participants are responsible for any issues arising from information they did not review or confirm in advance.\n\nPlease check the latest files from the Challenge Problem page and submit your algorithm code accordingly.\n\nThank you.\n\n6월 15일 업데이트 관련 공지입니다.\n\nOGC 2026 참가자 여러분께,\n\nOGC 2026 제출이 오픈되었습니다.\n\nChallenge Problem 페이지의 자료가 아래와 같이 업데이트되었습니다.\n\n문제정의 문서가 v1.2로 업데이트되었습니다.\n이번 업데이트에서는 Section 3.1 제출 방법이 수정되었습니다.\n\n참가자 여러분께서는 제출 전 반드시 대회 진행방식 및 운영원칙에 안내된 알고리즘 코드 제출 방법을 꼼꼼히 확인하신 후 제출해 주시기 바랍니다.\n\n제출 시에는 반드시 참가 신청 등록에 사용한 팀 대표 이메일 주소를 사용해야 합니다.\n\n참가자 본인이 사전에 확인하지 않은 사항으로 인해 발생하는 문제에 대해서는 참가자 본인에게 책임이 있음을 안내드립니다.\n\nChallenge Problem 페이지에서 최신 파일을 확인하시고, 안내된 제출 방법에 따라 알고리즘 코드를 제출해 주세요.\n\n감사합니다.",
+      "author": {
+        "id": "1496065982114959361",
+        "name": "organizer_100",
+        "discriminator": "0000",
+        "nickname": "Organizer_100",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1496065982114959361/56e767b828cb3155d62fb44a5527e06a.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 8
+}

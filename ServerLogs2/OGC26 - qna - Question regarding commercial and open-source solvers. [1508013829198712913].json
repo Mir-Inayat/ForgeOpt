@@ -1,0 +1,219 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1508013829198712913",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "Question regarding commercial and open-source solvers.",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:42:33.5714507+05:30",
+  "messages": [
+    {
+      "id": "1508013829198712913",
+      "type": "Default",
+      "timestamp": "2026-05-24T13:18:34.423+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "I found that only Gurobi and FICO are the commercial solvers allowed. If we have license/access to other solvers - is there any chance we are allowed to use them? Should we ask the organizers before using them? \nAnd of-course, are other open-source(free) solvers allowed - I am guessing they are and we just need to inform you beforehand so that it is available in the server?\n\nThanks",
+      "author": {
+        "id": "1154392319341101238",
+        "name": "shari_new",
+        "discriminator": "0000",
+        "nickname": "SHARI_NEW",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1508622964671778917",
+      "type": "Default",
+      "timestamp": "2026-05-26T05:39:03.637+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Yes, you are supposed to ask the organizers to use other solvers. However, it would be unlikely to add additional commercial solvers because they require licenses on the evaluation servers. On the other hand, open-source solvers can be added as long as they get along well with other packages and solvers. We will conduct internal testing to determine whether the requested solvers can be used.",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1508756347938803812",
+      "type": "Default",
+      "timestamp": "2026-05-26T14:29:04.686+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Got it - Thanks",
+      "author": {
+        "id": "1154392319341101238",
+        "name": "shari_new",
+        "discriminator": "0000",
+        "nickname": "SHARI_NEW",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/1.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1510908073559195708",
+      "type": "Default",
+      "timestamp": "2026-06-01T12:59:16.051+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Hi @Organizer_Chungmok , is there any way we could get licenses for these solvers (e.g. Gurobi) for the duration of the competition? Some participants aren't in academia, so the usual free academic licenses may be hard to obtain. Thanks!",
+      "author": {
+        "id": "689887727356739693",
+        "name": "soulslayer0101",
+        "discriminator": "0000",
+        "nickname": "Chirag",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/689887727356739693/33e7d42b36e5d3158aaf8487965e0523.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1487692375089483797",
+          "name": "chungmok.",
+          "discriminator": "0000",
+          "nickname": "Organizer_Chungmok",
+          "color": null,
+          "isBot": false,
+          "roles": [
+            {
+              "id": "1494871044199026888",
+              "name": "organizer",
+              "color": null,
+              "position": 1
+            }
+          ],
+          "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+        }
+      ],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1510908901950881903",
+      "type": "Reply",
+      "timestamp": "2026-06-01T13:02:33.555+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Please refer to #announce channel, where you can find a way to request the license.",
+      "author": {
+        "id": "1487692375089483797",
+        "name": "chungmok.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chungmok",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1487692375089483797/6c5996770c985bcd6e5b68131ff2ba04.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDE4C",
+            "code": "raised_hands",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f64c.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "689887727356739693",
+              "name": "soulslayer0101",
+              "discriminator": "0000",
+              "nickname": "Chirag",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/689887727356739693/33e7d42b36e5d3158aaf8487965e0523.png?size=512"
+            }
+          ]
+        }
+      ],
+      "mentions": [
+        {
+          "id": "689887727356739693",
+          "name": "soulslayer0101",
+          "discriminator": "0000",
+          "nickname": "Chirag",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "https://cdn.discordapp.com/avatars/689887727356739693/33e7d42b36e5d3158aaf8487965e0523.png?size=512"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1510908073559195708",
+        "channelId": "1508013829198712913",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 5
+}

@@ -1,0 +1,224 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1514037068995629096",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "Submission of Algorithm: Registration Extension to 12th of June",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:41:08.1668797+05:30",
+  "messages": [
+    {
+      "id": "1514037068995629096",
+      "type": "Default",
+      "timestamp": "2026-06-10T04:12:46.697+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Please, how do we submit? I noticed the registration was extended to 12th of June 2026 but no link for formal submission till 12th of June, 2026.  Any valid pointers?",
+      "author": {
+        "id": "1464426158874689831",
+        "name": "tobimichigan_04517",
+        "discriminator": "0000",
+        "nickname": "tobimichigan",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/0.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1514043301987225681",
+      "type": "Default",
+      "timestamp": "2026-06-10T04:37:32.758+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Correct me if im wrong but I think you just email your submission to them and they will open a leaderboard on june15",
+      "author": {
+        "id": "1022645771759255692",
+        "name": "buhbeef",
+        "discriminator": "0000",
+        "nickname": "Yin",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/avatars/1022645771759255692/bfac42e33072d60a3e29a7e55b56888c.png?size=512"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83D\uDC96",
+            "code": "sparkling_heart",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f496.svg"
+          },
+          "count": 2,
+          "users": [
+            {
+              "id": "900295534022123530",
+              "name": "babatundeonabajo",
+              "discriminator": "0000",
+              "nickname": "Babatunde Onabajo",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/avatars/900295534022123530/61b2c6de85c662e8c4917b46f19fdb53.png?size=512"
+            },
+            {
+              "id": "1464426158874689831",
+              "name": "tobimichigan_04517",
+              "discriminator": "0000",
+              "nickname": "tobimichigan",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/0.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1514057529422909581",
+      "type": "Reply",
+      "timestamp": "2026-06-10T05:34:04.843+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Please please, read the official document and the q&a threads.",
+      "author": {
+        "id": "1494869311196631061",
+        "name": "globaloptima.",
+        "discriminator": "0000",
+        "nickname": "Organizer_Chair",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [
+        {
+          "emoji": {
+            "id": "",
+            "name": "\uD83E\uDD23",
+            "code": "rofl",
+            "isAnimated": false,
+            "imageUrl": "https://cdn.jsdelivr.net/gh/twitter/twemoji@latest/assets/svg/1f923.svg"
+          },
+          "count": 1,
+          "users": [
+            {
+              "id": "1507706275696480309",
+              "name": "dondondon0222",
+              "discriminator": "0000",
+              "nickname": "돈돈돈",
+              "color": null,
+              "isBot": false,
+              "avatarUrl": "https://cdn.discordapp.com/embed/avatars/0.png"
+            }
+          ]
+        }
+      ],
+      "mentions": [
+        {
+          "id": "1464426158874689831",
+          "name": "tobimichigan_04517",
+          "discriminator": "0000",
+          "nickname": "tobimichigan",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/0.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1514037068995629096",
+        "channelId": "1514037068995629096",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    },
+    {
+      "id": "1514406860696850553",
+      "type": "Reply",
+      "timestamp": "2026-06-11T04:42:11.909+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Thanks for the update Sir! I was too engrossed with the Algorithm. I just printed the 14 page official document.",
+      "author": {
+        "id": "1464426158874689831",
+        "name": "tobimichigan_04517",
+        "discriminator": "0000",
+        "nickname": "tobimichigan",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/0.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1494869311196631061",
+          "name": "globaloptima.",
+          "discriminator": "0000",
+          "nickname": "Organizer_Chair",
+          "color": null,
+          "isBot": false,
+          "roles": [
+            {
+              "id": "1494871044199026888",
+              "name": "organizer",
+              "color": null,
+              "position": 1
+            }
+          ],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/4.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1514057529422909581",
+        "channelId": "1514037068995629096",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 4
+}

@@ -1,0 +1,97 @@
+{
+  "guild": {
+    "id": "1494471373945438288",
+    "name": "OGC26",
+    "iconUrl": "https://cdn.discordapp.com/icons/1494471373945438288/3b2090b565ac58b7578e9de9557ea0d4.png?size=512"
+  },
+  "channel": {
+    "id": "1515237505966931998",
+    "type": "GuildPublicThread",
+    "categoryId": "1494855550494707743",
+    "category": "qna",
+    "name": "Updating the affiliations of my team",
+    "topic": null
+  },
+  "dateRange": {
+    "after": null,
+    "before": null
+  },
+  "exportedAt": "2026-06-15T23:40:09.6125214+05:30",
+  "messages": [
+    {
+      "id": "1515237505966931998",
+      "type": "Default",
+      "timestamp": "2026-06-13T11:42:53.174+05:30",
+      "timestampEdited": "2026-06-13T11:43:23.594+05:30",
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "Hi,\n\nI registered my team on the 5th of June. I received an email from the organizers requiring that we update our affiliations. \n\nI asked for more information regarding this and regarding the procedure to update the affiliations immediately on the 5th of June. I only got the response back 10 minutes ago, with no info on the procedure to follow to update those. How can I do it?\n\nThank you",
+      "author": {
+        "id": "1386753275524677693",
+        "name": "erdadde.",
+        "discriminator": "0000",
+        "nickname": "Erdadde",
+        "color": null,
+        "isBot": false,
+        "roles": [],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [],
+      "inlineEmojis": []
+    },
+    {
+      "id": "1515344615052410962",
+      "type": "Reply",
+      "timestamp": "2026-06-13T18:48:29.97+05:30",
+      "timestampEdited": null,
+      "callEndedTimestamp": null,
+      "isPinned": false,
+      "content": "You can send your information to register@optichallenge.com.",
+      "author": {
+        "id": "1487685303073378505",
+        "name": "ckang_ssu",
+        "discriminator": "0000",
+        "nickname": "Organizer_CK",
+        "color": null,
+        "isBot": false,
+        "roles": [
+          {
+            "id": "1494871044199026888",
+            "name": "organizer",
+            "color": null,
+            "position": 1
+          }
+        ],
+        "avatarUrl": "https://cdn.discordapp.com/embed/avatars/5.png"
+      },
+      "attachments": [],
+      "embeds": [],
+      "stickers": [],
+      "reactions": [],
+      "mentions": [
+        {
+          "id": "1386753275524677693",
+          "name": "erdadde.",
+          "discriminator": "0000",
+          "nickname": "Erdadde",
+          "color": null,
+          "isBot": false,
+          "roles": [],
+          "avatarUrl": "https://cdn.discordapp.com/embed/avatars/3.png"
+        }
+      ],
+      "reference": {
+        "type": "Default",
+        "messageId": "1515237505966931998",
+        "channelId": "1515237505966931998",
+        "guildId": "1494471373945438288"
+      },
+      "inlineEmojis": []
+    }
+  ],
+  "messageCount": 2
+}

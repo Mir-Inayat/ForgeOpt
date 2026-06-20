@@ -1,0 +1,161 @@
+import math
+from shapely.geometry import Polygon as ShapelyPolygon
+from shapely.strtree import STRtree
+from shapely import affinity
+import utils
+
+class ShapeCacher:
+    def __init__(self, blocks_data):
+        self.blocks_data = blocks_data
+        # cache[block_id][orient_idx] = {'polygons': [...], 'bbox': (min_x, min_y, max_x, max_y), 'num_layers': N}
+        self.cache = {}
+        for bi, blk in enumerate(blocks_data):
+            self.cache[bi] = {}
+            for oi, orient in enumerate(blk["shape"]):
+                layers = utils._resolve_layers(orient["layers"])
+                polys = []
+                all_verts = []
+                # Find reference point from first vertex of first layer
+                ref_x, ref_y = 0.0, 0.0
+                if layers and layers[0]:
+                    ref_x, ref_y = layers[0][0]
+                
+                for l in layers:
+                    if not l:
+                        polys.append(None)
+                        continue
+                    # Translate to put reference point at (0,0)
+                    shifted_l = utils._translate_verts(l, -ref_x, -ref_y)
+                    poly = utils._poly_from_verts_cached(tuple(tuple(v) for v in shifted_l))
+                    polys.append(poly)
+                    all_verts.extend(shifted_l)
+                
+                bbox = utils._bounding_box(all_verts) if all_verts else (0.0, 0.0, 1.0, 1.0)
+                self.cache[bi][oi] = {
+                    'polygons': polys,
+                    'bbox': bbox,
+                    'num_layers': len(polys)
+                }
+
+    def get_shape(self, block_id, orient_idx):
+        return self.cache[block_id][orient_idx]
+
+class GeometryOracle:
+    def __init__(self, bay_width, bay_height, shape_cacher):
+        self.width = bay_width
+        self.height = bay_height
+        self.shape_cacher = shape_cacher
+        
+        self.placed_blocks = []
+        self.placed_polys = []
+        self.poly_metadata = [] # stores (block_idx, layer_idx)
+        self.tree = None
+
+    def add_block(self, block_id, x, y, orient_idx, entry_time, exit_time):
+        shape = self.shape_cacher.get_shape(block_id, orient_idx)
+        b_idx = len(self.placed_blocks)
+        
+        self.placed_blocks.append({
+            'block_id': block_id,
+            'x': x, 'y': y, 'orient_idx': orient_idx,
+            'entry_time': entry_time, 'exit_time': exit_time,
+            'bbox': (shape['bbox'][0] + x, shape['bbox'][1] + y, shape['bbox'][2] + x, shape['bbox'][3] + y)
+        })
+        
+        for k, p in enumerate(shape['polygons']):
+            if p is not None:
+                trans_p = affinity.translate(p, xoff=x, yoff=y)
+                self.placed_polys.append(trans_p)
+                self.poly_metadata.append((b_idx, k))
+                
+        # Rebuild STRtree
+        if self.placed_polys:
+            self.tree = STRtree(self.placed_polys)
+
+    def get_spatial_conflicts(self, block_id, x, y, orient_idx):
+        """
+        Returns a dict mapping exist_block_idx -> list of (k, j) overlapping layers.
+        k is new block layer, j is exist block layer.
+        Returns None if out of bounds.
+        """
+        shape = self.shape_cacher.get_shape(block_id, orient_idx)
+        min_x = shape['bbox'][0] + x
+        min_y = shape['bbox'][1] + y
+        max_x = shape['bbox'][2] + x
+        max_y = shape['bbox'][3] + y
+        
+        # Bay bounds check
+        if min_x < 0 or min_y < 0 or max_x > self.width + 1e-6 or max_y > self.height + 1e-6:
+            return None
+            
+        conflicts = {}
+        if not self.placed_blocks:
+            return conflicts
+            
+        new_polys = [affinity.translate(p, xoff=x, yoff=y) if p is not None else None 
+                     for p in shape['polygons']]
+                     
+        new_bbox_poly = ShapelyPolygon([(min_x, min_y), (max_x, min_y), (max_x, max_y), (min_x, max_y)])
+        
+        # Query STRtree
+        candidate_indices = self.tree.query(new_bbox_poly)
+        
+        for idx in candidate_indices:
+            exist_b_idx, j = self.poly_metadata[idx]
+            exist_poly = self.placed_polys[idx]
+            
+            for k, new_poly in enumerate(new_polys):
+                if new_poly is None: continue
+                
+                try:
+                    # Precise Shapely intersection
+                    if new_poly.intersects(exist_poly):
+                        inter = new_poly.intersection(exist_poly)
+                        if not inter.is_empty and inter.area > 0:
+                            if exist_b_idx not in conflicts:
+                                conflicts[exist_b_idx] = []
+                            conflicts[exist_b_idx].append((k, j))
+                except Exception:
+                    pass
+                    
+        return conflicts
+
+    def find_earliest_slot(self, block_id, x, y, orient_idx, r_time, proc):
+        conflicts = self.get_spatial_conflicts(block_id, x, y, orient_idx)
+        if conflicts is None:
+            return None, None # Out of bounds
+            
+        candidate_entries = {r_time}
+        for b in self.placed_blocks:
+            if b['exit_time'] > r_time:
+                candidate_entries.add(b['exit_time'])
+                
+        for entry in sorted(candidate_entries):
+            entry = max(r_time, entry)
+            exit_t = entry + proc
+            
+            valid = True
+            for b_idx, overlaps in conflicts.items():
+                E = self.placed_blocks[b_idx]
+                E_a, E_e = E['entry_time'], E['exit_time']
+                
+                # Check 1: N entering hits E?
+                if E_a <= entry < E_e and any(j >= k for k, j in overlaps):
+                    valid = False; break
+                # Check 2: N exiting hits E?
+                if E_a < exit_t <= E_e and any(j >= k for k, j in overlaps):
+                    valid = False; break
+                # Check 3: E entering hits N?
+                if entry <= E_a < exit_t and any(k >= j for k, j in overlaps):
+                    valid = False; break
+                # Check 4: E exiting hits N?
+                if entry < E_e <= exit_t and any(k >= j for k, j in overlaps):
+                    valid = False; break
+                # Check 5: Co-presence collision?
+                if max(entry, E_a) < min(exit_t, E_e) and any(j == k for k, j in overlaps):
+                    valid = False; break
+                    
+            if valid:
+                return entry, exit_t
+                
+        return None, None
