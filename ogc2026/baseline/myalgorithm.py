@@ -212,39 +212,57 @@ def algorithm(prob_info, timelimit=60):
                             break
                     if best_entry == search_origin:
                         break
-                    # If we found a placement in the proposed bay with < 24h delay, just accept it
-                    if bid == bay_id and best_entry <= search_origin + 24:
+                        
+                    # PRESSURE VALVE: Bay Spillover
+                    # If we just checked the assigned bay and the placement is > 7 days (168 hours) delayed or None, 
+                    # spill over and check all other bays.
+                    if len(bay_order) == 1 and best_entry > search_origin + 168:
+                        other_bays = [b for b in range(n_bays) if b != bay_id]
+                        bay_order.extend(other_bays)
+                        
+                    # If we found a placement with < 24h delay, just accept it to save time
+                    if best_entry <= search_origin + 24:
                         break
                         
                 # 100% Guaranteed Placement Fallback (The Aggressive Right-Shift)
                 # If for some reason we STILL didn't find a placement, force it to the end of the bay
                 if best_placement is None:
-                    best_oi = 0
-                    best_bid = bay_id
+                    best_fallback = None
+                    best_fallback_entry = float('inf')
+                    
                     all_bays = [bay_id] + [b for b in range(n_bays) if b != bay_id]
                     for bid in all_bays:
-                        found_fit = False
+                        fit_oi = None
+                        fit_cx = 0
+                        fit_cy = 0
                         for oi in range(len(blocks_data[bi]["shape"])):
                             shape = shape_cacher.get_shape(bi, oi)
                             blk_bb = shape['bbox']
                             eff_w = math.ceil(-blk_bb[0] - 1e-6) + blk_bb[2]
                             eff_h = math.ceil(-blk_bb[1] - 1e-6) + blk_bb[3]
                             if eff_w <= bays_data[bid]["width"] + 1e-6 and eff_h <= bays_data[bid]["height"] + 1e-6:
-                                best_oi = oi
-                                best_bid = bid
-                                found_fit = True
+                                fit_oi = oi
+                                fit_cx = max(0, math.ceil(-shape['bbox'][0]))
+                                fit_cy = max(0, math.ceil(-shape['bbox'][1]))
                                 break
-                        if found_fit: break
-                        
-                    shape = shape_cacher.get_shape(bi, best_oi)
-                    cx = max(0, math.ceil(-shape['bbox'][0]))
-                    cy = max(0, math.ceil(-shape['bbox'][1]))
-                    
-                    # Push entry time to the absolute latest exit time of this bay
-                    entry = search_origin
-                    if oracles[best_bid].placed_blocks:
-                        entry = max(entry, max(b['exit_time'] for b in oracles[best_bid].placed_blocks))
-                    best_placement = (best_bid, cx, cy, best_oi, entry, entry + proc)
+                                
+                        if fit_oi is not None:
+                            entry = search_origin
+                            if oracles[bid].placed_blocks:
+                                entry = max(entry, max(b['exit_time'] for b in oracles[bid].placed_blocks))
+                            
+                            # Accept the placement that yields the earliest possible exit_time
+                            if entry < best_fallback_entry:
+                                best_fallback_entry = entry
+                                best_fallback = (bid, fit_cx, fit_cy, fit_oi, entry, entry + proc)
+                                
+                    if best_fallback is not None:
+                        best_placement = best_fallback
+                    else:
+                        entry = search_origin
+                        if oracles[bay_id].placed_blocks:
+                            entry = max(entry, max(b['exit_time'] for b in oracles[bay_id].placed_blocks))
+                        best_placement = (bay_id, 0, 0, 0, entry, entry + proc)
                     
                 b_id, cx, cy, oi, entry, exit_t = best_placement
                 oracles[b_id].add_block(bi, cx, cy, oi, entry, exit_t)

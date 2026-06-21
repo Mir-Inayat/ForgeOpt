@@ -148,11 +148,7 @@ class BendersMaster:
         else:
             self.model.Add(z2_var == 0)
             
-        scaled_w1 = int(self.w1 * 100)
-        scaled_w2 = int(self.w2 * 100)
-        scaled_w3 = int(self.w3 * 100)
-        
-        self.model.Minimize(scaled_w1 * z1_var + scaled_w2 * z2_var + scaled_w3 * z3_var)
+        self.model.Minimize(int(self.w1) * z1_var + int(self.w2) * z2_var + int(self.w3) * z3_var)
 
     def solve(self, time_limit=10.0, previous_schedule=None):
         solver = cp_model.CpSolver()
