@@ -110,10 +110,12 @@ def algorithm(prob_info, timelimit=60):
     iteration = 0
     total_cuts = 0
     previous_schedule = None
+    last_iter_time = 0.0
     
     print(f"[LBBD] Starting Anytime Benders Loop for {n_blocks} blocks. Timelimit: {timelimit}s")
     
-    while time.time() - t_start < timelimit - 5.0:
+    while time.time() - t_start + last_iter_time < timelimit - 5.0:
+        iter_start = time.time()
         time_left = timelimit - 5.0 - (time.time() - t_start)
         
         solve_time_limit = min(5.0, time_left)
@@ -174,50 +176,75 @@ def algorithm(prob_info, timelimit=60):
                 best_entry = float('inf')
                 search_origin = max(r_time, cp_start)
                 
+                # Limit to the primary bay only for maximum speed
+                # If it fails here, the right-shift fallback below will exhaustively search all bays
                 bay_order = [bay_id]
-            
+                
                 for bid in bay_order:
                     oracle = oracles[bid]
-                
+                    
                     # Check only the first orientation for maximum speed
                     for oi in [0]:
                         shape = shape_cacher.get_shape(bi, oi)
                         blk_bb = shape['bbox']
-                    
+                        
                         candidates = _candidate_positions(bays_data[bid]["width"], bays_data[bid]["height"], oracle.placed_blocks, blk_bb)
-                    
-                        for cx, cy in candidates[:1]:
+                        if not candidates:
+                            # Try the absolute origin just in case
+                            cx = max(0, math.ceil(-blk_bb[0]))
+                            cy = max(0, math.ceil(-blk_bb[1]))
+                            eff_w = cx + blk_bb[2]
+                            eff_h = cy + blk_bb[3]
+                            if eff_w <= bays_data[bid]["width"] + 1e-6 and eff_h <= bays_data[bid]["height"] + 1e-6:
+                                candidates = [(int(cx), int(cy))]
+                        
+                        # Check up to 30 candidates to find a good spatial slot without checking all 50
+                        for cx, cy in candidates[:30]:
                             entry, exit_t = oracle.find_earliest_slot(bi, cx, cy, oi, search_origin, proc)
                             if entry is not None:
                                 if entry < best_entry:
                                     best_entry = entry
                                     best_placement = (bid, cx, cy, oi, entry, exit_t)
+                                # Break early if we found a perfect slot
                                 if entry == search_origin:
                                     break
                         if best_entry == search_origin:
                             break
-                        
                     if best_entry == search_origin:
                         break
-                    
+                    # If we found a placement in the proposed bay with < 24h delay, just accept it
+                    if bid == bay_id and best_entry <= search_origin + 24:
+                        break
+                        
+                # 100% Guaranteed Placement Fallback (The Aggressive Right-Shift)
+                # If for some reason we STILL didn't find a placement, force it to the end of the bay
                 if best_placement is None:
                     best_oi = 0
-                    for oi in range(len(blocks_data[bi]["shape"])):
-                        shape = shape_cacher.get_shape(bi, oi)
-                        blk_bb = shape['bbox']
-                        eff_w = math.ceil(-blk_bb[0] - 1e-6) + blk_bb[2]
-                        eff_h = math.ceil(-blk_bb[1] - 1e-6) + blk_bb[3]
-                        if eff_w <= bays_data[bay_id]["width"] + 1e-6 and eff_h <= bays_data[bay_id]["height"] + 1e-6:
-                            best_oi = oi
-                            break
-                    
+                    best_bid = bay_id
+                    all_bays = [bay_id] + [b for b in range(n_bays) if b != bay_id]
+                    for bid in all_bays:
+                        found_fit = False
+                        for oi in range(len(blocks_data[bi]["shape"])):
+                            shape = shape_cacher.get_shape(bi, oi)
+                            blk_bb = shape['bbox']
+                            eff_w = math.ceil(-blk_bb[0] - 1e-6) + blk_bb[2]
+                            eff_h = math.ceil(-blk_bb[1] - 1e-6) + blk_bb[3]
+                            if eff_w <= bays_data[bid]["width"] + 1e-6 and eff_h <= bays_data[bid]["height"] + 1e-6:
+                                best_oi = oi
+                                best_bid = bid
+                                found_fit = True
+                                break
+                        if found_fit: break
+                        
                     shape = shape_cacher.get_shape(bi, best_oi)
                     cx = max(0, math.ceil(-shape['bbox'][0]))
                     cy = max(0, math.ceil(-shape['bbox'][1]))
+                    
+                    # Push entry time to the absolute latest exit time of this bay
                     entry = search_origin
-                    if oracles[bay_id].placed_blocks:
-                        entry = max(entry, max(b['exit_time'] for b in oracles[bay_id].placed_blocks))
-                    best_placement = (bay_id, cx, cy, best_oi, entry, entry + proc)
+                    if oracles[best_bid].placed_blocks:
+                        entry = max(entry, max(b['exit_time'] for b in oracles[best_bid].placed_blocks))
+                    best_placement = (best_bid, cx, cy, best_oi, entry, entry + proc)
                     
                 b_id, cx, cy, oi, entry, exit_t = best_placement
                 oracles[b_id].add_block(bi, cx, cy, oi, entry, exit_t)
@@ -234,6 +261,7 @@ def algorithm(prob_info, timelimit=60):
             GLOBAL_BEST_ASSIGNMENTS = assignments
             
         iteration += 1
+        last_iter_time = time.time() - iter_start
         
     if GLOBAL_BEST_ASSIGNMENTS is None:
         return {"operations": {}}
