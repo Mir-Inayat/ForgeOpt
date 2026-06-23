@@ -272,6 +272,60 @@ def algorithm(prob_info, timelimit=60):
                     "entry_time": entry, "exit_time": exit_t
                 }
                 
+        # --- THE NUCLEAR FAILSAFE ---
+        if len(assignments) < len(prob_info['blocks']):
+            bay_end_times = {b: max([a['exit_time'] for a in assignments.values() if a['bay_id'] == b] + [0]) for b in range(n_bays)}
+            assigned_ids = set(assignments.keys())
+            for bi in range(len(prob_info['blocks'])):
+                if bi not in assigned_ids:
+                    best_failsafe_bay = 0
+                    best_failsafe_time = float('inf')
+                    best_orient_idx = 0
+                    
+                    shape0 = shape_cacher.get_shape(bi, 0)
+                    blk_w0 = math.ceil(shape0['bbox'][2] - shape0['bbox'][0])
+                    blk_h0 = math.ceil(shape0['bbox'][3] - shape0['bbox'][1])
+                    
+                    shape1 = shape_cacher.get_shape(bi, 1) if len(blocks_data[bi]["shape"]) > 1 else shape0
+                    blk_w1 = math.ceil(shape1['bbox'][2] - shape1['bbox'][0])
+                    blk_h1 = math.ceil(shape1['bbox'][3] - shape1['bbox'][1])
+                    
+                    for b in range(n_bays):
+                        bay_w = bays_data[b]["width"]
+                        bay_h = bays_data[b]["height"]
+                        
+                        fits_normal = (blk_w0 <= bay_w and blk_h0 <= bay_h)
+                        fits_rotated = (blk_w1 <= bay_w and blk_h1 <= bay_h)
+                        
+                        if not (fits_normal or fits_rotated):
+                            continue
+                            
+                        t = bay_end_times[b]
+                        if t < best_failsafe_time:
+                            best_failsafe_time = t
+                            best_failsafe_bay = b
+                            best_orient_idx = 0 if fits_normal else 1
+                    
+                    b_id = best_failsafe_bay
+                    entry = max(blocks_data[bi]["release_time"], best_failsafe_time)
+                    proc = blocks_data[bi]["processing_time"]
+                    exit_t = entry + proc
+                    
+                    bay_end_times[b_id] = exit_t
+                    
+                    shape = shape_cacher.get_shape(bi, best_orient_idx)
+                    cx = max(0, math.ceil(-shape['bbox'][0]))
+                    cy = max(0, math.ceil(-shape['bbox'][1]))
+                    
+                    assignments[bi] = {
+                        "block_id": bi, "bay_id": b_id,
+                        "x": int(cx), "y": int(cy), 
+                        "orient_idx": best_orient_idx,
+                        "orientation": best_orient_idx,
+                        "entry_time": entry, "exit_time": exit_t
+                    }
+        # ----------------------------
+                
         current_score = _calculate_score(assignments, prob_info)
         
         if current_score < GLOBAL_BEST_SCORE:

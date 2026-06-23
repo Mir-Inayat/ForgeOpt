@@ -148,12 +148,18 @@ class BendersMaster:
         else:
             self.model.Add(z2_var == 0)
             
-        self.model.Minimize(int(self.w1) * z1_var + int(self.w2) * z2_var + int(self.w3) * z3_var)
+        max_w = max(self.w1, self.w2, self.w3)
+        norm_w1 = max(1, int((self.w1 / max_w) * 100))
+        norm_w2 = max(1, int((self.w2 / max_w) * 100))
+        norm_w3 = max(1, int((self.w3 / max_w) * 100))
+        
+        self.model.Minimize(norm_w1 * z1_var + norm_w2 * z2_var + norm_w3 * z3_var)
 
     def solve(self, time_limit=10.0, previous_schedule=None):
         solver = cp_model.CpSolver()
         solver.parameters.max_time_in_seconds = time_limit
         solver.parameters.num_search_workers = 4
+        solver.parameters.search_branching = cp_model.PORTFOLIO_SEARCH
         # solver.parameters.log_search_progress = True
                         
         status = solver.Solve(self.model)
