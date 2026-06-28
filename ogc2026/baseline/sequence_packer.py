@@ -82,7 +82,7 @@ class SequencePacker:
                 
         candidates = [(cx, cy) for cx in valid_cxs for cy in valid_cys]
         candidates.sort(key=lambda p: (p[0] + lx0) + (p[1] + ly0))
-        return candidates[:1]
+        return candidates[:20]
 
     def _get_conflicts(self, cx, cy, shape, bay_id, r_time):
         my_min_x, my_max_x = cx + shape['bbox'][0], cx + shape['bbox'][2]
@@ -104,7 +104,7 @@ class SequencePacker:
             for k, pN_untrans in enumerate(shape['polygons']):
                 if not pN_untrans: continue
                 
-                n_b_u = layer_bboxes[k]
+                n_b_u = layer_bboxes[k] if layer_bboxes[k] else pN_untrans.bounds
                 if n_b_u is None: continue
                 n_b_0 = n_b_u[0] + cx
                 n_b_1 = n_b_u[1] + cy
@@ -122,7 +122,7 @@ class SequencePacker:
                         my_polys[k] = affinity.translate(pN_untrans, xoff=cx, yoff=cy)
                         
                     pN = my_polys[k]
-                    if pE_prep.intersects(pN) and not pE_prep.touches(pN):
+                    if pE_prep.intersects(pN):
                         if idx not in conflicts: conflicts[idx] = []
                         conflicts[idx].append((k, j))
                         

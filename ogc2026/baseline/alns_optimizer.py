@@ -290,12 +290,16 @@ class ALNSOptimizer:
                 
         return best_score, best_seq, best_assigns
 
-    def optimize(self, time_limit=290.0):
+    def optimize(self, time_limit=290.0, initial_sequence=None):
         start_time = time.time()
         # print("Initializing cacher...", flush=True)
         cacher = ShapeCacher(self.blocks)
-        # print("Generating initial sequence...", flush=True)
-        current_seq = self.generate_initial_sequence(cacher)
+        
+        if initial_sequence is not None:
+            current_seq = initial_sequence
+        else:
+            # print("Generating initial sequence...", flush=True)
+            current_seq = self.generate_initial_sequence(cacher)
         
         # print("Initializing local packer...", flush=True)
         local_packer = SequencePacker(self.prob_info, cacher)

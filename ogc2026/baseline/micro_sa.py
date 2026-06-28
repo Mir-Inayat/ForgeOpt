@@ -1,7 +1,7 @@
 import math
 import random
 
-def optimize_daily_batch(oracle, batch_items, blocks_data, shape_cacher, bay_data, search_origin, gravity_steps_limit, candidate_func, max_iterations=50):
+def optimize_daily_batch(oracle, batch_items, blocks_data, shape_cacher, bay_data, search_origin, gravity_steps_limit, candidate_func, max_iterations=50, deadline=None):
     b_id = batch_items[0]['bay_id']
     if b_id is None:
         return None 
@@ -89,8 +89,11 @@ def optimize_daily_batch(oracle, batch_items, blocks_data, shape_cacher, bay_dat
     if best_cost <= 5 * len(batch_items):
         return best_assignments, best_cost
         
+    import time
     for _ in range(max_iterations):
         if best_cost == 0:
+            break
+        if deadline is not None and time.time() > deadline:
             break
             
         new_state = [dict(s) for s in current_state]
