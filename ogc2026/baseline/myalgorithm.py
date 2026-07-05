@@ -49,35 +49,54 @@ def _alns_pipeline(prob_info, timelimit):
     t_start = time.time()
     n_blocks = len(prob_info["blocks"])
     
+    # Behemoth Bypass: Avoid SIGKILL (OOM or hard timeout) on unseen massive instances
+    if n_blocks > 320:
+        print(f"[ALNS_WRAPPER] Behemoth Bypass for {n_blocks} blocks. Routing to baseline_greedy.")
+        return baseline_greedy.greedyalgorithm(prob_info, timelimit)
+    
+    # Scale Hybrid budget: larger problems need more initial time
+    if n_blocks <= 150:
+        hybrid_budget_frac = 0.25
+    elif n_blocks <= 250:
+        hybrid_budget_frac = 0.35
+    else:
+        hybrid_budget_frac = 1.0
+        
+    hybrid_time = max(15.0, timelimit * hybrid_budget_frac)
+    if n_blocks > 250:
+        hybrid_time = timelimit - 5.0
+    
     # 1. Generate Safe Incumbent using Hybrid Engine
-    # Give it a safe budget so it's not starved (max of 15s or 20%)
-    hybrid_time = max(15.0, timelimit * 0.20)
-    print(f"[ALNS_WRAPPER] Generating safe incumbent via Hybrid (limit: {hybrid_time:.1f}s)")
+    print(f"[ALNS_WRAPPER] Hybrid phase for {n_blocks} blocks (limit: {hybrid_time:.1f}s)")
     import hybrid_engine
     safe_incumbent = hybrid_engine.algorithm(prob_info, timelimit=hybrid_time)
     
     time_spent = time.time() - t_start
-    remaining = timelimit - time_spent - 5.0 # 5 second safety buffer
+    remaining = timelimit - time_spent - 5.0  # 5 second safety buffer
     
-    # 2. Extract initial sequence from Hybrid solution
+    # 2. Skip ALNS if insufficient time or huge instance
+    if remaining < 10.0 or n_blocks > 250:
+        print(f"[ALNS_WRAPPER] Returning Hybrid safe incumbent (remaining={remaining:.1f}s, blocks={n_blocks}).")
+        return safe_incumbent
+    
+    # 3. Extract initial sequence from Hybrid solution
     initial_seq = _solution_to_sequence(safe_incumbent)
     
-    # 3. Optimize with ALNS
-    if remaining > 10.0:
-        print(f"[ALNS_WRAPPER] ALNS Optimization Phase for {n_blocks} blocks (limit: {remaining:.1f}s)")
-        from alns_optimizer import ALNSOptimizer
-        optimizer = ALNSOptimizer(prob_info)
-        best_score, best_assigns = optimizer.optimize(time_limit=remaining, initial_sequence=initial_seq)
+    # 4. Optimize with ALNS
+    print(f"[ALNS_WRAPPER] ALNS Optimization Phase for {n_blocks} blocks (limit: {remaining:.1f}s)")
+    from alns_optimizer import ALNSOptimizer
+    optimizer = ALNSOptimizer(prob_info)
+    best_score, best_assigns = optimizer.optimize(time_limit=remaining, initial_sequence=initial_seq)
+    
+    if best_assigns is not None:
+        alns_sol = {"operations": _build_operations(best_assigns)}
+        from utils import check_feasibility
+        feas_result = check_feasibility(prob_info, alns_sol)
+        if feas_result["feasible"]:
+            print(f"[ALNS_WRAPPER] ALNS completed successfully and is FEASIBLE.")
+            return alns_sol
+        else:
+            print(f"[ALNS_WRAPPER] ALNS returned INFEASIBLE schedule (Stage {feas_result.get('stage')}). Falling back to Hybrid.")
         
-        if best_assigns is not None:
-            alns_sol = {"operations": _build_operations(best_assigns)}
-            from utils import check_feasibility
-            feas_result = check_feasibility(prob_info, alns_sol)
-            if feas_result["feasible"]:
-                print(f"[ALNS_WRAPPER] ALNS completed successfully and is FEASIBLE.")
-                return alns_sol
-            else:
-                print(f"[ALNS_WRAPPER] ALNS returned INFEASIBLE schedule (Stage {feas_result.get('stage')}). Falling back to Hybrid.")
-            
     print(f"[ALNS_WRAPPER] Returning Hybrid safe incumbent.")
     return safe_incumbent

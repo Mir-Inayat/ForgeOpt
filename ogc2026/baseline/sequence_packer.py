@@ -128,7 +128,7 @@ class SequencePacker:
                         
         return conflicts
 
-    def evaluate_sequence(self, sequence):
+    def evaluate_sequence(self, sequence, soft_deadline=None):
         # Find prefix k
         k = 0
         for i in range(min(len(sequence), len(self.last_evaluated_sequence))):

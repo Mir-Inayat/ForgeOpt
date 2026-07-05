@@ -113,14 +113,16 @@ def algorithm(prob_info, timelimit=60):
     # Sort for groupby
     cp_sequence.sort(key=lambda x: (x['start_time'], x['bay_id'] if x['bay_id'] is not None else -1))
     
+    deadline = t_start + timelimit - 5.0
+    
     for (cp_start, bay_id), group in groupby(cp_sequence, key=lambda x: (x['start_time'], x['bay_id'])):
         batch_items = list(group)
         
         # Try Micro-SA for the batch if it has a designated bay
-        if bay_id is not None:
+        if bay_id is not None and time.time() < deadline:
             best_assignments, cost = optimize_daily_batch(
                 oracles[bay_id], batch_items, blocks_data, shape_cacher, 
-                bays_data[bay_id], cp_start, gravity_steps_limit, _candidate_positions, max_iterations=20, deadline=t_start + timelimit - 2.0
+                bays_data[bay_id], cp_start, gravity_steps_limit, _candidate_positions, max_iterations=20, deadline=deadline
             )
             
             if best_assignments is not None and len(best_assignments) == len(batch_items):
@@ -159,8 +161,11 @@ def algorithm(prob_info, timelimit=60):
             best_entry = float('inf')
             search_origin = max(r_time, cp_start)
             
-            for b_id in bays_ordered:
-                if time.time() - t_start > timelimit - 2.0:
+            past_deadline = time.time() > deadline
+            
+            if not past_deadline:
+              for b_id in bays_ordered:
+                if time.time() > deadline:
                     break
                 oracle = oracles[b_id]
                 for oi in range(len(blocks_data[bi]["shape"])):
@@ -176,7 +181,7 @@ def algorithm(prob_info, timelimit=60):
                     candidates = _candidate_positions(bays_data[b_id]["width"], bays_data[b_id]["height"], oracle.placed_blocks, blk_bb)
                     
                     for cx, cy in candidates:
-                        if time.time() - t_start > timelimit - 2.0:
+                        if time.time() > deadline:
                             break
                         entry, exit_t = oracle.find_earliest_slot(bi, cx, cy, oi, search_origin, proc)
                         
@@ -209,6 +214,8 @@ def algorithm(prob_info, timelimit=60):
                 step_x = 0
                 step_y = 0
                 while steps < (gravity_steps_limit * 2):
+                    if time.time() > deadline:
+                        break
                     moved = False
                     if step_y < gravity_steps_limit and cy > min_cy and is_valid(cx, cy - 1):
                         cy -= 1

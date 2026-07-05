@@ -179,3 +179,5 @@ class GeometryOracle:
                 return entry, exit_t
                 
         return None, None
+
+
