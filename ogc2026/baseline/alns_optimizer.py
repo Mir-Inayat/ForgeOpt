@@ -2,38 +2,76 @@ import json
 import time
 import random
 import math
-import multiprocessing
 from geometry_oracle import ShapeCacher
 from sequence_packer import SequencePacker
 
-# Global packer instance for worker processes (to avoid pickling overhead and re-initialization)
-_packer = None
-
-def init_worker(prob_data):
-    """Initializes the global sequence packer in each worker process."""
-    global _packer
-    cacher = ShapeCacher(prob_data["blocks"])
-    _packer = SequencePacker(prob_data, cacher)
-
-def evaluate_sequence_worker(sequence):
-    """Worker function to evaluate a sequence using the global packer."""
-    return _packer.evaluate_sequence(sequence)
-
 class ALNSOptimizer:
-    def __init__(self, prob_info):
+    def __init__(self, prob_info, bandit_asymmetric_prior=False, bandit_legacy_repair_override_flag=False):
         self.prob_info = prob_info
         self.blocks = prob_info["blocks"]
         self.n_blocks = len(self.blocks)
         self.bays = prob_info["bays"]
         self.n_bays = len(self.bays)
         
-        self.destroy_weights = [1.0, 1.0, 1.0, 1.0] # 4 destroy ops
+        self.destroy_weights = [2.0, 1.0, 1.0, 1.0] # Favor worst-tardiness
         self.destroy_uses = [0, 0, 0, 0]
         self.destroy_scores = [0.0, 0.0, 0.0, 0.0]
         
         self.repair_weights = [1.0, 1.0] # 2 repair ops
         self.repair_uses = [0, 0]
         self.repair_scores = [0.0, 0.0]
+        
+        # === T3: UCB1 Bandit state ===
+        from alns_bandit import UCB1Bandit
+        self.use_legacy_selection: bool = False   # Default: bandit ON
+        self.use_legacy_repair_override: bool = True  # Default: preserve n>150 override
+        self.bandit_lam: float = 0.05
+        self.bandit_C: float = 1.0
+        # Initialize Bandit selectors if not using legacy
+        import random as _random
+        self._bandit_rng = _random.Random()  # Uses global random.seed() state
+        if not self.use_legacy_selection:
+            self.destroy_bandit = UCB1Bandit(
+                n_arms=len(self.destroy_weights),
+                lam=self.bandit_lam,
+                C=self.bandit_C,
+                arm_names=[
+                    "d_worst_tard",
+                    "d_worst_bay",
+                    "d_rand_slice",
+                    "d_spatial_clust"
+                ],
+                rng=_random.Random(self._bandit_rng.random())
+            )
+            
+            asym_blocks = self.n_blocks if bandit_asymmetric_prior else None
+            self.repair_bandit = UCB1Bandit(
+                n_arms=len(self.repair_weights),
+                lam=self.bandit_lam,
+                C=self.bandit_C,
+                arm_names=[
+                    "r_greedy",
+                    "r_regret_2"
+                ],
+                rng=_random.Random(self._bandit_rng.random()),
+                asymmetric_prior_n_blocks=asym_blocks
+            )
+        self.bandit_time_normalize: bool = False  # Default: raw reward (Option A/B)
+        
+        # Option C: for large problems, disable repair override and enable
+        # time-normalized reward. This lets UCB1 make throughput-aware
+        # decisions about Greedy vs Regret-2.
+        if self.n_blocks > 150:
+            self.use_legacy_repair_override = False
+            self.bandit_time_normalize = True
+            
+        # Belt-and-suspenders: Condition 5 forces greedy on large problems
+        if bandit_legacy_repair_override_flag and self.n_blocks > 150:
+            self.use_legacy_repair_override = True
+
+        # Telemetry (opt-in)
+        self.bandit_telemetry_path = None
+        self._bandit_trace_fh = None
         
     def generate_initial_sequence(self, cacher):
         """Generates an EDD-sorted initial sequence taking bay preferences into account."""
@@ -96,7 +134,9 @@ class ALNSOptimizer:
         if len(seq) <= n:
             return [], [s[0] for s in seq]
             
-        start_idx = random.randint(0, len(seq) - n)
+        # Bias toward tail: upper 60% of sequence
+        min_start = max(0, len(seq) - n - int(len(seq) * 0.6))
+        start_idx = random.randint(min_start, len(seq) - n)
         ripped_slice = seq[start_idx:start_idx+n]
         ripped_block_ids = [s[0] for s in ripped_slice]
         
@@ -229,40 +269,63 @@ class ALNSOptimizer:
         return new_seq
 
     def mutate_sequence(self, seq, assigns, cacher):
-        # Select Destroy Op
-        d_tot = sum(self.destroy_weights)
-        d_probs = [w / d_tot for w in self.destroy_weights]
-        r = random.random()
-        cum = 0.0
-        d_op = 3
-        for i, p in enumerate(d_probs):
-            cum += p
-            if r <= cum:
-                d_op = i
-                break
+        # Scale destroy size: smaller for large problems = faster incremental eval
+        if self.n_blocks <= 150:
+            d_size = random.randint(8, 15)
+        elif self.n_blocks <= 250:
+            d_size = random.randint(5, 10)
+        else:
+            d_size = random.randint(3, 6)
+            
+        # === Destroy operator selection ===
+        if self.use_legacy_selection:
+            # ORIGINAL ROULETTE WHEEL
+            d_tot = sum(self.destroy_weights)
+            d_probs = [w / d_tot for w in self.destroy_weights]
+            r = random.random()
+            cum = 0.0
+            d_op = 3
+            for i, p in enumerate(d_probs):
+                cum += p
+                if r <= cum:
+                    d_op = i
+                    break
+        else:
+            d_op = self.destroy_bandit.select()
                 
-        # Select Repair Op
-        r_tot = sum(self.repair_weights)
-        r_probs = [w / r_tot for w in self.repair_weights]
-        r = random.random()
-        cum = 0.0
-        r_op = 1
-        for i, p in enumerate(r_probs):
-            cum += p
-            if r <= cum:
-                r_op = i
-                break
+        # === Repair operator selection ===
+        if self.use_legacy_repair_override and self.n_blocks > 150:
+            # Preserve current behavior on big problems
+            r_op = 0
+        elif self.use_legacy_selection:
+            # ORIGINAL ROULETTE WHEEL
+            r_tot = sum(self.repair_weights)
+            r_probs = [w / r_tot for w in self.repair_weights]
+            r = random.random()
+            cum = 0.0
+            r_op = 1
+            for i, p in enumerate(r_probs):
+                cum += p
+                if r <= cum:
+                    r_op = i
+                    break
+        else:
+            r_op = self.repair_bandit.select()
+
+        # Hard override for behemoth tracks to avoid O(N^4) geometric hang
+        if self.n_blocks >= 250 and r_op == 1:
+            r_op = 0
                 
         if d_op == 0:
-            new_seq, ripped = self.destroy_worst_tardiness(seq, assigns, n=10)
+            new_seq, ripped = self.destroy_worst_tardiness(seq, assigns, n=d_size)
         elif d_op == 1:
-            new_seq, ripped = self.destroy_worst_bay_imbalance(seq, assigns, n=10)
+            new_seq, ripped = self.destroy_worst_bay_imbalance(seq, assigns, n=d_size)
         elif d_op == 2:
-            new_seq, ripped = self.destroy_random_slice(seq, n=15)
+            new_seq, ripped = self.destroy_random_slice(seq, n=d_size)
         else:
-            new_seq, ripped = self.destroy_spatial_cluster(seq, assigns, n=15)
+            new_seq, ripped = self.destroy_spatial_cluster(seq, assigns, n=d_size)
             
-        if r_op == 0:
+        if r_op == 0 or (self.use_legacy_repair_override and self.n_blocks > 150):
             final_seq = self.repair_greedy_insertion(new_seq, ripped, cacher)
         else:
             final_seq = self.repair_regret_2_insertion(new_seq, ripped, cacher)
@@ -292,72 +355,72 @@ class ALNSOptimizer:
 
     def optimize(self, time_limit=290.0, initial_sequence=None):
         start_time = time.time()
-        # print("Initializing cacher...", flush=True)
+        soft_deadline = start_time + 115.0 # Very generous soft deadline
         cacher = ShapeCacher(self.blocks)
         
         if initial_sequence is not None:
             current_seq = initial_sequence
         else:
-            # print("Generating initial sequence...", flush=True)
             current_seq = self.generate_initial_sequence(cacher)
         
-        # print("Initializing local packer...", flush=True)
         local_packer = SequencePacker(self.prob_info, cacher)
-        # print("Evaluating initial sequence...", flush=True)
-        current_score, current_assigns = local_packer.evaluate_sequence(current_seq)
+        current_score, current_assigns = local_packer.evaluate_sequence(current_seq, soft_deadline=soft_deadline)
+        
+        # If initial evaluation timed out, bail immediately
+        if current_score == float('inf'):
+            return float('inf'), None
         
         best_seq = list(current_seq)
         best_score = current_score
         best_assigns = current_assigns
-        # print(f"[{time.time()-start_time:.2f}s] Initial Score: {best_score}", flush=True)
         
         T0 = 500000.0
         T_end = 1.0
         alpha = math.pow(T_end / T0, 1.0 / 2000.0) 
         T = T0
         
-        pool = multiprocessing.Pool(processes=4, initializer=init_worker, initargs=(self.prob_info,))
-        
         iters = 0
-        try:
-            while time.time() - start_time < time_limit:
-                batch = []
-                d_ops_used = []
-                r_ops_used = []
-                for _ in range(4):
-                    new_seq, d_op, r_op = self.mutate_sequence(current_seq, current_assigns, cacher)
-                    batch.append(new_seq)
-                    d_ops_used.append(d_op)
-                    r_ops_used.append(r_op)
+        last_iter_time = 0.0
+        
+        while time.time() - start_time < time_limit:
+            elapsed = time.time() - start_time
+            if iters > 0 and (time_limit - elapsed) < last_iter_time * 1.5:
+                break
                 
-                results = pool.map(evaluate_sequence_worker, batch)
+            iter_start = time.time()
+            new_seq, d_op, r_op = self.mutate_sequence(current_seq, current_assigns, cacher)
+            new_score, new_assigns = local_packer.evaluate_sequence(new_seq, soft_deadline=soft_deadline)
+            last_iter_time = time.time() - iter_start
+            
+            if iters == 1 and last_iter_time > 0:
+                estimated_iters = max(5, int(time_limit / last_iter_time))
+                alpha = math.pow(T_end / T0, 1.0 / estimated_iters)
+            
+            self.destroy_uses[d_op] += 1
+            self.repair_uses[r_op] += 1
+            
+            if new_score < float('inf'):
+                delta = new_score - current_score
                 
-                best_batch_idx = -1
-                best_batch_score = float('inf')
-                for i, (score, _) in enumerate(results):
-                    if score < best_batch_score:
-                        best_batch_score = score
-                        best_batch_idx = i
-                        
-                if best_batch_score < float('inf'):
-                    delta = best_batch_score - current_score
-                    d_used = d_ops_used[best_batch_idx]
-                    r_used = r_ops_used[best_batch_idx]
+                # Decide SA acceptance ONCE
+                if delta < 0:
+                    accepted = True
+                else:
+                    accepted = random.random() < math.exp(-delta / T)
                     
-                    self.destroy_uses[d_used] += 1
-                    self.repair_uses[r_used] += 1
-                    
+                # Update legacy scores if needed
+                if self.use_legacy_selection:
                     if delta < 0:
-                        self.destroy_scores[d_used] += 1.5
-                        self.repair_scores[r_used] += 1.5
-                    elif random.random() < math.exp(-delta / T):
-                        self.destroy_scores[d_used] += 0.5
-                        self.repair_scores[r_used] += 0.5
+                        self.destroy_scores[d_op] += 1.5
+                        self.repair_scores[r_op] += 1.5
+                    elif accepted:
+                        self.destroy_scores[d_op] += 0.5
+                        self.repair_scores[r_op] += 0.5
                     else:
-                        self.destroy_scores[d_used] -= 0.1
-                        self.repair_scores[r_used] -= 0.1
+                        self.destroy_scores[d_op] -= 0.1
+                        self.repair_scores[r_op] -= 0.1
                         
-                    # Update weights periodically
+                    # Update legacy weights periodically
                     if iters % 10 == 0 and iters > 0:
                         for i in range(4):
                             if self.destroy_uses[i] > 0:
@@ -365,38 +428,70 @@ class ALNSOptimizer:
                         for i in range(2):
                             if self.repair_uses[i] > 0:
                                 self.repair_weights[i] = max(0.1, self.repair_weights[i] * 0.9 + 0.1 * (self.repair_scores[i] / self.repair_uses[i]))
-                    
-                    if delta < 0 or random.random() < math.exp(-delta / T):
-                        current_seq = batch[best_batch_idx]
-                        current_score = best_batch_score
-                        current_assigns = results[best_batch_idx][1]
-                        
-                        if current_score < best_score:
-                            best_score = current_score
-                            best_seq = list(current_seq)
-                            best_assigns = current_assigns
-                            # print(f"[{time.time()-start_time:.2f}s] New Best Score: {best_score}")
-                            
-                            # Local Search Polish on new best
-                            pol_score, pol_seq, pol_assigns = self.local_search_polish(best_seq, local_packer)
-                            if pol_score < best_score:
-                                best_score = pol_score
-                                best_seq = pol_seq
-                                best_assigns = pol_assigns
-                                current_score = pol_score
-                                current_seq = pol_seq
-                                current_assigns = pol_assigns
-                                # print(f"[{time.time()-start_time:.2f}s] Polished Score: {best_score}")
-                            
-                T = max(T_end, T * alpha)
-                iters += 1
+                else:
+                    # === T3: Bandit reward ===
+                    from alns_bandit import compute_reward
+                    r = compute_reward(
+                        prev_score=current_score,
+                        new_score=new_score,
+                        global_best=best_score,
+                        accepted=accepted,
+                        iter_seconds=last_iter_time,
+                        time_normalize=self.bandit_time_normalize,
+                    )
+                    self.destroy_bandit.update(d_op, r)
+                    self.repair_bandit.update(r_op, r)
+
+                    # Telemetry
+                    if self._bandit_trace_fh is not None:
+                        import json
+                        self._bandit_trace_fh.write(json.dumps({
+                            "iter": iters,
+                            "d_op": d_op, "r_op": r_op,
+                            "delta": delta, "accepted": accepted,
+                            "reward": r,
+                            "iter_seconds": last_iter_time,
+                            "current_score": current_score,
+                            "new_score": new_score,
+                            "best_score": best_score,
+                            "T": T,
+                            "repair_Q": list(self.repair_bandit.Q),
+                        }) + "\n")
                 
-        finally:
-            pool.terminate()
-            pool.join()
+                if accepted:
+                    current_seq = new_seq
+                    current_score = new_score
+                    current_assigns = new_assigns
+                    
+                    if current_score < best_score:
+                        best_score = current_score
+                        best_seq = list(current_seq)
+                        best_assigns = current_assigns
+                        
+                        # Local Search Polish on new best
+                        pol_score, pol_seq, pol_assigns = self.local_search_polish(best_seq, local_packer)
+                        if pol_score < best_score:
+                            best_score = pol_score
+                            best_seq = pol_seq
+                            best_assigns = pol_assigns
+                            current_score = pol_score
+                            current_seq = pol_seq
+                            current_assigns = pol_assigns
+                            
+            T = max(T_end, T * alpha)
+            iters += 1
             
-        # print(f"ALNS completed {iters} iterations (Evaluated {iters * 4} sequences).")
-        # print(f"Operator Weights: {self.operator_weights}")
+        if self._bandit_trace_fh is not None:
+            self._bandit_trace_fh.close()
+            
+        # Bandit final state (only if bandit was used)
+        if not self.use_legacy_selection:
+            print(f"BANDIT_DESTROY_Q: {self.destroy_bandit.Q}")
+            print(f"BANDIT_DESTROY_N: {self.destroy_bandit.n}")
+            print(f"BANDIT_REPAIR_Q: {self.repair_bandit.Q}")
+            print(f"BANDIT_REPAIR_N: {self.repair_bandit.n}")
+            
+        print(f"TOTAL_ITERS: {iters}")
         return best_score, best_assigns
 
 if __name__ == '__main__':

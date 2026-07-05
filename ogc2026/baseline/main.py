@@ -26,13 +26,28 @@ def main():
                         help="Label for telemetry logging.")
     parser.add_argument("--time-limit", type=float, default=300.0, help="Time limit for optimization")
     
-    parser.set_defaults(bandit_time_normalize=True, bandit_asymmetric_prior=True)
+    parser.add_argument("--auto-dispatch", action="store_true", default=True,
+                        help="Enable size-tiered strategy dispatch (default: True)")
+    parser.add_argument("--no-auto-dispatch", action="store_false", dest="auto_dispatch",
+                        help="Disable size-tiered strategy dispatch")
+    
+    parser.set_defaults(bandit_time_normalize=True, bandit_asymmetric_prior=True, auto_dispatch=True)
     args = parser.parse_args()
 
     random.seed(args.seed)
 
     with open(args.problem) as f:
         prob = json.load(f)
+        
+    if args.auto_dispatch:
+        if args.time_limit > 300:
+            args.legacy_selection = False
+            args.bandit_time_normalize = True
+            args.bandit_asymmetric_prior = True
+            print(f"[DISPATCH] Budget {args.time_limit}s > 300s: Routing to UCB1 (optC) Engine")
+        else:
+            args.legacy_selection = True
+            print(f"[DISPATCH] Budget {args.time_limit}s <= 300s: Routing to Legacy Roulette Engine")
 
     optimizer = ALNSOptimizer(
         prob,
