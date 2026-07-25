@@ -1,0 +1,5 @@
+[V22a DISPATCH] n_blocks=300 timelimit=1200 tier=BANDIT_DESTROY_ONLY_TIER_B use_legacy_selection=False use_legacy_repair_override=True
+[ALNS_WRAPPER] Hybrid phase for 300 blocks (limit: 1195.0s)
+[ALNS_WRAPPER] Returning Hybrid safe incumbent (remaining=975.5s, blocks=300).
+
+__RESULT__: tardiness=5508794.0 wallclock_s=219.54301714897156

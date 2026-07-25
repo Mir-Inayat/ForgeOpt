@@ -1,0 +1,12 @@
+[V22a DISPATCH] n_blocks=250 timelimit=600 tier=BANDIT_DESTROY_ONLY_TIER_B use_legacy_selection=False use_legacy_repair_override=True
+[ALNS_WRAPPER] Hybrid phase for 250 blocks (limit: 210.0s)
+[ALNS_WRAPPER] ALNS Optimization Phase for 250 blocks (limit: 511.1s)
+[V22a ALNS INIT] n_blocks=250 use_legacy_selection=False use_legacy_repair_override=True
+BANDIT_DESTROY_Q: [1.3213272871625936, 1.2590511821194534, 1.2849511854321123, 1.2542953443362261]
+BANDIT_DESTROY_N: [0.23409795994650168, 0.27258833528590876, 0.24652930571496143, 0.2591879781541435]
+BANDIT_REPAIR_Q: [0.023532322602013725, 5.0]
+BANDIT_REPAIR_N: [1.0, 0.0041345263671720795]
+TOTAL_ITERS: 107
+[ALNS_WRAPPER] ALNS completed successfully and is FEASIBLE.
+
+__RESULT__: tardiness=709814.0 wallclock_s=593.2374250888824

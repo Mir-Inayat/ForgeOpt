@@ -1,0 +1,2 @@
+instance,n_blocks,seed,run_order,v18_objective,v23zip_objective,absolute_delta,percent_delta,v18_feasible,v23zip_feasible,v18_elapsed_seconds,v23zip_elapsed_seconds,v18_exception,v23zip_exception
+train/prob_1.json,100,42,V18_first,301976.0,401655.0,99679.0,33.00891461573105,True,True,52.58335566520691,54.45463514328003,,

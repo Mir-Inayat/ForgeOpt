@@ -94,12 +94,73 @@ def algorithm(prob_info, timelimit=60):
         # print(f"[MyAlgo] CP Solver finished in {elapsed_cp:.2f}s. Placing blocks via Sequence...")
         pass
     else:
-        # print(f"[MyAlgo] CP Solver failed! Falling back to EDD.")
+        # print(f"[MyAlgo] CP Solver failed! Falling back to Priority Index.")
         cp_sequence = []
-        sorted_indices = sorted(
-            range(n_blocks),
-            key=lambda i: (blocks_data[i]["due_date"], blocks_data[i]["processing_time"])
-        )
+        
+        # DEPRECATED 2026-07-19: workload weighting misaligned with
+        # portal Z1 objective. See directive Z1.7. Retained for
+        # rollback reference.
+        # def compute_priority_scores(blocks, current_time=0.0, alpha=0.5, gamma=2.0, beta=0.5, epsilon=1e-9):
+        #     if not blocks:
+        #         return []
+        #     def workload(block):
+        #         if 'workload' in block:
+        #             return max(float(block['workload']), 0.0)
+        #         return max(float(block.get('area', 0.0)) * float(block['processing_time']), 0.0)
+        #     workloads = [workload(block) for block in blocks]
+        #     mean_workload = max(sum(workloads) / len(workloads), epsilon)
+        #     def priority(item):
+        #         block, block_workload = item
+        #         due_date = float(block['due_date'])
+        #         release_time = float(block.get('release_time', 0.0))
+        #         processing_time = max(float(block['processing_time']), epsilon)
+        #         effective_time = max(float(current_time), release_time)
+        #         time_to_due = due_date - effective_time
+        #         slack = time_to_due - processing_time
+        #         critical_ratio = time_to_due / processing_time
+        #         cr_urgency = 1.0 / max(critical_ratio, epsilon)
+        #         positive_slack = max(slack, epsilon)
+        #         slack_urgency = processing_time / positive_slack
+        #         lateness_risk = max(0.0, -slack) / processing_time
+        #         gravity = (block_workload / mean_workload) ** beta
+        #         return gravity * (cr_urgency + alpha * slack_urgency + gamma * lateness_risk)
+        #     blocks_with_idx = [{'block': b, 'idx': i} for i, b in enumerate(blocks)]
+        #     ranked = [(priority((item['block'], block_workload)), item) for item, block_workload in zip(blocks_with_idx, workloads)]
+        #     ranked.sort(key=lambda pair: (-pair[0], float(pair[1]['block']['due_date']), -float(pair[1]['block']['processing_time'])))
+        #     return [item['idx'] for _, item in ranked]
+
+        def compute_priority_scores_U(blocks, current_time=0.0, alpha=0.5, gamma=2.0, epsilon=1e-9):
+            if not blocks:
+                return []
+        
+            def priority(item):
+                block = item['block']
+                due_date = float(block['due_date'])
+                release_time = float(block.get('release_time', 0.0))
+                processing_time = max(float(block['processing_time']), epsilon)
+                
+                effective_time = max(float(current_time), release_time)
+                time_to_due = due_date - effective_time
+                slack = time_to_due - processing_time
+                
+                critical_ratio = time_to_due / processing_time
+                cr_urgency = 1.0 / max(critical_ratio, epsilon)
+                
+                positive_slack = max(slack, epsilon)
+                slack_urgency = processing_time / positive_slack
+                lateness_risk = max(0.0, -slack) / processing_time
+                
+                return (cr_urgency + alpha * slack_urgency + gamma * lateness_risk)
+        
+            blocks_with_idx = [{'block': b, 'idx': i} for i, b in enumerate(blocks)]
+            ranked = [(priority(item), item) for item in blocks_with_idx]
+            
+            # Sort descending by priority score, tie-break by due date then -processing_time
+            ranked.sort(key=lambda pair: (-pair[0], float(pair[1]['block']['due_date']), -float(pair[1]['block']['processing_time'])))
+            
+            return [item['idx'] for _, item in ranked]
+
+        sorted_indices = compute_priority_scores_U(blocks_data)
         for i in sorted_indices:
             cp_sequence.append({
                 'block_id': i,

@@ -1,0 +1,15 @@
+{"track": "P1", "seed": 13, "budget": 60, "score": 50911315.0, "iters": 20, "dispatch_msg": "[DISPATCH] N=100 < 250: Routing to Legacy Roulette Engine", "wall_time": 59.153374671936035}
+{"track": "P1", "seed": 29, "budget": 60, "score": 50084228.0, "iters": 22, "dispatch_msg": "[DISPATCH] N=100 < 250: Routing to Legacy Roulette Engine", "wall_time": 68.38435935974121}
+{"track": "P1", "seed": 47, "budget": 60, "score": 48820864.0, "iters": 12, "dispatch_msg": "[DISPATCH] N=100 < 250: Routing to Legacy Roulette Engine", "wall_time": 51.63009309768677}
+{"track": "P2", "seed": 13, "budget": 120, "score": 19989584.0, "iters": 68, "dispatch_msg": "[DISPATCH] N=100 < 250: Routing to Legacy Roulette Engine", "wall_time": 122.5999047756195}
+{"track": "P2", "seed": 29, "budget": 120, "score": 22208445.0, "iters": 48, "dispatch_msg": "[DISPATCH] N=100 < 250: Routing to Legacy Roulette Engine", "wall_time": 118.98319029808044}
+{"track": "P2", "seed": 47, "budget": 120, "score": 24394084.0, "iters": 57, "dispatch_msg": "[DISPATCH] N=100 < 250: Routing to Legacy Roulette Engine", "wall_time": 119.776535987854}
+{"track": "P3", "seed": 13, "budget": 300, "score": 8423883.0, "iters": 302, "dispatch_msg": "[DISPATCH] N=100 < 250: Routing to Legacy Roulette Engine", "wall_time": 299.5457851886749}
+{"track": "P3", "seed": 29, "budget": 300, "score": 4305880.0, "iters": 265, "dispatch_msg": "[DISPATCH] N=100 < 250: Routing to Legacy Roulette Engine", "wall_time": 298.90148091316223}
+{"track": "P3", "seed": 47, "budget": 300, "score": 5939764.0, "iters": 296, "dispatch_msg": "[DISPATCH] N=100 < 250: Routing to Legacy Roulette Engine", "wall_time": 299.2568006515503}
+{"track": "P4", "seed": 13, "budget": 600, "score": 15303579.0, "iters": 395, "dispatch_msg": "[DISPATCH] N=100 < 250: Routing to Legacy Roulette Engine", "wall_time": 599.8409280776978}
+{"track": "P4", "seed": 29, "budget": 600, "score": 14590592.0, "iters": 450, "dispatch_msg": "[DISPATCH] N=100 < 250: Routing to Legacy Roulette Engine", "wall_time": 599.3317801952362}
+{"track": "P4", "seed": 47, "budget": 600, "score": 18226273.0, "iters": 371, "dispatch_msg": "[DISPATCH] N=100 < 250: Routing to Legacy Roulette Engine", "wall_time": 595.3645031452179}
+{"track": "P5", "seed": 13, "budget": 1200, "score": 19317027.0, "iters": 229, "dispatch_msg": "[DISPATCH] N=150 < 250: Routing to Legacy Roulette Engine", "wall_time": 1192.3282198905945}
+{"track": "P5", "seed": 29, "budget": 1200, "score": 17047510.0, "iters": 303, "dispatch_msg": "[DISPATCH] N=150 < 250: Routing to Legacy Roulette Engine", "wall_time": 1199.1816475391388}
+{"track": "P5", "seed": 47, "budget": 1200, "score": 19510009.0, "iters": 271, "dispatch_msg": "[DISPATCH] N=150 < 250: Routing to Legacy Roulette Engine", "wall_time": 1197.4429678916931}

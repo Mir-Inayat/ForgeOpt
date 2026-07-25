@@ -1,0 +1,15 @@
+﻿ .../__pycache__/alns_optimizer.cpython-312.pyc     | Bin 20817 -> 24749 bytes
+ .../__pycache__/alns_optimizer.cpython-314.pyc     | Bin 25827 -> 26821 bytes
+ .../__pycache__/geometry_oracle.cpython-312.pyc    | Bin 9386 -> 9449 bytes
+ .../__pycache__/geometry_oracle.cpython-314.pyc    | Bin 10572 -> 10572 bytes
+ .../__pycache__/hybrid_engine.cpython-314.pyc      | Bin 13390 -> 15480 bytes
+ .../__pycache__/myalgorithm.cpython-314.pyc        | Bin 5086 -> 11142 bytes
+ .../__pycache__/sequence_packer.cpython-312.pyc    | Bin 18667 -> 18729 bytes
+ .../__pycache__/sequence_packer.cpython-314.pyc    | Bin 21129 -> 21996 bytes
+ ogc2026/baseline/__pycache__/utils.cpython-314.pyc | Bin 68464 -> 68464 bytes
+ ogc2026/baseline/alns_optimizer.py                 |  86 +++++++++++-----
+ ogc2026/baseline/benchmarks/ab_bandit.py           |  10 +-
+ ogc2026/baseline/hybrid_engine.py                  |  71 +++++++++++++-
+ ogc2026/baseline/myalgorithm.py                    | 105 +++++++++++++++++++-
+ ogc2026/baseline/sequence_packer.py                | 108 +++++++++++++--------
+ 14 files changed, 298 insertions(+), 82 deletions(-)

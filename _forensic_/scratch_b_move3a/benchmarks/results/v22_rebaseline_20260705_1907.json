@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "git_sha": "7c26177",
+    "start_utc": "2026-07-05T13:37:35.482782",
+    "hardware_fingerprint": "Windows-11-10.0.26200-SP0",
+    "python_version": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "runs": [
+    {
+      "problem": "P1",
+      "seed": 13,
+      "config": "V22",
+      "score": 48794336.0,
+      "wall_time": 59.01803517341614,
+      "iters": 24,
+      "dispatch_decision": "LEGACY",
+      "override_count": 0
+    },
+    {
+      "problem": "P1",
+      "seed": 29,
+      "config": "V22",
+      "score": 35851728.0,
+      "wall_time": 58.42431712150574,
+      "iters": 25,
+      "dispatch_decision": "LEGACY",
+      "override_count": 0
+    },
+    {
+      "problem": "P1",
+      "seed": 47,
+      "config": "V22",
+      "score": 48820864.0,
+      "wall_time": 56.893487215042114,
+      "iters": 21,
+      "dispatch_decision": "LEGACY",
+      "override_count": 0
+    }
+  ],
+  "aggregates": {}
+}

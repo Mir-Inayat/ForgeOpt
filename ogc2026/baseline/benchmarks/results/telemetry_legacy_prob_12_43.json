@@ -1,0 +1,17 @@
+{
+  "condition": "legacy",
+  "problem": "prob_12",
+  "seed": 43,
+  "n_iterations": 3,
+  "final_score": 13345336.0,
+  "wall_time_s": 0.0,
+  "destroy_Q_final": [],
+  "destroy_n_final": [],
+  "repair_Q_final": [],
+  "repair_n_final": [],
+  "repair_selection_counts": {
+    "greedy_insertion": 0,
+    "regret_2_insertion": 0
+  },
+  "iter_at_convergence": null
+}

@@ -38,6 +38,12 @@ class SequencePacker:
         bay_areas = [b["width"] * b["height"] for b in self.bays_data]
         avg_area = sum(bay_areas) / self.n_bays
         self.u_factors = [avg_area / a for a in bay_areas]
+
+        self._sub_dd_lookup = {}
+        for block_id, blk in enumerate(self.blocks_data):
+            sub_dds = blk.get("sub_block_due_dates")
+            if sub_dds is not None:
+                self._sub_dd_lookup[block_id] = sub_dds
         
         # State Arrays
         self.last_evaluated_sequence = []
@@ -82,7 +88,9 @@ class SequencePacker:
                 
         candidates = [(cx, cy) for cx in valid_cxs for cy in valid_cys]
         candidates.sort(key=lambda p: (p[0] + lx0) + (p[1] + ly0))
-        return candidates[:20]
+        if len(self.blocks_data) > 250:
+            return candidates[:20]
+        return candidates
 
     def _get_conflicts(self, cx, cy, shape, bay_id, r_time):
         my_min_x, my_max_x = cx + shape['bbox'][0], cx + shape['bbox'][2]
@@ -166,7 +174,14 @@ class SequencePacker:
         
         for i in range(k, len(sequence)):
             self.history.append(self._snapshot())
-            block_id, bay_id, orient_idx = sequence[i]
+            seq_entry = sequence[i]
+            if len(seq_entry) == 3:
+                block_id, bay_id, orient_idx = seq_entry
+                is_hard_commit = False
+            else:
+                block_id, bay_id, orient_idx, cx, cy, entry = seq_entry
+                is_hard_commit = True
+                
             blk = self.blocks_data[block_id]
             shape = self.shape_cacher.get_shape(block_id, orient_idx)
             blk_bb = shape['bbox']
@@ -175,49 +190,53 @@ class SequencePacker:
             if bw > self.bays_data[bay_id]["width"] + 1e-6 or bh > self.bays_data[bay_id]["height"] + 1e-6:
                 return float('inf'), None
                 
-            placed_blocks = self.bay_placed_blocks[bay_id]
-            corners = self._get_candidate_corners(bay_id, placed_blocks, blk_bb)
             r_time, proc = blk["release_time"], blk["processing_time"]
             
-            best_entry = float('inf')
-            best_placement = None
-            
-            for cx, cy in corners:
-                conflicts = self._get_conflicts(cx, cy, shape, bay_id, r_time)
-                entry = r_time
+            if is_hard_commit:
+                best_placement = (cx, cy, entry, entry + proc)
+            else:
+                placed_blocks = self.bay_placed_blocks[bay_id]
+                corners = self._get_candidate_corners(bay_id, placed_blocks, blk_bb)
                 
-                while True:
-                    exit_t = entry + proc
-                    pushed = False
-                    for idx, overlaps in conflicts.items():
-                        E = placed_blocks[idx]
-                        E_a, E_e = E.entry_time, E.exit_time
-                        
-                        if E_e <= entry: continue
-                        if E_a >= exit_t: continue
-                        
-                        collide = False
-                        if E_a <= entry < E_e and any(j >= k for k, j in overlaps): collide = True
-                        elif E_a < exit_t <= E_e and any(j >= k for k, j in overlaps): collide = True
-                        elif entry <= E_a < exit_t and any(k >= j for k, j in overlaps): collide = True
-                        elif entry < E_e <= exit_t and any(k >= j for k, j in overlaps): collide = True
-                        elif max(entry, E_a) < min(exit_t, E_e) and any(j == k for k, j in overlaps): collide = True
-                        
-                        if collide:
-                            entry = max(entry, E_e)
-                            pushed = True
+                best_entry = float('inf')
+                best_placement = None
+                
+                for cx_c, cy_c in corners:
+                    conflicts = self._get_conflicts(cx_c, cy_c, shape, bay_id, r_time)
+                    entry_test = r_time
+                
+                    while True:
+                        exit_t = entry_test + proc
+                        pushed = False
+                        for idx, overlaps in conflicts.items():
+                            E = placed_blocks[idx]
+                            E_a, E_e = E.entry_time, E.exit_time
+                            
+                            if E_e <= entry_test: continue
+                            if E_a >= exit_t: continue
+                            
+                            collide = False
+                            if E_a <= entry_test < E_e and any(j >= k for k, j in overlaps): collide = True
+                            elif E_a < exit_t <= E_e and any(j >= k for k, j in overlaps): collide = True
+                            elif entry_test <= E_a < exit_t and any(k >= j for k, j in overlaps): collide = True
+                            elif entry_test < E_e <= exit_t and any(k >= j for k, j in overlaps): collide = True
+                            elif max(entry_test, E_a) < min(exit_t, E_e) and any(j == k for k, j in overlaps): collide = True
+                            
+                            if collide:
+                                entry_test = max(entry_test, E_e)
+                                pushed = True
+                                break
+                        if not pushed:
                             break
-                    if not pushed:
-                        break
-                        
-                if entry < best_entry:
-                    best_entry = entry
-                    best_placement = (cx, cy, entry, entry + proc)
-                    if best_entry == r_time: break
-            
-            if best_placement is None:
-                cx, cy = math.ceil(max(0.0, -blk_bb[0]) - 1e-6), math.ceil(max(0.0, -blk_bb[1]) - 1e-6)
-                best_placement = (cx, cy, r_time, r_time + proc)
+                            
+                    if entry_test < best_entry:
+                        best_entry = entry_test
+                        best_placement = (cx_c, cy_c, entry_test, entry_test + proc)
+                        if best_entry == r_time: break
+                
+                if best_placement is None:
+                    cx_c, cy_c = math.ceil(max(0.0, -blk_bb[0]) - 1e-6), math.ceil(max(0.0, -blk_bb[1]) - 1e-6)
+                    best_placement = (cx_c, cy_c, r_time, r_time + proc)
 
             cx, cy, entry, exit_t = best_placement
             my_polys = [affinity.translate(p, xoff=cx, yoff=cy) if p else None for p in shape['polygons']]
@@ -231,7 +250,12 @@ class SequencePacker:
             
             self.assignments.append({"block_id": block_id, "bay_id": bay_id, "orient_idx": orient_idx, "x": cx, "y": cy, "entry_time": entry, "exit_time": exit_t})
             
-            self.obj1 += max(0.0, exit_t - blk["due_date"])
+            sub_dds = self._sub_dd_lookup.get(block_id)
+            if sub_dds is None:
+                self.obj1 += max(0.0, exit_t - blk["due_date"])
+            else:
+                for dd in sub_dds:
+                    self.obj1 += max(0.0, exit_t - dd)
             self.bay_loads[bay_id] += blk["workload"]
             self.obj3 += max(blk["bay_preferences"]) - blk["bay_preferences"][bay_id]
 

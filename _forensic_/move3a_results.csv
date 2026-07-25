@@ -1,0 +1,7 @@
+arm,trial,objective,feasible,elapsed_time,exception_status
+A_V23_Before,1,301976.0,True,50.37379789352417,None
+A_V23_Before,2,401655.0,True,48.7993905544281,None
+A_V23_Before,3,301976.0,True,54.892675161361694,None
+B_Move3a,1,430746.0,True,51.54593896865845,None
+B_Move3a,2,401655.0,True,48.85231924057007,None
+B_Move3a,3,430746.0,True,54.51966166496277,None

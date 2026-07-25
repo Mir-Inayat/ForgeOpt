@@ -1,0 +1,147 @@
+﻿ M ogc2026/baseline/__pycache__/alns_optimizer.cpython-312.pyc
+ M ogc2026/baseline/__pycache__/alns_optimizer.cpython-314.pyc
+ M ogc2026/baseline/__pycache__/geometry_oracle.cpython-312.pyc
+ M ogc2026/baseline/__pycache__/geometry_oracle.cpython-314.pyc
+ M ogc2026/baseline/__pycache__/hybrid_engine.cpython-314.pyc
+ M ogc2026/baseline/__pycache__/myalgorithm.cpython-314.pyc
+ M ogc2026/baseline/__pycache__/sequence_packer.cpython-312.pyc
+ M ogc2026/baseline/__pycache__/sequence_packer.cpython-314.pyc
+ M ogc2026/baseline/__pycache__/utils.cpython-314.pyc
+ M ogc2026/baseline/alns_optimizer.py
+ M ogc2026/baseline/benchmarks/ab_bandit.py
+ M ogc2026/baseline/hybrid_engine.py
+ M ogc2026/baseline/myalgorithm.py
+ M ogc2026/baseline/sequence_packer.py
+?? .agents/
+?? _forensic_/
+?? _forensic_d6_results.csv
+?? _forensic_v23_reextract/
+?? _forensic_v23_zip/
+?? _move_2a_handoff/
+?? _move_2a_runs/
+?? _path_c_findings/
+?? _temp_v18/
+?? _temp_v23/
+?? _temp_v23_fixed/
+?? _v18_baseline_rebuild/
+?? _v18_forensic/
+?? _v19_forensic/
+?? ab_constructive.py
+?? alns_diff.patch
+?? benchmark_p4.py
+?? build_zip.py
+?? check_sizes.py
+?? diagnostics/
+?? graphify-out/
+?? inv1.py
+?? inv3.py
+?? inv4.py
+?? inv5.py
+?? manual_v22a.log
+?? ogc2026/REPORT.md
+?? ogc2026/REPORT_TIERED_BASELINE.md
+?? ogc2026/baseline/__pycache__/alns_bandit.cpython-312.pyc
+?? ogc2026/baseline/__pycache__/alns_bandit.cpython-314.pyc
+?? ogc2026/baseline/__pycache__/macro_fusion.cpython-314.pyc
+?? ogc2026/baseline/__pycache__/main.cpython-314.pyc
+?? ogc2026/baseline/alns_bandit_reconstructed.py
+?? ogc2026/baseline/alns_bandit_recovered.py
+?? ogc2026/baseline/benchmarks/__pycache__/
+?? ogc2026/baseline/benchmarks/full_budget_rebaseline.py
+?? ogc2026/baseline/benchmarks/full_budget_rebaseline_tiered.py
+?? ogc2026/baseline/benchmarks/results/
+?? ogc2026/baseline/benchmarks/v22_aggregate_rebaseline.py
+?? ogc2026/baseline/debug_hang.py
+?? ogc2026/baseline/get_block_counts.py
+?? ogc2026/baseline/macro_fusion.py
+?? ogc2026/baseline/read_json.py
+?? ogc2026/baseline/sanity.py
+?? ogc2026/baseline/solution_v19.zip
+?? ogc2026/baseline/tests/__pycache__/
+?? ogc2026/baseline/tests/test_regret2_telemetry.py
+?? ogc2026/baseline/verify_behemoth_speed.py
+?? patch.py
+?? patch2.py
+?? patch3.py
+?? patch4.py
+?? patch5.py
+?? profile_clean.txt
+?? profile_results.txt
+?? profile_shapely.py
+?? profile_utf8.txt
+?? rebaseline_results.json
+?? run_ab_tier_a.py
+?? run_move_2a_matrix.py
+?? run_p1_diag.py
+?? run_patch2_val.py
+?? run_q2.py
+?? run_rebaseline.py
+?? run_z1_10.py
+?? run_z1_11.py
+?? run_z1_12.py
+?? run_z1_12_clean.py
+?? run_z1_13.py
+?? run_z1_14.py
+?? run_z1_16.py
+?? run_z1_9.py
+?? scratch_eval_seq.py
+?? scratch_optimize.py
+?? scratch_slack.txt
+?? shapely_profile.stats
+?? solution_v16.zip
+?? solution_v17.zip
+?? solution_v18.zip
+?? solution_v19.zip
+?? solution_v22a.zip
+?? solution_v23_final.zip
+?? solution_v24_behemoth_unlocked.zip
+?? solution_v25.zip
+?? solution_v26.zip
+?? solutions/prob_31_sol.json
+?? sp1b.py
+?? temp_ops.py
+?? temp_v19/
+?? test_keys.py
+?? tests/
+?? tools/
+?? v26_baseline/
+?? verify_gate_a.py
+?? verify_z1_3.py
+?? whitelist_audit.txt
+?? z1_10_repair_dissection_report.md
+?? z1_11_slackpack_dissection.md
+?? z1_12_out.txt
+?? z1_12_out_clean.txt
+?? z1_12_out_clean2.txt
+?? z1_12_slackpack_surgery_report.md
+?? z1_13_out.txt
+?? z1_13_tierA_sweep_report.md
+?? z1_14_out.txt
+?? z1_14_rollback_and_graceful_report.md
+?? z1_15_diag_report.md
+?? z1_16_out.txt
+?? z1_17_err.txt
+?? z1_17_out.txt
+?? z1_17_report.md
+?? z1_19_err.txt
+?? z1_19_err2.txt
+?? z1_19_err3.txt
+?? z1_19_err4.txt
+?? z1_19_err5.txt
+?? z1_19_err6.txt
+?? z1_19_out.txt
+?? z1_19_out2.txt
+?? z1_19_out3.txt
+?? z1_19_out4.txt
+?? z1_19_out5.txt
+?? z1_19_out6.txt
+?? z1_19_report.md
+?? z1_20_part1_err.txt
+?? z1_20_part1_out.txt
+?? z1_21_smoke_err.txt
+?? z1_21_smoke_out.txt
+?? z1_22_smoke_out.txt
+?? z1_5_patch2_report.md
+?? z1_7_rebaseline_report.md
+?? z1_8_diagnostic_report.md
+?? z1_9_profiling_report.md

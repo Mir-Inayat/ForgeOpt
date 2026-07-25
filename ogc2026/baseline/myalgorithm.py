@@ -1,3 +1,34 @@
+
+def shadow_evaluate_macro(macro_prob, macro_sol):
+    import utils
+    feas_macro = utils.check_feasibility(macro_prob, macro_sol)
+    if not feas_macro.get('feasible'):
+        return feas_macro
+
+    w1 = macro_prob.get('weights', {}).get('w1', 1.0)
+    w2 = macro_prob.get('weights', {}).get('w2', 1.0)
+    w3 = macro_prob.get('weights', {}).get('w3', 1.0)
+
+    obj1_shadow = 0.0
+    for exit_t_str, ops in macro_sol.get('operations', {}).items():
+        exit_time = int(exit_t_str)
+        for op in ops:
+            if op['type'] == 'EXIT':
+                b_id = op['block_id']
+                block_data = macro_prob['blocks'][int(b_id)]
+                if 'sub_block_due_dates' in block_data:
+                    for d_i in block_data['sub_block_due_dates']:
+                        if exit_time > d_i:
+                            obj1_shadow += exit_time - d_i
+                else:
+                    dd = float(block_data['due_date'])
+                    if exit_time > dd:
+                        obj1_shadow += exit_time - dd
+
+    feas_macro['obj1'] = obj1_shadow
+    feas_macro['objective'] = w1 * obj1_shadow + w2 * feas_macro['obj2'] + w3 * feas_macro['obj3']
+    return feas_macro
+
 import time
 import baseline_greedy
 
@@ -38,6 +69,10 @@ def _solution_to_sequence(operations_dict):
     return [(e[1], e[2], e[3]) for e in entries]
 
 def algorithm(prob_info, timelimit=30):
+    import random
+    import numpy as np
+    random.seed(42)
+    np.random.seed(42)
     """Main entry point — ALNS Pipeline Wrapper."""
     try:
         return _alns_pipeline(prob_info, timelimit)
@@ -49,11 +84,71 @@ def _alns_pipeline(prob_info, timelimit):
     t_start = time.time()
     n_blocks = len(prob_info["blocks"])
     
-    # Behemoth Bypass: Avoid SIGKILL (OOM or hard timeout) on unseen massive instances
-    if n_blocks > 320:
-        print(f"[ALNS_WRAPPER] Behemoth Bypass for {n_blocks} blocks. Routing to baseline_greedy.")
-        return baseline_greedy.greedyalgorithm(prob_info, timelimit)
-    
+
+
+    if n_blocks > 250:
+        # BEHEMOTH TIER C (Macro Fusion)
+        print(f"[MACRO FUSION] Fusing Behemoth instance: {n_blocks} blocks", flush=True)
+        t_fusion = time.time()
+        import macro_fusion
+        try:
+            macro_prob, fusion_map = macro_fusion.fuse_blocks(prob_info, target_n=150)
+            n_macro = len(macro_prob['blocks'])
+            print(f"[MACRO FUSION] Fusion complete: {n_macro} macro-blocks ({time.time()-t_fusion:.1f}s)", flush=True)
+            
+            import hybrid_engine
+            hybrid_time = 4.0
+            print(f"[MACRO FUSION] Running Hybrid Engine on macro instance (limit: {hybrid_time:.1f}s)", flush=True)
+            safe_incumbent_macro = hybrid_engine.algorithm(macro_prob, timelimit=hybrid_time)
+
+            remaining = timelimit - (time.time() - t_start)
+            
+            from alns_optimizer import ALNSOptimizer
+            optimizer = ALNSOptimizer(macro_prob)
+            
+            if safe_incumbent_macro is not None:
+                initial_seq = _solution_to_sequence(safe_incumbent_macro)
+                best_score, best_assigns = optimizer.optimize(time_limit=remaining, initial_sequence=initial_seq)
+            else:
+                print("[MACRO FUSION] WARNING: TIER_C_HYBRID_FAILED. Falling back to naive-EDD.", flush=True)
+                best_score, best_assigns = optimizer.optimize(time_limit=remaining)
+            
+            macro_sol = None
+            if best_assigns is not None:
+                macro_sol = {"operations": _build_operations(best_assigns)}
+            
+            if macro_sol is not None:
+                try:
+                    print("[MACRO FUSION] Unpacking Macro Solution...", flush=True)
+                    # CHECKPOINT A
+                    import utils
+                    feas_macro = shadow_evaluate_macro(macro_prob, macro_sol)
+                    if not feas_macro.get('feasible'):
+                        print('MACRO INFEASIBLE STAGE:', feas_macro.get('stage'), 'VIOLS:', feas_macro.get('violations', [])[:5], flush=True)
+                    print(f"[CHECKPOINT A] Macro Score: {feas_macro.get('objective')} (Z1={feas_macro.get('obj1')}, Z2={feas_macro.get('obj2')}, Z3={feas_macro.get('obj3')})", flush=True)
+
+                    unpacked_sol = macro_fusion.unpack_blocks(macro_sol, fusion_map)
+                    
+                    # CHECKPOINT B: Evaluate directly on prob_info without repairs
+                    feas_unpacked = utils.check_feasibility(prob_info, unpacked_sol)
+                    print(f"[CHECKPOINT B] Unpacked Score: {feas_unpacked.get('objective')} (Z1={feas_unpacked.get('obj1')}, Z2={feas_unpacked.get('obj2')}, Z3={feas_unpacked.get('obj3')})", flush=True)
+
+                    assert feas_macro.get("obj3") == feas_unpacked.get("obj3"), f"Z3 PARITY FAILURE: Z3_A={feas_macro.get('obj3')}, Z3_B={feas_unpacked.get('obj3')}"
+                    assert feas_macro.get("obj1") == feas_unpacked.get("obj1"), f"Z1 PARITY FAILURE: Z1_A={feas_macro.get('obj1')}, Z1_B={feas_unpacked.get('obj1')}"
+                    print("ASSERT PASSED: Z3_A == Z3_B AND Z1_A == Z1_B", flush=True)
+                    
+                    return unpacked_sol
+                except Exception as e:
+                    import traceback
+                    traceback.print_exc()
+                    print(f"[MACRO FUSION] Validation Error: {e}", flush=True)
+                    return macro_sol
+            return None
+        except Exception as e:
+            import traceback
+            traceback.print_exc()
+            print(f"[MACRO FUSION] Exception: {e}")
+
     # Scale Hybrid budget: larger problems need more initial time
     if n_blocks <= 150:
         hybrid_budget_frac = 0.25

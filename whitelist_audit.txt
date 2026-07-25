@@ -1,0 +1,5 @@
+PASS: build_zip.py present at repo root (simulated)
+PASS: Whitelist SHA = 908131d1e1ed3a4ed4db7c5dca7d7feb0f300d0bc49c9161cee45def534bfe3b
+PASS: main.py excluded
+PASS: Dispatch string [V22a DISPATCH] present in myalgorithm.py
+PASS: Hard-gate string REPAIR_BANDIT_DISABLED = True present in alns_optimizer.py

@@ -1,0 +1,21 @@
+Page 1: OptimizationGrandChallenge2026(OGC2026)TheGrandShipyardPuzzle:PacktheBlock,BeattheClockOGC2026OrganizingCommitteeMay31,2026(DocumentVersion1.1)AbstractTheOptimizationGrandChallenge(OGC)2026addressesas
+Page 2: Figure1:Realshipyardlayoutwithmultiplebaysandblockoperations
+Page 2: Bay 1Bay 2
+Page 2: BayFigure2:Bays1.3BaysEachbayisanindependentworkspace,andthereexistsphysicaloroperationalseparationbetweenbays.AtypicalshipyardhasmultiplebaysasshowninFigure1.Weassumethattheshipyardconsistsofmbays,ea
+Page 3: Figure3:Ablockwithtwolayers
+Page 3: three-layer blocktwo-layer blockFigure4:Twoblockswithdiﬀerentnumbersoflayers(frontview)1.4BlocksWearegivenatotalofnblocks.Eachblockisassumedtoconsistofmultiplepolygonallayersformingathree-dimensionals
+Page 3: Orientation=0Orientation=1Orientation=2Orientation=3Orientation=4Orientation=5Orientation=6Orientation=7Figure5:Possibleorientationoptionsofablock3
+Page 4: 1.5DecisionstoMakeForeachblocki,thefollowingdecisionsmustbemade:•Assignmenttoabayj•Placementpositionwithinthebay•Orientationselection•EntrytimeENTRYiandexittimeEXITi1.6ConstraintsTherearethreemaingrou
+Page 5: Block 2TopRight
+Page 5: FrontLayer 1Layer 0Layer 0Layer 1FrontBlock 1TopRight
+Page 5: Layer 1Layer 0Layer 0Layer 1Figure6:Twoblockswithtwolayersorientation0
+Page 5: (b) Bay containmentviolation(a) Feasible arrangement(c) Layer collison-freeviolation(d) Crane operationviolation (Block 2)Figure7:ExamplesofspatialconstraintsLayercollision-freeconstraintForanydatet,b
+Page 6: whereN(j)⊆Nisthesetofblocksassignedtobayjandujistheweightassignedtothebaywhereeachblockisplaced.Thisvalueisdeﬁnedastheaverageareaofallbaysdividedbytheareaofthespeciﬁcbay;uj=󰁓k∈MWk×HkmWj×Hj.Alargerbayh
+Page 7: 39},40{41"orientation":1,42"layers":[43[44[0.0,0.0],[-3.2972,4.4418],[-6.9323,8.7645],...45],46[47[-2.3934,-1.9076],[0.4463,0.3558],[0.9818,5.8327],...48]49]50},51...52]53},54{55"release_time":42,56"d
+Page 8: orientation=2Figure8:Geometryofbayandblockssolution.Pleasenotethat,incontrast,theformalproblemdeﬁnitioninSection1uses1-basedindices.WemadethisdistinctiontokeepthealgorithmcodeandutilityfunctionsmorePy
+Page 9: 3.2AlgorithmEvaluationServerTeamsareexpectedtodeveloptheiralgorithmsusingtrainingproblems.Thesubmittedalgorithmcodeisexecutedonhiddenproblemsforevaluation.Theevaluationserverspeciﬁcationis:•AMDRyzenTh
+Page 10: 1-python3.122-jupyterlab4.4.13-notebook7.4.14-ipympl0.9.75-pandas2.2.36-networkx3.4.27-scipy1.15.28-scikit-learn1.6.19-numba0.61.010-cython3.0.1011-openjdk1712-dotnet-runtime813-pyqt66.11.014-ortools9
+Page 11: Thefunctionalgorithm(probinfo,timelimit=60)shouldreturnaPythondictionarycontain-ingsolutioninformationforthegivenproblemprobinfo.Thesolutiondictionaryshouldlooklike:1{2"operations":{3"0":[4{5"type":"E
+Page 12: 70"block_id":44,71"bay_id":0,72"x":19,73"y":0,74"orient_idx":075}76],77...78}79}Listing4:ExamplesolutiondictionaryThesolutiondictionaryshouldhaveasinglekey"operations",whosevalueisanotherdictionaryfor
+Page 13: Figure9:AlgorithmTesterthatthisapplicationisprovidedasareferencethatmaybehelpful.Itwouldbeappreciatediftheteamscouldreportanybugsencounteredwhenusingthisapplicationandthebaselinealgorithm.5Competition
+Page 14: 5.2FinalStage1.Automatedevaluation.Asinthepreliminarystage,participantssubmittheiralgorithmcodetothecompetitionserverforautomatedexecutionandtier-basedscoring.2.Technicalreportsubmission.Allﬁnalisttea

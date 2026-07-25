@@ -2,16 +2,14 @@ import subprocess, json, statistics, argparse, datetime, pathlib
 from pathlib import Path
 import os
 
-PROBLEMS = [f"../../train/prob_{i}.json" for i in [1, 2, 3, 4]]
+PROBLEMS = [f"../../train/prob_12.json"]
 N_SEEDS = 5
 SEEDS = [42, 43, 44, 45, 46]
 
 CONDITIONS = [
-    ("legacy",                         ["--legacy-selection"]),
-    ("ucb1",                           []),
-    ("ucb1_optC",                      ["--bandit-time-normalize"]),
-    ("ucb1_asymPrior",                 ["--bandit-asymmetric-prior", "--bandit-time-normalize"]),
-    ("ucb1_legacyOverride_optCReward", ["--bandit-legacy-repair-override", "--bandit-time-normalize"]),
+    ("legacy",          ["--legacy-selection", "--no-legacy-repair-override"]),
+    ("C1.0_lam0.98",    ["--bandit-C", "1.0", "--bandit-lambda", "0.98", "--no-legacy-repair-override"]),
+    ("C2.0_lam0.95",    ["--bandit-C", "2.0", "--bandit-lambda", "0.95", "--no-legacy-repair-override"]),
 ]
 
 def run_one(problem, seed, extra_args, label):

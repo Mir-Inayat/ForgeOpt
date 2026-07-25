@@ -1,0 +1,860 @@
+
+--- Context search for _temp_v18/myalgorithm.py ---
+0025           operations[str(t)] = result
+0026       return operations
+0027   
+0028   def _solution_to_sequence(operations_dict):
+0029       """Convert operations dict to sequence of (block_id, bay_id, orient_idx) sorted by entry_time."""
+0030       entries = []
+0031       for t_str, ops in operations_dict["operations"].items():
+0032           t = int(t_str)
+0033           for op in ops:
+0034               if op["type"] == "ENTRY":
+0035                   entries.append((t, op["block_id"], op["bay_id"], op["orient_idx"]))
+0036   
+0037       entries.sort(key=lambda x: x[0])
+0038       return [(e[1], e[2], e[3]) for e in entries]
+0039   
+0040 * def algorithm(prob_info, timelimit=30):
+0041       """Main entry point — ALNS Pipeline Wrapper."""
+0042       try:
+0043 *         return _alns_pipeline(prob_info, timelimit)
+0044       except Exception as e:
+0045           print(f"[ALNS_WRAPPER] Exception: {e}")
+0046 *         return baseline_greedy.greedyalgorithm(prob_info, timelimit)
+0047   
+0048 * def _alns_pipeline(prob_info, timelimit):
+0049 *     t_start = time.time()
+0050       n_blocks = len(prob_info["blocks"])
+0051   
+0052       # Behemoth Bypass: Avoid SIGKILL (OOM or hard timeout) on unseen massive instances
+0053       if n_blocks > 320:
+0054           print(f"[ALNS_WRAPPER] Behemoth Bypass for {n_blocks} blocks. Routing to baseline_greedy.")
+0055 *         return baseline_greedy.greedyalgorithm(prob_info, timelimit)
+---------------------------------
+0056   
+0057       # Scale Hybrid budget: larger problems need more initial time
+0058       if n_blocks <= 150:
+---------------------------------
+0059           hybrid_budget_frac = 0.25
+0060       elif n_blocks <= 250:
+0061           hybrid_budget_frac = 0.35
+---------------------------------
+0062       else:
+0063           hybrid_budget_frac = 1.0
+---------------------------------
+0064   
+---------------------------------
+0065 *     hybrid_time = max(15.0, timelimit * hybrid_budget_frac)
+0066       if n_blocks > 250:
+0067 *         hybrid_time = timelimit - 5.0
+0068   
+0069       # 1. Generate Safe Incumbent using Hybrid Engine
+0070 *     print(f"[ALNS_WRAPPER] Hybrid phase for {n_blocks} blocks (limit: {hybrid_time:.1f}s)")
+---------------------------------
+0071       import hybrid_engine
+0072 *     safe_incumbent = hybrid_engine.algorithm(prob_info, timelimit=hybrid_time)
+0073   
+0074 *     time_spent = time.time() - t_start
+0075 *     remaining = timelimit - time_spent - 5.0  # 5 second safety buffer
+0076   
+0077       # 2. Skip ALNS if insufficient time or huge instance
+0078 *     if remaining < 10.0 or n_blocks > 250:
+0079 *         print(f"[ALNS_WRAPPER] Returning Hybrid safe incumbent (remaining={remaining:.1f}s, blocks={n_blocks}).")
+0080           return safe_incumbent
+---------------------------------
+0081   
+0082       # 3. Extract initial sequence from Hybrid solution
+---------------------------------
+0083       initial_seq = _solution_to_sequence(safe_incumbent)
+0084   
+0085       # 4. Optimize with ALNS
+---------------------------------
+0086 *     print(f"[ALNS_WRAPPER] ALNS Optimization Phase for {n_blocks} blocks (limit: {remaining:.1f}s)")
+0087       from alns_optimizer import ALNSOptimizer
+---------------------------------
+0088       optimizer = ALNSOptimizer(prob_info)
+0089 *     best_score, best_assigns = optimizer.optimize(time_limit=remaining, initial_sequence=initial_seq)
+---------------------------------
+0090   
+---------------------------------
+0091       if best_assigns is not None:
+0092           alns_sol = {"operations": _build_operations(best_assigns)}
+0093           from utils import check_feasibility
+---------------------------------
+0094           feas_result = check_feasibility(prob_info, alns_sol)
+---------------------------------
+0095           if feas_result["feasible"]:
+0096               print(f"[ALNS_WRAPPER] ALNS completed successfully and is FEASIBLE.")
+0097               return alns_sol
+0098           else:
+0099               print(f"[ALNS_WRAPPER] ALNS returned INFEASIBLE schedule (Stage {feas_result.get('stage')}). Falling back to Hybrid.")
+0100   
+0101       print(f"[ALNS_WRAPPER] Returning Hybrid safe incumbent.")
+---------------------------------
+0102       return safe_incumbent
+---------------------------------
+--- Context search for _temp_v18/alns_optimizer.py ---
+0029           for bi, b in blocks_sorted:
+0030               prefs = b.get("bay_preferences", [0]*self.n_bays)
+0031               bays_ordered = sorted(range(self.n_bays), key=lambda x: prefs[x], reverse=True)
+0032               chosen_bay = bays_ordered[0]
+0033               chosen_orient = 0
+0034               found = False
+0035               for bay_id in bays_ordered:
+0036                   for oi in range(len(b["shape"])):
+0037                       shape = cacher.get_shape(bi, oi)['bbox']
+0038                       eff_w = math.ceil(-shape[0] - 1e-6) + shape[2]
+0039                       eff_h = math.ceil(-shape[1] - 1e-6) + shape[3]
+0040                       if eff_w <= self.bays[bay_id]["width"] + 1e-6 and eff_h <= self.bays[bay_id]["height"] + 1e-6:
+0041                           chosen_bay = bay_id
+0042                           chosen_orient = oi
+0043                           found = True
+0044 *                         break
+0045                   if found:
+0046 *                     break
+0047               seq.append((bi, chosen_bay, chosen_orient))
+0048           return seq
+0049   
+0050       def destroy_worst_tardiness(self, seq, assigns, n=10):
+0051           tardiness_list = []
+0052           for a in assigns:
+0053               b_id = a["block_id"]
+0054               due = self.blocks[b_id]["due_date"]
+0055               tardy = max(0.0, a["exit_time"] - due)
+0056               tardiness_list.append((b_id, tardy))
+0057   
+0058           tardiness_list.sort(key=lambda x: x[1], reverse=True)
+0059           ripped_block_ids = [x[0] for x in tardiness_list[:n]]
+---------------------------------
+0060   
+0061           new_seq = [s for s in seq if s[0] not in ripped_block_ids]
+---------------------------------
+0097           bay_height = self.bays[target_bay]["height"]
+0098           target_x = random.uniform(0, bay_width)
+0099           target_y = random.uniform(0, bay_height)
+0100   
+0101           distances = []
+0102           for a in assigns:
+0103               if a["bay_id"] == target_bay:
+0104                   b_id = a["block_id"]
+0105                   dist = (a["x"] - target_x)**2 + (a["y"] - target_y)**2
+0106                   distances.append((b_id, dist))
+0107   
+0108           distances.sort(key=lambda x: x[1])
+0109           ripped_block_ids = [x[0] for x in distances[:n]]
+0110   
+0111           if len(ripped_block_ids) < n:
+0112 *             remaining = n - len(ripped_block_ids)
+0113               for s in seq:
+0114                   if s[0] not in ripped_block_ids:
+0115                       ripped_block_ids.append(s[0])
+0116 *                     remaining -= 1
+0117 *                     if remaining <= 0: break
+0118   
+0119           new_seq = [s for s in seq if s[0] not in ripped_block_ids]
+0120           return new_seq, ripped_block_ids
+0121   
+0122       def repair_greedy_insertion(self, seq, ripped_blocks, cacher):
+0123           new_seq = list(seq)
+0124           for b_id in ripped_blocks:
+0125               new_bay = random.randrange(self.n_bays)
+0126               valid_orients = []
+0127               for oi in range(len(self.blocks[b_id]["shape"])):
+---------------------------------
+0128                   shape = cacher.get_shape(b_id, oi)['bbox']
+0129                   eff_w = math.ceil(-shape[0] - 1e-6) + shape[2]
+0130                   eff_h = math.ceil(-shape[1] - 1e-6) + shape[3]
+0131                   if eff_w <= self.bays[new_bay]["width"] + 1e-6 and eff_h <= self.bays[new_bay]["height"] + 1e-6:
+---------------------------------
+0132                       valid_orients.append(oi)
+---------------------------------
+0133   
+0134               if not valid_orients:
+0135                   new_orient = 0
+0136                   for bay_id in range(self.n_bays):
+0137                       for oi in range(len(self.blocks[b_id]["shape"])):
+0138                           shape = cacher.get_shape(b_id, oi)['bbox']
+0139                           eff_w = math.ceil(-shape[0] - 1e-6) + shape[2]
+0140                           eff_h = math.ceil(-shape[1] - 1e-6) + shape[3]
+0141                           if eff_w <= self.bays[bay_id]["width"] + 1e-6 and eff_h <= self.bays[bay_id]["height"] + 1e-6:
+0142                               new_bay = bay_id
+0143                               new_orient = oi
+0144 *                             break
+0145               else:
+0146                   new_orient = random.choice(valid_orients)
+0147   
+0148               insert_idx = random.randint(0, len(new_seq))
+0149               new_seq.insert(insert_idx, (b_id, new_bay, new_orient))
+0150   
+0151           return new_seq
+0152   
+0153       def repair_regret_2_insertion(self, seq, ripped_blocks, cacher):
+0154           new_seq = list(seq)
+0155           local_packer = SequencePacker(self.prob_info, cacher)
+0156           local_packer.evaluate_sequence(new_seq)
+0157   
+0158           b_targets = []
+0159           for b_id in ripped_blocks:
+---------------------------------
+0163                       shape = cacher.get_shape(b_id, oi)['bbox']
+0164                       eff_w = math.ceil(-shape[0] - 1e-6) + shape[2]
+0165                       eff_h = math.ceil(-shape[1] - 1e-6) + shape[3]
+0166                       if eff_w <= self.bays[bay_id]["width"] + 1e-6 and eff_h <= self.bays[bay_id]["height"] + 1e-6:
+0167                           valid_orients.append((bay_id, oi))
+0168               if valid_orients:
+0169                   best_bay, best_orient = random.choice(valid_orients)
+0170               else:
+0171                   best_bay, best_orient = 0, 0
+0172   
+0173               target_idx = 0
+0174               my_due = self.blocks[b_id]["due_date"]
+0175               for i, s in enumerate(new_seq):
+0176                   if self.blocks[s[0]]["due_date"] > my_due:
+0177                       target_idx = i
+0178 *                     break
+0179               else:
+0180                   target_idx = len(new_seq)
+0181   
+0182               b_targets.append((b_id, best_bay, best_orient, target_idx))
+0183   
+0184           b_targets.sort(key=lambda x: x[3], reverse=True)
+0185   
+0186           regret_list = []
+0187           for b_id, best_bay, best_orient, target_idx in b_targets:
+0188               test_indices = [
+0189                   max(0, target_idx - 10),
+0190                   max(0, target_idx - 5),
+0191                   target_idx,
+0192                   min(len(new_seq), target_idx + 5),
+0193                   min(len(new_seq), target_idx + 10)
+---------------------------------
+0223           elif self.n_blocks <= 250:
+0224               d_size = random.randint(5, 10)
+0225           else:
+0226               d_size = random.randint(3, 6)
+0227   
+0228           # Select Destroy Op
+0229           d_tot = sum(self.destroy_weights)
+0230           d_probs = [w / d_tot for w in self.destroy_weights]
+0231           r = random.random()
+0232           cum = 0.0
+0233           d_op = 3
+0234           for i, p in enumerate(d_probs):
+0235               cum += p
+0236               if r <= cum:
+0237                   d_op = i
+0238 *                 break
+0239   
+0240           # Select Repair Op
+0241           r_tot = sum(self.repair_weights)
+0242           r_probs = [w / r_tot for w in self.repair_weights]
+0243           r = random.random()
+0244           cum = 0.0
+0245           r_op = 1
+0246           for i, p in enumerate(r_probs):
+0247               cum += p
+0248               if r <= cum:
+0249                   r_op = i
+0250 *                 break
+0251   
+0252           if d_op == 0:
+0253               new_seq, ripped = self.destroy_worst_tardiness(seq, assigns, n=d_size)
+---------------------------------
+0254           elif d_op == 1:
+0255               new_seq, ripped = self.destroy_worst_bay_imbalance(seq, assigns, n=d_size)
+0256           elif d_op == 2:
+0257               new_seq, ripped = self.destroy_random_slice(seq, n=d_size)
+0258           else:
+0259               new_seq, ripped = self.destroy_spatial_cluster(seq, assigns, n=d_size)
+0260   
+0261           if r_op == 0 or self.n_blocks > 150:
+0262               final_seq = self.repair_greedy_insertion(new_seq, ripped, cacher)
+0263           else:
+0264               final_seq = self.repair_regret_2_insertion(new_seq, ripped, cacher)
+0265   
+---------------------------------
+0266           return final_seq, d_op, r_op
+0267   
+0268       def local_search_polish(self, seq, local_packer):
+0269           local_packer.evaluate_sequence(seq)
+0270           best_score, best_assigns = local_packer.evaluate_sequence(seq)
+0271           best_seq = list(seq)
+0272   
+0273           start_idx = max(0, len(best_seq) - 30)
+0274           indices = list(range(start_idx, len(best_seq) - 1))
+0275           indices.sort(reverse=True)
+0276   
+0277           for i in indices:
+0278 *             if len(best_seq) < 2: break
+0279               temp_seq = list(best_seq)
+0280               temp_seq[i], temp_seq[i+1] = temp_seq[i+1], temp_seq[i]
+0281               score, assigns = local_packer.evaluate_sequence(temp_seq)
+0282               if score < best_score:
+0283                   best_score = score
+0284                   best_seq = list(temp_seq)
+0285                   best_assigns = assigns
+0286   
+0287           return best_score, best_seq, best_assigns
+0288   
+0289       def optimize(self, time_limit=290.0, initial_sequence=None):
+0290 *         start_time = time.time()
+0291 *         soft_deadline = start_time + 115.0 # Very generous soft deadline
+0292           cacher = ShapeCacher(self.blocks)
+0293   
+---------------------------------
+0294           if initial_sequence is not None:
+0295               current_seq = initial_sequence
+0296           else:
+0297               current_seq = self.generate_initial_sequence(cacher)
+0298   
+0299           local_packer = SequencePacker(self.prob_info, cacher)
+0300 *         current_score, current_assigns = local_packer.evaluate_sequence(current_seq, soft_deadline=soft_deadline)
+0301   
+0302           # If initial evaluation timed out, bail immediately
+0303           if current_score == float('inf'):
+0304               return float('inf'), None
+0305   
+---------------------------------
+0306           best_seq = list(current_seq)
+---------------------------------
+0307           best_score = current_score
+0308           best_assigns = current_assigns
+0309   
+0310           T0 = 500000.0
+0311           T_end = 1.0
+0312           alpha = math.pow(T_end / T0, 1.0 / 2000.0)
+0313           T = T0
+0314   
+0315           iters = 0
+---------------------------------
+0316 *         last_iter_time = 0.0
+0317   
+0318 *         while time.time() - start_time < time_limit:
+0319 *             elapsed = time.time() - start_time
+0320 *             if iters > 0 and (time_limit - elapsed) < last_iter_time * 1.5:
+0321 *                 break
+0322   
+0323 *             iter_start = time.time()
+0324               new_seq, d_op, r_op = self.mutate_sequence(current_seq, current_assigns, cacher)
+0325 *             new_score, new_assigns = local_packer.evaluate_sequence(new_seq, soft_deadline=soft_deadline)
+0326 *             last_iter_time = time.time() - iter_start
+0327   
+0328 *             if iters == 1 and last_iter_time > 0:
+0329 *                 estimated_iters = max(5, int(time_limit / last_iter_time))
+0330                   alpha = math.pow(T_end / T0, 1.0 / estimated_iters)
+0331   
+---------------------------------
+0332               self.destroy_uses[d_op] += 1
+0333               self.repair_uses[r_op] += 1
+---------------------------------
+0334   
+---------------------------------
+0335               if new_score < float('inf'):
+---------------------------------
+0336                   delta = new_score - current_score
+---------------------------------
+0337   
+0338                   if delta < 0:
+---------------------------------
+0339                       self.destroy_scores[d_op] += 1.5
+0340                       self.repair_scores[r_op] += 1.5
+---------------------------------
+0341                   elif random.random() < math.exp(-delta / T):
+---------------------------------
+0342                       self.destroy_scores[d_op] += 0.5
+0343                       self.repair_scores[r_op] += 0.5
+---------------------------------
+0344                   else:
+---------------------------------
+0372                               best_assigns = pol_assigns
+0373                               current_score = pol_score
+0374                               current_seq = pol_seq
+0375                               current_assigns = pol_assigns
+0376   
+0377               T = max(T_end, T * alpha)
+0378               iters += 1
+0379   
+0380           return best_score, best_assigns
+0381   
+0382   if __name__ == '__main__':
+0383       with open("../../train2/prob_36.json") as f:
+0384           prob = json.load(f)
+0385   
+0386       optimizer = ALNSOptimizer(prob)
+0387 *     t0 = time.time()
+0388       score, assigns = optimizer.optimize(time_limit=300.0)
+0389 *     t1 = time.time()
+0390       # print(f"Total optimization time: {t1-t0:.2f}s")
+---------------------------------
+---------------------------------
+--- Context search for _forensic_v23_reextract/myalgorithm.py ---
+0025           operations[str(t)] = result
+0026       return operations
+0027   
+0028   def _solution_to_sequence(operations_dict):
+0029       """Convert operations dict to sequence of (block_id, bay_id, orient_idx) sorted by entry_time."""
+0030       entries = []
+0031       for t_str, ops in operations_dict["operations"].items():
+0032           t = int(t_str)
+0033           for op in ops:
+0034               if op["type"] == "ENTRY":
+0035                   entries.append((t, op["block_id"], op["bay_id"], op["orient_idx"]))
+0036   
+0037       entries.sort(key=lambda x: x[0])
+0038       return [(e[1], e[2], e[3]) for e in entries]
+0039   
+0040 * def algorithm(prob_info, timelimit=30):
+0041       """Main entry point — ALNS Pipeline Wrapper."""
+0042       # --- MOVE 2a: n_blocks-based dispatch ---
+0043       n_blocks = len(prob_info['blocks'])
+0044   
+0045       if n_blocks <= 150:
+0046           dispatch_tier = "LEGACY_TIER_A"
+0047           alns_config = {
+0048               "use_legacy_selection": True,
+0049               "use_legacy_repair_override": True,
+0050           }
+0051       else:
+0052           dispatch_tier = "BANDIT_DESTROY_ONLY_TIER_B"
+0053           alns_config = {
+0054               "use_legacy_selection": False,       # UCB1 destroy ON
+0055               "use_legacy_repair_override": True,  # UCB1 repair HARD-GATED (legacy repair path)
+---------------------------------
+0056           }
+0057   
+0058 *     print(f"[V22a DISPATCH] n_blocks={n_blocks} timelimit={timelimit} tier={dispatch_tier} "
+0059             f"use_legacy_selection={alns_config['use_legacy_selection']} "
+0060             f"use_legacy_repair_override={alns_config['use_legacy_repair_override']}",
+0061             flush=True)
+0062       # --- END MOVE 2a dispatch ---
+0063   
+0064       try:
+0065 *         return _alns_pipeline(prob_info, timelimit, alns_config)
+0066       except Exception as e:
+0067           print(f"[ALNS_WRAPPER] Exception: {e}")
+0068 *         return baseline_greedy.greedyalgorithm(prob_info, timelimit)
+0069   
+0070 * def _alns_pipeline(prob_info, timelimit, alns_config):
+0071 *     t_start = time.time()
+0072       n_blocks = len(prob_info["blocks"])
+0073   
+---------------------------------
+0074       # Behemoth Bypass: Avoid SIGKILL (OOM or hard timeout) on unseen massive instances
+0075       if n_blocks > 320:
+0076           print(f"[ALNS_WRAPPER] Behemoth Bypass for {n_blocks} blocks. Routing to baseline_greedy.")
+0077 *         return baseline_greedy.greedyalgorithm(prob_info, timelimit)
+0078   
+0079       # Scale Hybrid budget: larger problems need more initial time
+0080       if n_blocks <= 150:
+---------------------------------
+0081           hybrid_budget_frac = 0.25
+0082       elif n_blocks <= 250:
+0083           hybrid_budget_frac = 0.35
+---------------------------------
+0084       else:
+0085           hybrid_budget_frac = 1.0
+---------------------------------
+0086   
+---------------------------------
+0087 *     hybrid_time = max(15.0, timelimit * hybrid_budget_frac)
+0088       if n_blocks > 250:
+0089 *         hybrid_time = timelimit - 5.0
+0090   
+0091       # 1. Generate Safe Incumbent using Hybrid Engine
+0092 *     print(f"[ALNS_WRAPPER] Hybrid phase for {n_blocks} blocks (limit: {hybrid_time:.1f}s)")
+---------------------------------
+0093       import hybrid_engine
+0094 *     safe_incumbent = hybrid_engine.algorithm(prob_info, timelimit=hybrid_time)
+0095   
+0096 *     time_spent = time.time() - t_start
+0097 *     remaining = timelimit - time_spent - 5.0  # 5 second safety buffer
+0098   
+0099       # 2. Skip ALNS if insufficient time or huge instance
+0100 *     if remaining < 10.0 or n_blocks > 250:
+0101 *         print(f"[ALNS_WRAPPER] Returning Hybrid safe incumbent (remaining={remaining:.1f}s, blocks={n_blocks}).")
+0102           return safe_incumbent
+---------------------------------
+0103   
+0104       # 3. Extract initial sequence from Hybrid solution
+---------------------------------
+0105       initial_seq = _solution_to_sequence(safe_incumbent)
+0106   
+0107       # 4. Optimize with ALNS
+---------------------------------
+0108 *     print(f"[ALNS_WRAPPER] ALNS Optimization Phase for {n_blocks} blocks (limit: {remaining:.1f}s)")
+0109       from alns_optimizer import ALNSOptimizer
+---------------------------------
+0110       optimizer = ALNSOptimizer(prob_info, **alns_config)
+0111 *     best_score, best_assigns = optimizer.optimize(time_limit=remaining, initial_sequence=initial_seq)
+---------------------------------
+0112   
+---------------------------------
+0113       if best_assigns is not None:
+0114           alns_sol = {"operations": _build_operations(best_assigns)}
+0115           from utils import check_feasibility
+---------------------------------
+0116           feas_result = check_feasibility(prob_info, alns_sol)
+---------------------------------
+0117           if feas_result["feasible"]:
+0118               print(f"[ALNS_WRAPPER] ALNS completed successfully and is FEASIBLE.")
+0119               return alns_sol
+0120           else:
+0121               print(f"[ALNS_WRAPPER] ALNS returned INFEASIBLE schedule (Stage {feas_result.get('stage')}). Falling back to Hybrid.")
+0122   
+0123       print(f"[ALNS_WRAPPER] Returning Hybrid safe incumbent.")
+---------------------------------
+0124       return safe_incumbent
+---------------------------------
+--- Context search for _forensic_v23_reextract/alns_optimizer.py ---
+0107           for bi, b in blocks_sorted:
+0108               prefs = b.get("bay_preferences", [0]*self.n_bays)
+0109               bays_ordered = sorted(range(self.n_bays), key=lambda x: prefs[x], reverse=True)
+0110               chosen_bay = bays_ordered[0]
+0111               chosen_orient = 0
+0112               found = False
+0113               for bay_id in bays_ordered:
+0114                   for oi in range(len(b["shape"])):
+0115                       shape = cacher.get_shape(bi, oi)['bbox']
+0116                       eff_w = math.ceil(-shape[0] - 1e-6) + shape[2]
+0117                       eff_h = math.ceil(-shape[1] - 1e-6) + shape[3]
+0118                       if eff_w <= self.bays[bay_id]["width"] + 1e-6 and eff_h <= self.bays[bay_id]["height"] + 1e-6:
+0119                           chosen_bay = bay_id
+0120                           chosen_orient = oi
+0121                           found = True
+0122 *                         break
+0123                   if found:
+0124 *                     break
+0125               seq.append((bi, chosen_bay, chosen_orient))
+0126           return seq
+0127   
+0128       def destroy_worst_tardiness(self, seq, assigns, n=10):
+0129           tardiness_list = []
+0130           for a in assigns:
+0131               b_id = a["block_id"]
+0132               due = self.blocks[b_id]["due_date"]
+0133               tardy = max(0.0, a["exit_time"] - due)
+0134               tardiness_list.append((b_id, tardy))
+0135   
+0136           tardiness_list.sort(key=lambda x: x[1], reverse=True)
+0137           ripped_block_ids = [x[0] for x in tardiness_list[:n]]
+---------------------------------
+0138   
+0139           new_seq = [s for s in seq if s[0] not in ripped_block_ids]
+---------------------------------
+0175           bay_height = self.bays[target_bay]["height"]
+0176           target_x = random.uniform(0, bay_width)
+0177           target_y = random.uniform(0, bay_height)
+0178   
+0179           distances = []
+0180           for a in assigns:
+0181               if a["bay_id"] == target_bay:
+0182                   b_id = a["block_id"]
+0183                   dist = (a["x"] - target_x)**2 + (a["y"] - target_y)**2
+0184                   distances.append((b_id, dist))
+0185   
+0186           distances.sort(key=lambda x: x[1])
+0187           ripped_block_ids = [x[0] for x in distances[:n]]
+0188   
+0189           if len(ripped_block_ids) < n:
+0190 *             remaining = n - len(ripped_block_ids)
+0191               for s in seq:
+0192                   if s[0] not in ripped_block_ids:
+0193                       ripped_block_ids.append(s[0])
+0194 *                     remaining -= 1
+0195 *                     if remaining <= 0: break
+0196   
+0197           new_seq = [s for s in seq if s[0] not in ripped_block_ids]
+0198           return new_seq, ripped_block_ids
+0199   
+0200       def repair_greedy_insertion(self, seq, ripped_blocks, cacher):
+0201           new_seq = list(seq)
+0202           for b_id in ripped_blocks:
+0203               new_bay = random.randrange(self.n_bays)
+0204               valid_orients = []
+0205               for oi in range(len(self.blocks[b_id]["shape"])):
+---------------------------------
+0206                   shape = cacher.get_shape(b_id, oi)['bbox']
+0207                   eff_w = math.ceil(-shape[0] - 1e-6) + shape[2]
+0208                   eff_h = math.ceil(-shape[1] - 1e-6) + shape[3]
+0209                   if eff_w <= self.bays[new_bay]["width"] + 1e-6 and eff_h <= self.bays[new_bay]["height"] + 1e-6:
+---------------------------------
+0210                       valid_orients.append(oi)
+---------------------------------
+0211   
+0212               if not valid_orients:
+0213                   new_orient = 0
+0214                   for bay_id in range(self.n_bays):
+0215                       for oi in range(len(self.blocks[b_id]["shape"])):
+0216                           shape = cacher.get_shape(b_id, oi)['bbox']
+0217                           eff_w = math.ceil(-shape[0] - 1e-6) + shape[2]
+0218                           eff_h = math.ceil(-shape[1] - 1e-6) + shape[3]
+0219                           if eff_w <= self.bays[bay_id]["width"] + 1e-6 and eff_h <= self.bays[bay_id]["height"] + 1e-6:
+0220                               new_bay = bay_id
+0221                               new_orient = oi
+0222 *                             break
+0223               else:
+0224                   new_orient = random.choice(valid_orients)
+0225   
+0226               insert_idx = random.randint(0, len(new_seq))
+0227               new_seq.insert(insert_idx, (b_id, new_bay, new_orient))
+0228   
+0229           return new_seq
+0230   
+0231       def repair_regret_2_insertion(self, seq, ripped_blocks, cacher):
+0232           new_seq = list(seq)
+0233           local_packer = SequencePacker(self.prob_info, cacher)
+0234           local_packer.evaluate_sequence(new_seq)
+0235   
+0236           b_targets = []
+0237           for b_id in ripped_blocks:
+---------------------------------
+0241                       shape = cacher.get_shape(b_id, oi)['bbox']
+0242                       eff_w = math.ceil(-shape[0] - 1e-6) + shape[2]
+0243                       eff_h = math.ceil(-shape[1] - 1e-6) + shape[3]
+0244                       if eff_w <= self.bays[bay_id]["width"] + 1e-6 and eff_h <= self.bays[bay_id]["height"] + 1e-6:
+0245                           valid_orients.append((bay_id, oi))
+0246               if valid_orients:
+0247                   best_bay, best_orient = random.choice(valid_orients)
+0248               else:
+0249                   best_bay, best_orient = 0, 0
+0250   
+0251               target_idx = 0
+0252               my_due = self.blocks[b_id]["due_date"]
+0253               for i, s in enumerate(new_seq):
+0254                   if self.blocks[s[0]]["due_date"] > my_due:
+0255                       target_idx = i
+0256 *                     break
+0257               else:
+0258                   target_idx = len(new_seq)
+0259   
+0260               b_targets.append((b_id, best_bay, best_orient, target_idx))
+0261   
+0262           b_targets.sort(key=lambda x: x[3], reverse=True)
+0263   
+0264           regret_list = []
+0265           for b_id, best_bay, best_orient, target_idx in b_targets:
+0266               test_indices = [
+0267                   max(0, target_idx - 10),
+0268                   max(0, target_idx - 5),
+0269                   target_idx,
+0270                   min(len(new_seq), target_idx + 5),
+0271                   min(len(new_seq), target_idx + 10)
+---------------------------------
+0303           else:
+0304               d_size = random.randint(3, 6)
+0305   
+0306           # === Destroy operator selection ===
+0307           if self.use_legacy_selection:
+0308               # ORIGINAL ROULETTE WHEEL
+0309               d_tot = sum(self.destroy_weights)
+0310               d_probs = [w / d_tot for w in self.destroy_weights]
+0311               r = random.random()
+0312               cum = 0.0
+0313               d_op = 3
+0314               for i, p in enumerate(d_probs):
+0315                   cum += p
+0316                   if r <= cum:
+0317                       d_op = i
+0318 *                     break
+0319           else:
+0320               d_op = self.destroy_bandit.select()
+0321   
+0322           # === Repair operator selection ===
+0323           if REPAIR_BANDIT_DISABLED or self.use_legacy_repair_override or self.use_legacy_selection:
+0324               if self.use_legacy_repair_override and self.n_blocks > 150:
+0325                   # Preserve current behavior on big problems
+0326                   r_op = 0
+0327               else:
+0328                   # ORIGINAL ROULETTE WHEEL
+0329                   r_tot = sum(self.repair_weights)
+0330                   r_probs = [w / r_tot for w in self.repair_weights]
+0331                   r = random.random()
+0332                   cum = 0.0
+0333                   r_op = 1
+---------------------------------
+0334                   for i, p in enumerate(r_probs):
+0335                       cum += p
+0336                       if r <= cum:
+0337                           r_op = i
+0338 *                         break
+0339           else:
+0340               raise RuntimeError(
+0341                   "[V22a GUARD] UCB1 Repair Bandit invoked despite hard-gate. "
+0342                   "This path is unreachable under Move 2a policy. "
+0343                   f"n_blocks={self.n_blocks} REPAIR_BANDIT_DISABLED={REPAIR_BANDIT_DISABLED} "
+0344                   f"use_legacy_repair_override={self.use_legacy_repair_override}"
+0345               )
+0346   
+0347           # Hard override for behemoth tracks to avoid O(N^4) geometric hang
+0348           if self.n_blocks >= 250 and r_op == 1:
+0349               r_op = 0
+0350   
+0351           if d_op == 0:
+0352               new_seq, ripped = self.destroy_worst_tardiness(seq, assigns, n=d_size)
+0353           elif d_op == 1:
+---------------------------------
+0362           else:
+0363               final_seq = self.repair_regret_2_insertion(new_seq, ripped, cacher)
+0364   
+0365           return final_seq, d_op, r_op
+0366   
+0367       def local_search_polish(self, seq, local_packer):
+0368           local_packer.evaluate_sequence(seq)
+0369           best_score, best_assigns = local_packer.evaluate_sequence(seq)
+0370           best_seq = list(seq)
+0371   
+0372           start_idx = max(0, len(best_seq) - 30)
+0373           indices = list(range(start_idx, len(best_seq) - 1))
+0374           indices.sort(reverse=True)
+0375   
+0376           for i in indices:
+0377 *             if len(best_seq) < 2: break
+0378               temp_seq = list(best_seq)
+0379               temp_seq[i], temp_seq[i+1] = temp_seq[i+1], temp_seq[i]
+0380               score, assigns = local_packer.evaluate_sequence(temp_seq)
+0381               if score < best_score:
+0382                   best_score = score
+0383                   best_seq = list(temp_seq)
+0384                   best_assigns = assigns
+0385   
+0386           return best_score, best_seq, best_assigns
+0387   
+0388       def optimize(self, time_limit=290.0, initial_sequence=None):
+0389 *         start_time = time.time()
+0390 *         soft_deadline = start_time + 115.0 # Very generous soft deadline
+0391           cacher = ShapeCacher(self.blocks)
+0392   
+---------------------------------
+0393           if initial_sequence is not None:
+0394               current_seq = initial_sequence
+0395           else:
+0396               current_seq = self.generate_initial_sequence(cacher)
+0397   
+0398           local_packer = SequencePacker(self.prob_info, cacher)
+0399 *         current_score, current_assigns = local_packer.evaluate_sequence(current_seq, soft_deadline=soft_deadline)
+0400   
+0401           # If initial evaluation timed out, bail immediately
+0402           if current_score == float('inf'):
+0403               return float('inf'), None
+0404   
+---------------------------------
+0405           best_seq = list(current_seq)
+---------------------------------
+0406           best_score = current_score
+0407           best_assigns = current_assigns
+0408   
+0409           T0 = 500000.0
+0410           T_end = 1.0
+0411           alpha = math.pow(T_end / T0, 1.0 / 2000.0)
+0412           T = T0
+0413   
+0414           iters = 0
+---------------------------------
+0415 *         last_iter_time = 0.0
+0416   
+0417 *         while time.time() - start_time < time_limit:
+0418 *             elapsed = time.time() - start_time
+0419 *             if iters > 0 and (time_limit - elapsed) < last_iter_time * 1.5:
+0420 *                 break
+0421   
+0422 *             iter_start = time.time()
+0423               new_seq, d_op, r_op = self.mutate_sequence(current_seq, current_assigns, cacher)
+0424 *             new_score, new_assigns = local_packer.evaluate_sequence(new_seq, soft_deadline=soft_deadline)
+0425 *             last_iter_time = time.time() - iter_start
+0426   
+0427 *             if iters == 1 and last_iter_time > 0:
+0428 *                 estimated_iters = max(5, int(time_limit / last_iter_time))
+0429                   alpha = math.pow(T_end / T0, 1.0 / estimated_iters)
+0430   
+---------------------------------
+0431               self.destroy_uses[d_op] += 1
+0432               self.repair_uses[r_op] += 1
+---------------------------------
+0433   
+---------------------------------
+0434               if new_score < float('inf'):
+---------------------------------
+0435                   delta = new_score - current_score
+---------------------------------
+0436   
+0437                   # Decide SA acceptance ONCE
+---------------------------------
+0438                   if delta < 0:
+0439                       accepted = True
+---------------------------------
+0440                   else:
+---------------------------------
+0441                       accepted = random.random() < math.exp(-delta / T)
+0442   
+---------------------------------
+0443                   # Update legacy scores if needed
+---------------------------------
+0456                       if iters % 10 == 0 and iters > 0:
+0457                           for i in range(4):
+0458                               if self.destroy_uses[i] > 0:
+0459                                   self.destroy_weights[i] = max(0.1, self.destroy_weights[i] * 0.9 + 0.1 * (self.destroy_scores[i] / self.destroy_uses[i]))
+0460                           for i in range(2):
+0461                               if self.repair_uses[i] > 0:
+0462                                   self.repair_weights[i] = max(0.1, self.repair_weights[i] * 0.9 + 0.1 * (self.repair_scores[i] / self.repair_uses[i]))
+0463                   else:
+0464                       # === T3: Bandit reward ===
+0465                       from alns_bandit import compute_reward
+0466                       r = compute_reward(
+0467                           prev_score=current_score,
+0468                           new_score=new_score,
+0469                           global_best=best_score,
+0470                           accepted=accepted,
+0471 *                         iter_seconds=last_iter_time,
+0472                           time_normalize=self.bandit_time_normalize,
+0473                       )
+0474                       self.destroy_bandit.update(d_op, r)
+0475                       self.repair_bandit.update(r_op, r)
+0476   
+0477                       # Telemetry
+0478                       if self._bandit_trace_fh is not None:
+0479                           import json
+0480                           self._bandit_trace_fh.write(json.dumps({
+0481                               "iter": iters,
+0482                               "d_op": d_op, "r_op": r_op,
+0483                               "delta": delta, "accepted": accepted,
+0484                               "reward": r,
+0485 *                             "iter_seconds": last_iter_time,
+0486                               "current_score": current_score,
+---------------------------------
+0487                               "new_score": new_score,
+0488                               "best_score": best_score,
+0489                               "T": T,
+0490                               "repair_Q": list(self.repair_bandit.Q),
+0491                           }) + "\n")
+0492   
+0493                   if accepted:
+0494                       current_seq = new_seq
+0495                       current_score = new_score
+0496                       current_assigns = new_assigns
+0497   
+0498                       if current_score < best_score:
+0499                           best_score = current_score
+0500                           best_seq = list(current_seq)
+---------------------------------
+0519           # Bandit final state (only if bandit was used)
+0520           if not self.use_legacy_selection:
+0521               print(f"BANDIT_DESTROY_Q: {self.destroy_bandit.Q}")
+0522               print(f"BANDIT_DESTROY_N: {self.destroy_bandit.n}")
+0523               print(f"BANDIT_REPAIR_Q: {self.repair_bandit.Q}")
+0524               print(f"BANDIT_REPAIR_N: {self.repair_bandit.n}")
+0525   
+0526           print(f"TOTAL_ITERS: {iters}")
+0527           return best_score, best_assigns
+0528   
+0529   if __name__ == '__main__':
+0530       with open("../../train2/prob_36.json") as f:
+0531           prob = json.load(f)
+0532   
+0533       optimizer = ALNSOptimizer(prob)
+0534 *     t0 = time.time()
+0535       score, assigns = optimizer.optimize(time_limit=300.0)
+0536 *     t1 = time.time()
+0537       # print(f"Total optimization time: {t1-t0:.2f}s")
+---------------------------------
+---------------------------------

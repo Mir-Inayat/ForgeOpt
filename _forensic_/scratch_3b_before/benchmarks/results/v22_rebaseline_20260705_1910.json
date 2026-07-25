@@ -1,0 +1,191 @@
+{
+  "meta": {
+    "git_sha": "7c26177",
+    "start_utc": "2026-07-05T13:40:49.114446",
+    "hardware_fingerprint": "Windows-11-10.0.26200-SP0",
+    "python_version": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]"
+  },
+  "runs": [
+    {
+      "problem": "P1",
+      "seed": 13,
+      "config": "V22",
+      "score": 48794336.0,
+      "wall_time": 57.29396843910217,
+      "iters": 24,
+      "dispatch_decision": "LEGACY",
+      "override_count": 0
+    },
+    {
+      "problem": "P1",
+      "seed": 29,
+      "config": "V22",
+      "score": 35851728.0,
+      "wall_time": 57.956708669662476,
+      "iters": 25,
+      "dispatch_decision": "LEGACY",
+      "override_count": 0
+    },
+    {
+      "problem": "P1",
+      "seed": 47,
+      "config": "V22",
+      "score": 48820864.0,
+      "wall_time": 57.275673627853394,
+      "iters": 22,
+      "dispatch_decision": "LEGACY",
+      "override_count": 0
+    },
+    {
+      "problem": "P1",
+      "seed": 13,
+      "config": "Legacy-V20",
+      "score": 48794336.0,
+      "wall_time": 57.79453206062317,
+      "iters": 24,
+      "dispatch_decision": "LEGACY",
+      "override_count": 0
+    },
+    {
+      "problem": "P1",
+      "seed": 29,
+      "config": "Legacy-V20",
+      "score": 35851728.0,
+      "wall_time": 58.71404457092285,
+      "iters": 25,
+      "dispatch_decision": "LEGACY",
+      "override_count": 0
+    },
+    {
+      "problem": "P1",
+      "seed": 47,
+      "config": "Legacy-V20",
+      "score": 48820864.0,
+      "wall_time": 56.35905361175537,
+      "iters": 21,
+      "dispatch_decision": "LEGACY",
+      "override_count": 0
+    },
+    {
+      "problem": "P2",
+      "seed": 13,
+      "config": "V22",
+      "score": 17398074.0,
+      "wall_time": 122.73021388053894,
+      "iters": 101,
+      "dispatch_decision": "LEGACY",
+      "override_count": 0
+    },
+    {
+      "problem": "P2",
+      "seed": 29,
+      "config": "V22",
+      "score": 23316295.0,
+      "wall_time": 118.87310910224915,
+      "iters": 78,
+      "dispatch_decision": "LEGACY",
+      "override_count": 0
+    },
+    {
+      "problem": "P2",
+      "seed": 47,
+      "config": "V22",
+      "score": 22663253.0,
+      "wall_time": 118.1855959892273,
+      "iters": 79,
+      "dispatch_decision": "LEGACY",
+      "override_count": 0
+    },
+    {
+      "problem": "P2",
+      "seed": 13,
+      "config": "Legacy-V20",
+      "score": 17398074.0,
+      "wall_time": 120.48001718521118,
+      "iters": 105,
+      "dispatch_decision": "LEGACY",
+      "override_count": 0
+    },
+    {
+      "problem": "P2",
+      "seed": 29,
+      "config": "Legacy-V20",
+      "score": 23316295.0,
+      "wall_time": 118.34362196922302,
+      "iters": 77,
+      "dispatch_decision": "LEGACY",
+      "override_count": 0
+    },
+    {
+      "problem": "P2",
+      "seed": 47,
+      "config": "Legacy-V20",
+      "score": 22663253.0,
+      "wall_time": 120.03709173202515,
+      "iters": 79,
+      "dispatch_decision": "LEGACY",
+      "override_count": 0
+    },
+    {
+      "problem": "P3",
+      "seed": 13,
+      "config": "V22",
+      "score": 8423883.0,
+      "wall_time": 299.6766622066498,
+      "iters": 396,
+      "dispatch_decision": "LEGACY",
+      "override_count": 0
+    },
+    {
+      "problem": "P3",
+      "seed": 29,
+      "config": "V22",
+      "score": 4305880.0,
+      "wall_time": 299.20120120048523,
+      "iters": 345,
+      "dispatch_decision": "LEGACY",
+      "override_count": 0
+    },
+    {
+      "problem": "P3",
+      "seed": 47,
+      "config": "V22",
+      "score": 5939764.0,
+      "wall_time": 300.26336765289307,
+      "iters": 381,
+      "dispatch_decision": "LEGACY",
+      "override_count": 0
+    },
+    {
+      "problem": "P3",
+      "seed": 13,
+      "config": "Legacy-V20",
+      "score": 8423883.0,
+      "wall_time": 298.4641053676605,
+      "iters": 392,
+      "dispatch_decision": "LEGACY",
+      "override_count": 0
+    },
+    {
+      "problem": "P3",
+      "seed": 29,
+      "config": "Legacy-V20",
+      "score": 4305880.0,
+      "wall_time": 299.51830554008484,
+      "iters": 342,
+      "dispatch_decision": "LEGACY",
+      "override_count": 0
+    },
+    {
+      "problem": "P3",
+      "seed": 47,
+      "config": "Legacy-V20",
+      "score": 5939764.0,
+      "wall_time": 300.18310952186584,
+      "iters": 384,
+      "dispatch_decision": "LEGACY",
+      "override_count": 0
+    }
+  ],
+  "aggregates": {}
+}

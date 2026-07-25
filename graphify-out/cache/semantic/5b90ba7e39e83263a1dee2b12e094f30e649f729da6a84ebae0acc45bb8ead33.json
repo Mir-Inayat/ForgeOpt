@@ -1,0 +1,1 @@
+{"nodes": [{"id": "profile_utf8", "label": "Shapely Profiling Stats", "file_type": "rationale", "source_file": "profile_utf8.txt"}], "edges": [{"source": "profile_utf8", "target": "ogc2026_myalgorithm", "relation": "references", "confidence": "INFERRED", "confidence_score": 0.9, "source_file": "profile_utf8.txt"}], "hyperedges": []}

@@ -1,0 +1,5 @@
+[ALNS_WRAPPER] Hybrid phase for 100 blocks (limit: 15.0s)
+[ALNS_WRAPPER] ALNS Optimization Phase for 100 blocks (limit: 44.2s)
+[ALNS_WRAPPER] ALNS completed successfully and is FEASIBLE.
+
+__RESULT__: tardiness=401655.0 wallclock_s=53.697797775268555

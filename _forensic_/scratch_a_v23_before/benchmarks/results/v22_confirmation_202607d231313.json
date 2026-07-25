@@ -1,0 +1,68 @@
+[
+  {
+    "track": "P4",
+    "seed": "13",
+    "config": "V22",
+    "budget": 600,
+    "wall_time": 599.2315678596497,
+    "score": 59406159.0,
+    "iters": 252,
+    "dispatch_decision": "UCB1_OPTC",
+    "return_code": 0
+  },
+  {
+    "track": "P4",
+    "seed": "13",
+    "config": "Legacy-V20",
+    "budget": 600,
+    "wall_time": 599.3304326534271,
+    "score": 77243677.0,
+    "iters": 263,
+    "dispatch_decision": "LEGACY",
+    "return_code": 0
+  },
+  {
+    "track": "P5",
+    "seed": "13",
+    "config": "V22",
+    "budget": 1200,
+    "wall_time": 1195.6589331626892,
+    "score": 51456626.0,
+    "iters": 261,
+    "dispatch_decision": "UCB1_OPTC",
+    "return_code": 0
+  },
+  {
+    "track": "P5",
+    "seed": "13",
+    "config": "Legacy-V20",
+    "budget": 1200,
+    "wall_time": 1197.1172120571136,
+    "score": 60185985.0,
+    "iters": 239,
+    "dispatch_decision": "LEGACY",
+    "return_code": 0
+  },
+  {
+    "track": "P6",
+    "seed": "13",
+    "config": "V22",
+    "budget": 1800,
+    "wall_time": 1798.1746299266815,
+    "score": 84770038.0,
+    "iters": 428,
+    "dispatch_decision": "UCB1_OPTC",
+    "return_code": 0
+  },
+  {
+    "track": "P6",
+    "seed": "13",
+    "config": "Legacy-V20",
+    "budget": 1800,
+    "wall_time": 1796.7352797985077,
+    "score": 87119507.0,
+    "iters": 410,
+    "dispatch_decision": "LEGACY",
+    "return_code": 0
+  }
+]

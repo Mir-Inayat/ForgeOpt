@@ -1,0 +1,3 @@
+arm,instance,n_blocks,objective,feasible,elapsed_time,exception_status
+A_Before,train/prob_17.json,300,53104175.0,True,50.83165168762207,None
+B_Move3b_v2,train/prob_17.json,300,75864271.0,True,49.55375599861145,None

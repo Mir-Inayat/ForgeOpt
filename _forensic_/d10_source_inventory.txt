@@ -1,0 +1,317 @@
+--- V18 ALNSOptimizer.optimize ---
+0289     def optimize(self, time_limit=290.0, initial_sequence=None):
+0290         start_time = time.time()
+0291         soft_deadline = start_time + 115.0 # Very generous soft deadline
+0292         cacher = ShapeCacher(self.blocks)
+0293 
+0294         if initial_sequence is not None:
+0295             current_seq = initial_sequence
+0296         else:
+0297             current_seq = self.generate_initial_sequence(cacher)
+0298 
+0299         local_packer = SequencePacker(self.prob_info, cacher)
+0300         current_score, current_assigns = local_packer.evaluate_sequence(current_seq, soft_deadline=soft_deadline)
+0301 
+0302         # If initial evaluation timed out, bail immediately
+0303         if current_score == float('inf'):
+0304             return float('inf'), None
+0305 
+0306         best_seq = list(current_seq)
+0307         best_score = current_score
+0308         best_assigns = current_assigns
+0309 
+0310         T0 = 500000.0
+0311         T_end = 1.0
+0312         alpha = math.pow(T_end / T0, 1.0 / 2000.0)
+0313         T = T0
+0314 
+0315         iters = 0
+0316         last_iter_time = 0.0
+0317 
+0318         while time.time() - start_time < time_limit:
+0319             elapsed = time.time() - start_time
+0320             if iters > 0 and (time_limit - elapsed) < last_iter_time * 1.5:
+0321                 break
+0322 
+0323             iter_start = time.time()
+0324             new_seq, d_op, r_op = self.mutate_sequence(current_seq, current_assigns, cacher)
+0325             new_score, new_assigns = local_packer.evaluate_sequence(new_seq, soft_deadline=soft_deadline)
+0326             last_iter_time = time.time() - iter_start
+0327 
+0328             if iters == 1 and last_iter_time > 0:
+0329                 estimated_iters = max(5, int(time_limit / last_iter_time))
+0330                 alpha = math.pow(T_end / T0, 1.0 / estimated_iters)
+0331 
+0332             self.destroy_uses[d_op] += 1
+0333             self.repair_uses[r_op] += 1
+0334 
+0335             if new_score < float('inf'):
+0336                 delta = new_score - current_score
+0337 
+0338                 if delta < 0:
+0339                     self.destroy_scores[d_op] += 1.5
+0340                     self.repair_scores[r_op] += 1.5
+0341                 elif random.random() < math.exp(-delta / T):
+0342                     self.destroy_scores[d_op] += 0.5
+0343                     self.repair_scores[r_op] += 0.5
+0344                 else:
+0345                     self.destroy_scores[d_op] -= 0.1
+0346                     self.repair_scores[r_op] -= 0.1
+0347 
+0348                 # Update weights periodically
+0349                 if iters % 10 == 0 and iters > 0:
+0350                     for i in range(4):
+0351                         if self.destroy_uses[i] > 0:
+0352                             self.destroy_weights[i] = max(0.1, self.destroy_weights[i] * 0.9 + 0.1 * (self.destroy_scores[i] / self.destroy_uses[i]))
+0353                     for i in range(2):
+0354                         if self.repair_uses[i] > 0:
+0355                             self.repair_weights[i] = max(0.1, self.repair_weights[i] * 0.9 + 0.1 * (self.repair_scores[i] / self.repair_uses[i]))
+0356 
+0357                 if delta < 0 or random.random() < math.exp(-delta / T):
+0358                     current_seq = new_seq
+0359                     current_score = new_score
+0360                     current_assigns = new_assigns
+0361 
+0362                     if current_score < best_score:
+0363                         best_score = current_score
+0364                         best_seq = list(current_seq)
+0365                         best_assigns = current_assigns
+0366 
+0367                         # Local Search Polish on new best
+0368                         pol_score, pol_seq, pol_assigns = self.local_search_polish(best_seq, local_packer)
+0369                         if pol_score < best_score:
+0370                             best_score = pol_score
+0371                             best_seq = pol_seq
+0372                             best_assigns = pol_assigns
+0373                             current_score = pol_score
+0374                             current_seq = pol_seq
+0375                             current_assigns = pol_assigns
+0376 
+0377             T = max(T_end, T * alpha)
+0378             iters += 1
+0379 
+0380         return best_score, best_assigns
+0381 
+
+--- V23 ALNSOptimizer.optimize ---
+0388     def optimize(self, time_limit=290.0, initial_sequence=None):
+0389         start_time = time.time()
+0390         soft_deadline = start_time + 115.0 # Very generous soft deadline
+0391         cacher = ShapeCacher(self.blocks)
+0392 
+0393         if initial_sequence is not None:
+0394             current_seq = initial_sequence
+0395         else:
+0396             current_seq = self.generate_initial_sequence(cacher)
+0397 
+0398         local_packer = SequencePacker(self.prob_info, cacher)
+0399         current_score, current_assigns = local_packer.evaluate_sequence(current_seq, soft_deadline=soft_deadline)
+0400 
+0401         # If initial evaluation timed out, bail immediately
+0402         if current_score == float('inf'):
+0403             return float('inf'), None
+0404 
+0405         best_seq = list(current_seq)
+0406         best_score = current_score
+0407         best_assigns = current_assigns
+0408 
+0409         T0 = 500000.0
+0410         T_end = 1.0
+0411         alpha = math.pow(T_end / T0, 1.0 / 2000.0)
+0412         T = T0
+0413 
+0414         iters = 0
+0415         last_iter_time = 0.0
+0416 
+0417         while time.time() - start_time < time_limit:
+0418             elapsed = time.time() - start_time
+0419             if iters > 0 and (time_limit - elapsed) < last_iter_time * 1.5:
+0420                 break
+0421 
+0422             iter_start = time.time()
+0423             new_seq, d_op, r_op = self.mutate_sequence(current_seq, current_assigns, cacher)
+0424             new_score, new_assigns = local_packer.evaluate_sequence(new_seq, soft_deadline=soft_deadline)
+0425             last_iter_time = time.time() - iter_start
+0426 
+0427             if iters == 1 and last_iter_time > 0:
+0428                 estimated_iters = max(5, int(time_limit / last_iter_time))
+0429                 alpha = math.pow(T_end / T0, 1.0 / estimated_iters)
+0430 
+0431             self.destroy_uses[d_op] += 1
+0432             self.repair_uses[r_op] += 1
+0433 
+0434             if new_score < float('inf'):
+0435                 delta = new_score - current_score
+0436 
+0437                 # Decide SA acceptance ONCE
+0438                 if delta < 0:
+0439                     accepted = True
+0440                 else:
+0441                     accepted = random.random() < math.exp(-delta / T)
+0442 
+0443                 # Update legacy scores if needed
+0444                 if self.use_legacy_selection:
+0445                     if delta < 0:
+0446                         self.destroy_scores[d_op] += 1.5
+0447                         self.repair_scores[r_op] += 1.5
+0448                     elif accepted:
+0449                         self.destroy_scores[d_op] += 0.5
+0450                         self.repair_scores[r_op] += 0.5
+0451                     else:
+0452                         self.destroy_scores[d_op] -= 0.1
+0453                         self.repair_scores[r_op] -= 0.1
+0454 
+0455                     # Update legacy weights periodically
+0456                     if iters % 10 == 0 and iters > 0:
+0457                         for i in range(4):
+0458                             if self.destroy_uses[i] > 0:
+0459                                 self.destroy_weights[i] = max(0.1, self.destroy_weights[i] * 0.9 + 0.1 * (self.destroy_scores[i] / self.destroy_uses[i]))
+0460                         for i in range(2):
+0461                             if self.repair_uses[i] > 0:
+0462                                 self.repair_weights[i] = max(0.1, self.repair_weights[i] * 0.9 + 0.1 * (self.repair_scores[i] / self.repair_uses[i]))
+0463                 else:
+0464                     # === T3: Bandit reward ===
+0465                     from alns_bandit import compute_reward
+0466                     r = compute_reward(
+0467                         prev_score=current_score,
+0468                         new_score=new_score,
+0469                         global_best=best_score,
+0470                         accepted=accepted,
+0471                         iter_seconds=last_iter_time,
+0472                         time_normalize=self.bandit_time_normalize,
+0473                     )
+0474                     self.destroy_bandit.update(d_op, r)
+0475                     self.repair_bandit.update(r_op, r)
+0476 
+0477                     # Telemetry
+0478                     if self._bandit_trace_fh is not None:
+0479                         import json
+0480                         self._bandit_trace_fh.write(json.dumps({
+0481                             "iter": iters,
+0482                             "d_op": d_op, "r_op": r_op,
+0483                             "delta": delta, "accepted": accepted,
+0484                             "reward": r,
+0485                             "iter_seconds": last_iter_time,
+0486                             "current_score": current_score,
+0487                             "new_score": new_score,
+0488                             "best_score": best_score,
+0489                             "T": T,
+0490                             "repair_Q": list(self.repair_bandit.Q),
+0491                         }) + "\n")
+0492 
+0493                 if accepted:
+0494                     current_seq = new_seq
+0495                     current_score = new_score
+0496                     current_assigns = new_assigns
+0497 
+0498                     if current_score < best_score:
+0499                         best_score = current_score
+0500                         best_seq = list(current_seq)
+0501                         best_assigns = current_assigns
+0502 
+0503                         # Local Search Polish on new best
+0504                         pol_score, pol_seq, pol_assigns = self.local_search_polish(best_seq, local_packer)
+0505                         if pol_score < best_score:
+0506                             best_score = pol_score
+0507                             best_seq = pol_seq
+0508                             best_assigns = pol_assigns
+0509                             current_score = pol_score
+0510                             current_seq = pol_seq
+0511                             current_assigns = pol_assigns
+0512 
+0513             T = max(T_end, T * alpha)
+0514             iters += 1
+0515 
+0516         if self._bandit_trace_fh is not None:
+0517             self._bandit_trace_fh.close()
+0518 
+0519         # Bandit final state (only if bandit was used)
+0520         if not self.use_legacy_selection:
+0521             print(f"BANDIT_DESTROY_Q: {self.destroy_bandit.Q}")
+0522             print(f"BANDIT_DESTROY_N: {self.destroy_bandit.n}")
+0523             print(f"BANDIT_REPAIR_Q: {self.repair_bandit.Q}")
+0524             print(f"BANDIT_REPAIR_N: {self.repair_bandit.n}")
+0525 
+0526         print(f"TOTAL_ITERS: {iters}")
+0527         return best_score, best_assigns
+0528 
+
+--- V18 Initial Sequence Construction ---
+0048 def _alns_pipeline(prob_info, timelimit):
+0049     t_start = time.time()
+0050     n_blocks = len(prob_info["blocks"])
+0051 
+0052     # Behemoth Bypass: Avoid SIGKILL (OOM or hard timeout) on unseen massive instances
+0053     if n_blocks > 320:
+0054         print(f"[ALNS_WRAPPER] Behemoth Bypass for {n_blocks} blocks. Routing to baseline_greedy.")
+0055         return baseline_greedy.greedyalgorithm(prob_info, timelimit)
+0056 
+0057     # Scale Hybrid budget: larger problems need more initial time
+0058     if n_blocks <= 150:
+0059         hybrid_budget_frac = 0.25
+0060     elif n_blocks <= 250:
+0061         hybrid_budget_frac = 0.35
+0062     else:
+0063         hybrid_budget_frac = 1.0
+0064 
+0065     hybrid_time = max(15.0, timelimit * hybrid_budget_frac)
+0066     if n_blocks > 250:
+0067         hybrid_time = timelimit - 5.0
+0068 
+0069     # 1. Generate Safe Incumbent using Hybrid Engine
+0070     print(f"[ALNS_WRAPPER] Hybrid phase for {n_blocks} blocks (limit: {hybrid_time:.1f}s)")
+0071     import hybrid_engine
+0072     safe_incumbent = hybrid_engine.algorithm(prob_info, timelimit=hybrid_time)
+0073 
+0074     time_spent = time.time() - t_start
+0075     remaining = timelimit - time_spent - 5.0  # 5 second safety buffer
+0076 
+0077     # 2. Skip ALNS if insufficient time or huge instance
+0078     if remaining < 10.0 or n_blocks > 250:
+0079         print(f"[ALNS_WRAPPER] Returning Hybrid safe incumbent (remaining={remaining:.1f}s, blocks={n_blocks}).")
+0080         return safe_incumbent
+0081 
+0082     # 3. Extract initial sequence from Hybrid solution
+0083     initial_seq = _solution_to_sequence(safe_incumbent)
+0084 
+0085     # 4. Optimize with ALNS
+
+--- V23 Initial Sequence Construction ---
+0070 def _alns_pipeline(prob_info, timelimit, alns_config):
+0071     t_start = time.time()
+0072     n_blocks = len(prob_info["blocks"])
+0073 
+0074     # Behemoth Bypass: Avoid SIGKILL (OOM or hard timeout) on unseen massive instances
+0075     if n_blocks > 320:
+0076         print(f"[ALNS_WRAPPER] Behemoth Bypass for {n_blocks} blocks. Routing to baseline_greedy.")
+0077         return baseline_greedy.greedyalgorithm(prob_info, timelimit)
+0078 
+0079     # Scale Hybrid budget: larger problems need more initial time
+0080     if n_blocks <= 150:
+0081         hybrid_budget_frac = 0.25
+0082     elif n_blocks <= 250:
+0083         hybrid_budget_frac = 0.35
+0084     else:
+0085         hybrid_budget_frac = 1.0
+0086 
+0087     hybrid_time = max(15.0, timelimit * hybrid_budget_frac)
+0088     if n_blocks > 250:
+0089         hybrid_time = timelimit - 5.0
+0090 
+0091     # 1. Generate Safe Incumbent using Hybrid Engine
+0092     print(f"[ALNS_WRAPPER] Hybrid phase for {n_blocks} blocks (limit: {hybrid_time:.1f}s)")
+0093     import hybrid_engine
+0094     safe_incumbent = hybrid_engine.algorithm(prob_info, timelimit=hybrid_time)
+0095 
+0096     time_spent = time.time() - t_start
+0097     remaining = timelimit - time_spent - 5.0  # 5 second safety buffer
+0098 
+0099     # 2. Skip ALNS if insufficient time or huge instance
+0100     if remaining < 10.0 or n_blocks > 250:
+0101         print(f"[ALNS_WRAPPER] Returning Hybrid safe incumbent (remaining={remaining:.1f}s, blocks={n_blocks}).")
+0102         return safe_incumbent
+0103 
+0104     # 3. Extract initial sequence from Hybrid solution
+0105     initial_seq = _solution_to_sequence(safe_incumbent)
+0106 
+0107     # 4. Optimize with ALNS

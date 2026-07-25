@@ -1,0 +1,8 @@
+[V22a DISPATCH] n_blocks=100 timelimit=300 tier=LEGACY_TIER_A use_legacy_selection=True use_legacy_repair_override=True
+[ALNS_WRAPPER] Hybrid phase for 100 blocks (limit: 75.0s)
+[ALNS_WRAPPER] ALNS Optimization Phase for 100 blocks (limit: 289.9s)
+[V22a ALNS INIT] n_blocks=100 use_legacy_selection=True use_legacy_repair_override=True
+TOTAL_ITERS: 128
+[ALNS_WRAPPER] ALNS completed successfully and is FEASIBLE.
+
+__RESULT__: tardiness=98920.0 wallclock_s=290.67085218429565

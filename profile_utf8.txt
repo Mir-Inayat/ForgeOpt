@@ -1,0 +1,25 @@
+Fri Jul  3 09:16:07 2026    shapely_profile.stats
+
+         4240676 function calls in 5.339 seconds
+
+   Ordered by: cumulative time
+   List reduced from 81 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    5.339    5.339 {built-in method builtins.exec}
+        1    0.000    0.000    5.338    5.338 <string>:1(<module>)
+        1    0.000    0.000    5.338    5.338 profile_shapely.py:35(run_swaps)
+       10    0.125    0.013    5.338    0.534 sequence_packer.py:131(evaluate_sequence)
+     6216    0.484    0.000    5.036    0.001 sequence_packer.py:87(_get_conflicts)
+   448772    0.819    0.000    3.022    0.000 decorators.py:73(wrapped)
+   184892    0.063    0.000    1.972    0.000 prepared.py:51(intersects)
+   184892    0.122    0.000    1.909    0.000 base.py:817(intersects)
+   184892    1.097    0.000    1.097    0.000 predicates.py:844(intersects)
+    25953    0.038    0.000    0.800    0.000 decorators.py:171(wrapper)
+   111800    0.100    0.000    0.730    0.000 base.py:374(bounds)
+    12639    0.020    0.000    0.720    0.000 affinity.py:247(translate)
+   126127    0.077    0.000    0.652    0.000 base.py:721(is_empty)
+    12639    0.030    0.000    0.635    0.000 affinity.py:12(affine_transform)
+   113488    0.035    0.000    0.623    0.000 base.py:121(__bool__)
+
+

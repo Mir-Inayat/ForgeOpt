@@ -1,0 +1,1 @@
+{"nodes": [{"id": "orgc2026_2_readme", "label": "OGC 2026 README", "file_type": "document", "source_file": "orgc2026-2/README.txt"}], "edges": [{"source": "orgc2026_2_readme", "target": "orgc2026_2_ogc2026_env", "relation": "references", "confidence": "EXTRACTED", "confidence_score": 1.0, "source_file": "orgc2026-2/README.txt"}], "hyperedges": []}

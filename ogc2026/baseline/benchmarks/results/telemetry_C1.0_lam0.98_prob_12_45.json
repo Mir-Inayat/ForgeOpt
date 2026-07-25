@@ -1,0 +1,17 @@
+{
+  "condition": "C1.0_lam0.98",
+  "problem": "prob_12",
+  "seed": 45,
+  "n_iterations": 2,
+  "final_score": 11923864.0,
+  "wall_time_s": 0.0,
+  "destroy_Q_final": [],
+  "destroy_n_final": [],
+  "repair_Q_final": [],
+  "repair_n_final": [],
+  "repair_selection_counts": {
+    "greedy_insertion": 0,
+    "regret_2_insertion": 0
+  },
+  "iter_at_convergence": null
+}

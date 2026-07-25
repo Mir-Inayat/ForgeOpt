@@ -5,13 +5,45 @@ import math
 from geometry_oracle import ShapeCacher
 from sequence_packer import SequencePacker
 
+# --- MOVE 2a: UCB1 Repair Bandit hard-gate ---
+# Root cause of P3 killzone (EWMA Q-collapse). Disabled pending re-tune.
+REPAIR_BANDIT_DISABLED = True
+# --- END hard-gate constant ---
+
 class ALNSOptimizer:
-    def __init__(self, prob_info, bandit_asymmetric_prior=False, bandit_legacy_repair_override_flag=False):
+    def __init__(self,
+                 prob_info,
+                 use_legacy_selection=None,
+                 use_legacy_repair_override=None,
+                 bandit_asymmetric_prior=False,
+                 bandit_legacy_repair_override_flag=False):
         self.prob_info = prob_info
         self.blocks = prob_info["blocks"]
         self.n_blocks = len(self.blocks)
         self.bays = prob_info["bays"]
         self.n_bays = len(self.bays)
+
+        # --- MOVE 2a: Option 1 kwargs contract ---
+        # Caller-authoritative. Fallback preserves legacy test harness behavior.
+        if use_legacy_selection is not None:
+            self.use_legacy_selection = bool(use_legacy_selection)
+        else:
+            # Legacy default: bandit ON
+            self.use_legacy_selection = False
+
+        if use_legacy_repair_override is not None:
+            self.use_legacy_repair_override = bool(use_legacy_repair_override)
+        else:
+            # Legacy default with n>150 auto-flip (preserved for test harness compat ONLY)
+            self.use_legacy_repair_override = True
+            if self.n_blocks > 150:
+                self.use_legacy_repair_override = False
+
+        # Telemetry (mandatory)
+        print(f"[V22a ALNS INIT] n_blocks={self.n_blocks} "
+              f"use_legacy_selection={self.use_legacy_selection} "
+              f"use_legacy_repair_override={self.use_legacy_repair_override}", flush=True)
+        # --- END MOVE 2a resolution ---
         
         self.destroy_weights = [2.0, 1.0, 1.0, 1.0] # Favor worst-tardiness
         self.destroy_uses = [0, 0, 0, 0]
@@ -23,8 +55,6 @@ class ALNSOptimizer:
         
         # === T3: UCB1 Bandit state ===
         from alns_bandit import UCB1Bandit
-        self.use_legacy_selection: bool = False   # Default: bandit ON
-        self.use_legacy_repair_override: bool = True  # Default: preserve n>150 override
         self.bandit_lam: float = 0.05
         self.bandit_C: float = 1.0
         # Initialize Bandit selectors if not using legacy
@@ -62,12 +92,8 @@ class ALNSOptimizer:
         # time-normalized reward. This lets UCB1 make throughput-aware
         # decisions about Greedy vs Regret-2.
         if self.n_blocks > 150:
-            self.use_legacy_repair_override = False
             self.bandit_time_normalize = True
-            
-        # Belt-and-suspenders: Condition 5 forces greedy on large problems
-        if bandit_legacy_repair_override_flag and self.n_blocks > 150:
-            self.use_legacy_repair_override = True
+
 
         # Telemetry (opt-in)
         self.bandit_telemetry_path = None
@@ -294,23 +320,29 @@ class ALNSOptimizer:
             d_op = self.destroy_bandit.select()
                 
         # === Repair operator selection ===
-        if self.use_legacy_repair_override and self.n_blocks > 150:
-            # Preserve current behavior on big problems
-            r_op = 0
-        elif self.use_legacy_selection:
-            # ORIGINAL ROULETTE WHEEL
-            r_tot = sum(self.repair_weights)
-            r_probs = [w / r_tot for w in self.repair_weights]
-            r = random.random()
-            cum = 0.0
-            r_op = 1
-            for i, p in enumerate(r_probs):
-                cum += p
-                if r <= cum:
-                    r_op = i
-                    break
+        if REPAIR_BANDIT_DISABLED or self.use_legacy_repair_override or self.use_legacy_selection:
+            if self.use_legacy_repair_override and self.n_blocks > 150:
+                # Preserve current behavior on big problems
+                r_op = 0
+            else:
+                # ORIGINAL ROULETTE WHEEL
+                r_tot = sum(self.repair_weights)
+                r_probs = [w / r_tot for w in self.repair_weights]
+                r = random.random()
+                cum = 0.0
+                r_op = 1
+                for i, p in enumerate(r_probs):
+                    cum += p
+                    if r <= cum:
+                        r_op = i
+                        break
         else:
-            r_op = self.repair_bandit.select()
+            raise RuntimeError(
+                "[V22a GUARD] UCB1 Repair Bandit invoked despite hard-gate. "
+                "This path is unreachable under Move 2a policy. "
+                f"n_blocks={self.n_blocks} REPAIR_BANDIT_DISABLED={REPAIR_BANDIT_DISABLED} "
+                f"use_legacy_repair_override={self.use_legacy_repair_override}"
+            )
 
         # Hard override for behemoth tracks to avoid O(N^4) geometric hang
         if self.n_blocks >= 250 and r_op == 1:
@@ -389,6 +421,12 @@ class ALNSOptimizer:
                 
             iter_start = time.time()
             new_seq, d_op, r_op = self.mutate_sequence(current_seq, current_assigns, cacher)
+            if new_seq is None:
+                global n_null_mutations
+                n_null_mutations += 1
+                r_op_name = ["Greedy", "Regret-2", "Slack-Pack"][r_op]
+                print(f"[ALNS NULL MUTATION] Operator {r_op_name} returned None.", flush=True)
+                continue
             new_score, new_assigns = local_packer.evaluate_sequence(new_seq, soft_deadline=soft_deadline)
             last_iter_time = time.time() - iter_start
             

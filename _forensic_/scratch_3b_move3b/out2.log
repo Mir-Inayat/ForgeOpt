@@ -1,0 +1,55 @@
+Initializing cacher...
+Generating initial sequence...
+Initializing local packer...
+Evaluating initial sequence...
+[10.51s] Initial Score: 141655492.0
+[21.56s] New Best Score: 129901015.0
+[30.16s] New Best Score: 118656872.0
+[41.15s] New Best Score: 108442726.0
+[49.38s] New Best Score: 99740990.0
+[56.09s] New Best Score: 92425004.0
+[63.18s] New Best Score: 84214556.0
+[72.06s] New Best Score: 76235253.0
+[79.15s] New Best Score: 72118055.0
+[86.51s] New Best Score: 66874054.0
+[92.81s] New Best Score: 61694894.0
+[102.53s] New Best Score: 58168805.0
+[108.36s] New Best Score: 55606452.0
+[112.74s] New Best Score: 53262307.0
+[117.95s] New Best Score: 50991044.0
+[122.37s] New Best Score: 49359948.0
+[126.66s] New Best Score: 48559980.0
+[132.06s] New Best Score: 47601581.0
+[138.55s] New Best Score: 46890076.0
+[142.78s] New Best Score: 46609090.0
+[147.06s] New Best Score: 46494090.0
+[150.54s] New Best Score: 46015209.0
+[158.03s] New Best Score: 45374016.0
+[161.65s] New Best Score: 44996447.0
+[168.02s] New Best Score: 44704471.0
+[171.41s] New Best Score: 44397299.0
+[174.25s] New Best Score: 44388784.0
+[179.41s] New Best Score: 44269148.0
+[200.45s] New Best Score: 44167311.0
+[203.61s] New Best Score: 43975447.0
+[206.81s] New Best Score: 43918575.0
+[209.56s] New Best Score: 43860213.0
+[212.58s] New Best Score: 43574864.0
+[215.43s] New Best Score: 43443158.0
+[218.04s] New Best Score: 43424052.0
+[220.98s] New Best Score: 43391864.0
+[224.16s] New Best Score: 43378805.0
+[226.67s] New Best Score: 43339553.0
+[231.16s] New Best Score: 43257401.0
+[233.62s] New Best Score: 42639220.0
+[239.20s] New Best Score: 42390129.0
+[243.10s] New Best Score: 42171675.0
+[248.91s] New Best Score: 41890615.0
+[250.70s] New Best Score: 41843927.0
+[252.84s] New Best Score: 41309643.0
+[254.92s] New Best Score: 40922882.0
+[262.61s] New Best Score: 40765209.0
+[283.46s] New Best Score: 40664185.0
+ALNS completed 75 iterations (Evaluated 300 sequences).
+Operator Weights: [1.207198431145171, 1.0929364590909094, 1.128757630977846]
+Total optimization time: 300.43s

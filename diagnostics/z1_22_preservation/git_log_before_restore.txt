@@ -1,0 +1,8 @@
+﻿7c26177 (HEAD -> recovery/pre-z1_14-restore-20260725, main) V22 Base
+edf19e4 Move 1f: UCB1 Regret-2 Hard Override & Verification
+002c1f2 T3 Switchover: Enable UCB1 Bandit with Option C and asymmetric prior as default
+c46ca05 opus chkpnt
+6b92fbc a good one yet to submit
+584ef59 a good one yet to submit
+0a6d3f6 11 working bette
+5d506d0 11

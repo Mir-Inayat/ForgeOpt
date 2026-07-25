@@ -1,0 +1,4 @@
+[ALNS_WRAPPER] Hybrid phase for 300 blocks (limit: 1195.0s)
+[ALNS_WRAPPER] Returning Hybrid safe incumbent (remaining=967.7s, blocks=300).
+
+__RESULT__: tardiness=5622804.0 wallclock_s=227.34207010269165

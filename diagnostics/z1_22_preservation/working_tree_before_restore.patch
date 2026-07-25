@@ -1,0 +1,546 @@
+﻿diff --git a/ogc2026/baseline/__pycache__/alns_optimizer.cpython-312.pyc b/ogc2026/baseline/__pycache__/alns_optimizer.cpython-312.pyc
+index 7e176db..7d03378 100644
+Binary files a/ogc2026/baseline/__pycache__/alns_optimizer.cpython-312.pyc and b/ogc2026/baseline/__pycache__/alns_optimizer.cpython-312.pyc differ
+diff --git a/ogc2026/baseline/__pycache__/alns_optimizer.cpython-314.pyc b/ogc2026/baseline/__pycache__/alns_optimizer.cpython-314.pyc
+index dd8576a..485207f 100644
+Binary files a/ogc2026/baseline/__pycache__/alns_optimizer.cpython-314.pyc and b/ogc2026/baseline/__pycache__/alns_optimizer.cpython-314.pyc differ
+diff --git a/ogc2026/baseline/__pycache__/geometry_oracle.cpython-312.pyc b/ogc2026/baseline/__pycache__/geometry_oracle.cpython-312.pyc
+index 8755637..e4e36bf 100644
+Binary files a/ogc2026/baseline/__pycache__/geometry_oracle.cpython-312.pyc and b/ogc2026/baseline/__pycache__/geometry_oracle.cpython-312.pyc differ
+diff --git a/ogc2026/baseline/__pycache__/geometry_oracle.cpython-314.pyc b/ogc2026/baseline/__pycache__/geometry_oracle.cpython-314.pyc
+index 930c652..147774c 100644
+Binary files a/ogc2026/baseline/__pycache__/geometry_oracle.cpython-314.pyc and b/ogc2026/baseline/__pycache__/geometry_oracle.cpython-314.pyc differ
+diff --git a/ogc2026/baseline/__pycache__/hybrid_engine.cpython-314.pyc b/ogc2026/baseline/__pycache__/hybrid_engine.cpython-314.pyc
+index b1fe8ba..57b0b5c 100644
+Binary files a/ogc2026/baseline/__pycache__/hybrid_engine.cpython-314.pyc and b/ogc2026/baseline/__pycache__/hybrid_engine.cpython-314.pyc differ
+diff --git a/ogc2026/baseline/__pycache__/myalgorithm.cpython-314.pyc b/ogc2026/baseline/__pycache__/myalgorithm.cpython-314.pyc
+index 78de001..ac7eab8 100644
+Binary files a/ogc2026/baseline/__pycache__/myalgorithm.cpython-314.pyc and b/ogc2026/baseline/__pycache__/myalgorithm.cpython-314.pyc differ
+diff --git a/ogc2026/baseline/__pycache__/sequence_packer.cpython-312.pyc b/ogc2026/baseline/__pycache__/sequence_packer.cpython-312.pyc
+index a68e9ba..0358a76 100644
+Binary files a/ogc2026/baseline/__pycache__/sequence_packer.cpython-312.pyc and b/ogc2026/baseline/__pycache__/sequence_packer.cpython-312.pyc differ
+diff --git a/ogc2026/baseline/__pycache__/sequence_packer.cpython-314.pyc b/ogc2026/baseline/__pycache__/sequence_packer.cpython-314.pyc
+index 361f41e..c0e9707 100644
+Binary files a/ogc2026/baseline/__pycache__/sequence_packer.cpython-314.pyc and b/ogc2026/baseline/__pycache__/sequence_packer.cpython-314.pyc differ
+diff --git a/ogc2026/baseline/__pycache__/utils.cpython-314.pyc b/ogc2026/baseline/__pycache__/utils.cpython-314.pyc
+index a801a0b..fb9498a 100644
+Binary files a/ogc2026/baseline/__pycache__/utils.cpython-314.pyc and b/ogc2026/baseline/__pycache__/utils.cpython-314.pyc differ
+diff --git a/ogc2026/baseline/alns_optimizer.py b/ogc2026/baseline/alns_optimizer.py
+index 3c72d92..f4eb593 100644
+--- a/ogc2026/baseline/alns_optimizer.py
++++ b/ogc2026/baseline/alns_optimizer.py
+@@ -5,13 +5,45 @@ import math
+ from geometry_oracle import ShapeCacher
+ from sequence_packer import SequencePacker
+ 
++# --- MOVE 2a: UCB1 Repair Bandit hard-gate ---
++# Root cause of P3 killzone (EWMA Q-collapse). Disabled pending re-tune.
++REPAIR_BANDIT_DISABLED = True
++# --- END hard-gate constant ---
++
+ class ALNSOptimizer:
+-    def __init__(self, prob_info, bandit_asymmetric_prior=False, bandit_legacy_repair_override_flag=False):
++    def __init__(self,
++                 prob_info,
++                 use_legacy_selection=None,
++                 use_legacy_repair_override=None,
++                 bandit_asymmetric_prior=False,
++                 bandit_legacy_repair_override_flag=False):
+         self.prob_info = prob_info
+         self.blocks = prob_info["blocks"]
+         self.n_blocks = len(self.blocks)
+         self.bays = prob_info["bays"]
+         self.n_bays = len(self.bays)
++
++        # --- MOVE 2a: Option 1 kwargs contract ---
++        # Caller-authoritative. Fallback preserves legacy test harness behavior.
++        if use_legacy_selection is not None:
++            self.use_legacy_selection = bool(use_legacy_selection)
++        else:
++            # Legacy default: bandit ON
++            self.use_legacy_selection = False
++
++        if use_legacy_repair_override is not None:
++            self.use_legacy_repair_override = bool(use_legacy_repair_override)
++        else:
++            # Legacy default with n>150 auto-flip (preserved for test harness compat ONLY)
++            self.use_legacy_repair_override = True
++            if self.n_blocks > 150:
++                self.use_legacy_repair_override = False
++
++        # Telemetry (mandatory)
++        print(f"[V22a ALNS INIT] n_blocks={self.n_blocks} "
++              f"use_legacy_selection={self.use_legacy_selection} "
++              f"use_legacy_repair_override={self.use_legacy_repair_override}", flush=True)
++        # --- END MOVE 2a resolution ---
+         
+         self.destroy_weights = [2.0, 1.0, 1.0, 1.0] # Favor worst-tardiness
+         self.destroy_uses = [0, 0, 0, 0]
+@@ -23,8 +55,6 @@ class ALNSOptimizer:
+         
+         # === T3: UCB1 Bandit state ===
+         from alns_bandit import UCB1Bandit
+-        self.use_legacy_selection: bool = False   # Default: bandit ON
+-        self.use_legacy_repair_override: bool = True  # Default: preserve n>150 override
+         self.bandit_lam: float = 0.05
+         self.bandit_C: float = 1.0
+         # Initialize Bandit selectors if not using legacy
+@@ -62,12 +92,8 @@ class ALNSOptimizer:
+         # time-normalized reward. This lets UCB1 make throughput-aware
+         # decisions about Greedy vs Regret-2.
+         if self.n_blocks > 150:
+-            self.use_legacy_repair_override = False
+             self.bandit_time_normalize = True
+-            
+-        # Belt-and-suspenders: Condition 5 forces greedy on large problems
+-        if bandit_legacy_repair_override_flag and self.n_blocks > 150:
+-            self.use_legacy_repair_override = True
++
+ 
+         # Telemetry (opt-in)
+         self.bandit_telemetry_path = None
+@@ -294,23 +320,29 @@ class ALNSOptimizer:
+             d_op = self.destroy_bandit.select()
+                 
+         # === Repair operator selection ===
+-        if self.use_legacy_repair_override and self.n_blocks > 150:
+-            # Preserve current behavior on big problems
+-            r_op = 0
+-        elif self.use_legacy_selection:
+-            # ORIGINAL ROULETTE WHEEL
+-            r_tot = sum(self.repair_weights)
+-            r_probs = [w / r_tot for w in self.repair_weights]
+-            r = random.random()
+-            cum = 0.0
+-            r_op = 1
+-            for i, p in enumerate(r_probs):
+-                cum += p
+-                if r <= cum:
+-                    r_op = i
+-                    break
++        if REPAIR_BANDIT_DISABLED or self.use_legacy_repair_override or self.use_legacy_selection:
++            if self.use_legacy_repair_override and self.n_blocks > 150:
++                # Preserve current behavior on big problems
++                r_op = 0
++            else:
++                # ORIGINAL ROULETTE WHEEL
++                r_tot = sum(self.repair_weights)
++                r_probs = [w / r_tot for w in self.repair_weights]
++                r = random.random()
++                cum = 0.0
++                r_op = 1
++                for i, p in enumerate(r_probs):
++                    cum += p
++                    if r <= cum:
++                        r_op = i
++                        break
+         else:
+-            r_op = self.repair_bandit.select()
++            raise RuntimeError(
++                "[V22a GUARD] UCB1 Repair Bandit invoked despite hard-gate. "
++                "This path is unreachable under Move 2a policy. "
++                f"n_blocks={self.n_blocks} REPAIR_BANDIT_DISABLED={REPAIR_BANDIT_DISABLED} "
++                f"use_legacy_repair_override={self.use_legacy_repair_override}"
++            )
+ 
+         # Hard override for behemoth tracks to avoid O(N^4) geometric hang
+         if self.n_blocks >= 250 and r_op == 1:
+@@ -389,6 +421,12 @@ class ALNSOptimizer:
+                 
+             iter_start = time.time()
+             new_seq, d_op, r_op = self.mutate_sequence(current_seq, current_assigns, cacher)
++            if new_seq is None:
++                global n_null_mutations
++                n_null_mutations += 1
++                r_op_name = ["Greedy", "Regret-2", "Slack-Pack"][r_op]
++                print(f"[ALNS NULL MUTATION] Operator {r_op_name} returned None.", flush=True)
++                continue
+             new_score, new_assigns = local_packer.evaluate_sequence(new_seq, soft_deadline=soft_deadline)
+             last_iter_time = time.time() - iter_start
+             
+diff --git a/ogc2026/baseline/benchmarks/ab_bandit.py b/ogc2026/baseline/benchmarks/ab_bandit.py
+index 4e2c511..ed9dc50 100644
+--- a/ogc2026/baseline/benchmarks/ab_bandit.py
++++ b/ogc2026/baseline/benchmarks/ab_bandit.py
+@@ -2,16 +2,14 @@ import subprocess, json, statistics, argparse, datetime, pathlib
+ from pathlib import Path
+ import os
+ 
+-PROBLEMS = [f"../../train/prob_{i}.json" for i in [1, 2, 3, 4]]
++PROBLEMS = [f"../../train/prob_12.json"]
+ N_SEEDS = 5
+ SEEDS = [42, 43, 44, 45, 46]
+ 
+ CONDITIONS = [
+-    ("legacy",                         ["--legacy-selection"]),
+-    ("ucb1",                           []),
+-    ("ucb1_optC",                      ["--bandit-time-normalize"]),
+-    ("ucb1_asymPrior",                 ["--bandit-asymmetric-prior", "--bandit-time-normalize"]),
+-    ("ucb1_legacyOverride_optCReward", ["--bandit-legacy-repair-override", "--bandit-time-normalize"]),
++    ("legacy",          ["--legacy-selection", "--no-legacy-repair-override"]),
++    ("C1.0_lam0.98",    ["--bandit-C", "1.0", "--bandit-lambda", "0.98", "--no-legacy-repair-override"]),
++    ("C2.0_lam0.95",    ["--bandit-C", "2.0", "--bandit-lambda", "0.95", "--no-legacy-repair-override"]),
+ ]
+ 
+ def run_one(problem, seed, extra_args, label):
+diff --git a/ogc2026/baseline/hybrid_engine.py b/ogc2026/baseline/hybrid_engine.py
+index c8d1ffe..0ab3c51 100644
+--- a/ogc2026/baseline/hybrid_engine.py
++++ b/ogc2026/baseline/hybrid_engine.py
+@@ -94,12 +94,73 @@ def algorithm(prob_info, timelimit=60):
+         # print(f"[MyAlgo] CP Solver finished in {elapsed_cp:.2f}s. Placing blocks via Sequence...")
+         pass
+     else:
+-        # print(f"[MyAlgo] CP Solver failed! Falling back to EDD.")
++        # print(f"[MyAlgo] CP Solver failed! Falling back to Priority Index.")
+         cp_sequence = []
+-        sorted_indices = sorted(
+-            range(n_blocks),
+-            key=lambda i: (blocks_data[i]["due_date"], blocks_data[i]["processing_time"])
+-        )
++        
++        # DEPRECATED 2026-07-19: workload weighting misaligned with
++        # portal Z1 objective. See directive Z1.7. Retained for
++        # rollback reference.
++        # def compute_priority_scores(blocks, current_time=0.0, alpha=0.5, gamma=2.0, beta=0.5, epsilon=1e-9):
++        #     if not blocks:
++        #         return []
++        #     def workload(block):
++        #         if 'workload' in block:
++        #             return max(float(block['workload']), 0.0)
++        #         return max(float(block.get('area', 0.0)) * float(block['processing_time']), 0.0)
++        #     workloads = [workload(block) for block in blocks]
++        #     mean_workload = max(sum(workloads) / len(workloads), epsilon)
++        #     def priority(item):
++        #         block, block_workload = item
++        #         due_date = float(block['due_date'])
++        #         release_time = float(block.get('release_time', 0.0))
++        #         processing_time = max(float(block['processing_time']), epsilon)
++        #         effective_time = max(float(current_time), release_time)
++        #         time_to_due = due_date - effective_time
++        #         slack = time_to_due - processing_time
++        #         critical_ratio = time_to_due / processing_time
++        #         cr_urgency = 1.0 / max(critical_ratio, epsilon)
++        #         positive_slack = max(slack, epsilon)
++        #         slack_urgency = processing_time / positive_slack
++        #         lateness_risk = max(0.0, -slack) / processing_time
++        #         gravity = (block_workload / mean_workload) ** beta
++        #         return gravity * (cr_urgency + alpha * slack_urgency + gamma * lateness_risk)
++        #     blocks_with_idx = [{'block': b, 'idx': i} for i, b in enumerate(blocks)]
++        #     ranked = [(priority((item['block'], block_workload)), item) for item, block_workload in zip(blocks_with_idx, workloads)]
++        #     ranked.sort(key=lambda pair: (-pair[0], float(pair[1]['block']['due_date']), -float(pair[1]['block']['processing_time'])))
++        #     return [item['idx'] for _, item in ranked]
++
++        def compute_priority_scores_U(blocks, current_time=0.0, alpha=0.5, gamma=2.0, epsilon=1e-9):
++            if not blocks:
++                return []
++        
++            def priority(item):
++                block = item['block']
++                due_date = float(block['due_date'])
++                release_time = float(block.get('release_time', 0.0))
++                processing_time = max(float(block['processing_time']), epsilon)
++                
++                effective_time = max(float(current_time), release_time)
++                time_to_due = due_date - effective_time
++                slack = time_to_due - processing_time
++                
++                critical_ratio = time_to_due / processing_time
++                cr_urgency = 1.0 / max(critical_ratio, epsilon)
++                
++                positive_slack = max(slack, epsilon)
++                slack_urgency = processing_time / positive_slack
++                lateness_risk = max(0.0, -slack) / processing_time
++                
++                return (cr_urgency + alpha * slack_urgency + gamma * lateness_risk)
++        
++            blocks_with_idx = [{'block': b, 'idx': i} for i, b in enumerate(blocks)]
++            ranked = [(priority(item), item) for item in blocks_with_idx]
++            
++            # Sort descending by priority score, tie-break by due date then -processing_time
++            ranked.sort(key=lambda pair: (-pair[0], float(pair[1]['block']['due_date']), -float(pair[1]['block']['processing_time'])))
++            
++            return [item['idx'] for _, item in ranked]
++
++        sorted_indices = compute_priority_scores_U(blocks_data)
+         for i in sorted_indices:
+             cp_sequence.append({
+                 'block_id': i,
+diff --git a/ogc2026/baseline/myalgorithm.py b/ogc2026/baseline/myalgorithm.py
+index e154eec..52371ef 100644
+--- a/ogc2026/baseline/myalgorithm.py
++++ b/ogc2026/baseline/myalgorithm.py
+@@ -1,3 +1,34 @@
++
++def shadow_evaluate_macro(macro_prob, macro_sol):
++    import utils
++    feas_macro = utils.check_feasibility(macro_prob, macro_sol)
++    if not feas_macro.get('feasible'):
++        return feas_macro
++
++    w1 = macro_prob.get('weights', {}).get('w1', 1.0)
++    w2 = macro_prob.get('weights', {}).get('w2', 1.0)
++    w3 = macro_prob.get('weights', {}).get('w3', 1.0)
++
++    obj1_shadow = 0.0
++    for exit_t_str, ops in macro_sol.get('operations', {}).items():
++        exit_time = int(exit_t_str)
++        for op in ops:
++            if op['type'] == 'EXIT':
++                b_id = op['block_id']
++                block_data = macro_prob['blocks'][int(b_id)]
++                if 'sub_block_due_dates' in block_data:
++                    for d_i in block_data['sub_block_due_dates']:
++                        if exit_time > d_i:
++                            obj1_shadow += exit_time - d_i
++                else:
++                    dd = float(block_data['due_date'])
++                    if exit_time > dd:
++                        obj1_shadow += exit_time - dd
++
++    feas_macro['obj1'] = obj1_shadow
++    feas_macro['objective'] = w1 * obj1_shadow + w2 * feas_macro['obj2'] + w3 * feas_macro['obj3']
++    return feas_macro
++
+ import time
+ import baseline_greedy
+ 
+@@ -38,6 +69,10 @@ def _solution_to_sequence(operations_dict):
+     return [(e[1], e[2], e[3]) for e in entries]
+ 
+ def algorithm(prob_info, timelimit=30):
++    import random
++    import numpy as np
++    random.seed(42)
++    np.random.seed(42)
+     """Main entry point ΓÇö ALNS Pipeline Wrapper."""
+     try:
+         return _alns_pipeline(prob_info, timelimit)
+@@ -49,11 +84,71 @@ def _alns_pipeline(prob_info, timelimit):
+     t_start = time.time()
+     n_blocks = len(prob_info["blocks"])
+     
+-    # Behemoth Bypass: Avoid SIGKILL (OOM or hard timeout) on unseen massive instances
+-    if n_blocks > 320:
+-        print(f"[ALNS_WRAPPER] Behemoth Bypass for {n_blocks} blocks. Routing to baseline_greedy.")
+-        return baseline_greedy.greedyalgorithm(prob_info, timelimit)
+-    
++
++
++    if n_blocks > 250:
++        # BEHEMOTH TIER C (Macro Fusion)
++        print(f"[MACRO FUSION] Fusing Behemoth instance: {n_blocks} blocks", flush=True)
++        t_fusion = time.time()
++        import macro_fusion
++        try:
++            macro_prob, fusion_map = macro_fusion.fuse_blocks(prob_info, target_n=150)
++            n_macro = len(macro_prob['blocks'])
++            print(f"[MACRO FUSION] Fusion complete: {n_macro} macro-blocks ({time.time()-t_fusion:.1f}s)", flush=True)
++            
++            import hybrid_engine
++            hybrid_time = 4.0
++            print(f"[MACRO FUSION] Running Hybrid Engine on macro instance (limit: {hybrid_time:.1f}s)", flush=True)
++            safe_incumbent_macro = hybrid_engine.algorithm(macro_prob, timelimit=hybrid_time)
++
++            remaining = timelimit - (time.time() - t_start)
++            
++            from alns_optimizer import ALNSOptimizer
++            optimizer = ALNSOptimizer(macro_prob)
++            
++            if safe_incumbent_macro is not None:
++                initial_seq = _solution_to_sequence(safe_incumbent_macro)
++                best_score, best_assigns = optimizer.optimize(time_limit=remaining, initial_sequence=initial_seq)
++            else:
++                print("[MACRO FUSION] WARNING: TIER_C_HYBRID_FAILED. Falling back to naive-EDD.", flush=True)
++                best_score, best_assigns = optimizer.optimize(time_limit=remaining)
++            
++            macro_sol = None
++            if best_assigns is not None:
++                macro_sol = {"operations": _build_operations(best_assigns)}
++            
++            if macro_sol is not None:
++                try:
++                    print("[MACRO FUSION] Unpacking Macro Solution...", flush=True)
++                    # CHECKPOINT A
++                    import utils
++                    feas_macro = shadow_evaluate_macro(macro_prob, macro_sol)
++                    if not feas_macro.get('feasible'):
++                        print('MACRO INFEASIBLE STAGE:', feas_macro.get('stage'), 'VIOLS:', feas_macro.get('violations', [])[:5], flush=True)
++                    print(f"[CHECKPOINT A] Macro Score: {feas_macro.get('objective')} (Z1={feas_macro.get('obj1')}, Z2={feas_macro.get('obj2')}, Z3={feas_macro.get('obj3')})", flush=True)
++
++                    unpacked_sol = macro_fusion.unpack_blocks(macro_sol, fusion_map)
++                    
++                    # CHECKPOINT B: Evaluate directly on prob_info without repairs
++                    feas_unpacked = utils.check_feasibility(prob_info, unpacked_sol)
++                    print(f"[CHECKPOINT B] Unpacked Score: {feas_unpacked.get('objective')} (Z1={feas_unpacked.get('obj1')}, Z2={feas_unpacked.get('obj2')}, Z3={feas_unpacked.get('obj3')})", flush=True)
++
++                    assert feas_macro.get("obj3") == feas_unpacked.get("obj3"), f"Z3 PARITY FAILURE: Z3_A={feas_macro.get('obj3')}, Z3_B={feas_unpacked.get('obj3')}"
++                    assert feas_macro.get("obj1") == feas_unpacked.get("obj1"), f"Z1 PARITY FAILURE: Z1_A={feas_macro.get('obj1')}, Z1_B={feas_unpacked.get('obj1')}"
++                    print("ASSERT PASSED: Z3_A == Z3_B AND Z1_A == Z1_B", flush=True)
++                    
++                    return unpacked_sol
++                except Exception as e:
++                    import traceback
++                    traceback.print_exc()
++                    print(f"[MACRO FUSION] Validation Error: {e}", flush=True)
++                    return macro_sol
++            return None
++        except Exception as e:
++            import traceback
++            traceback.print_exc()
++            print(f"[MACRO FUSION] Exception: {e}")
++
+     # Scale Hybrid budget: larger problems need more initial time
+     if n_blocks <= 150:
+         hybrid_budget_frac = 0.25
+diff --git a/ogc2026/baseline/sequence_packer.py b/ogc2026/baseline/sequence_packer.py
+index 7ef3832..2413a78 100644
+--- a/ogc2026/baseline/sequence_packer.py
++++ b/ogc2026/baseline/sequence_packer.py
+@@ -38,6 +38,12 @@ class SequencePacker:
+         bay_areas = [b["width"] * b["height"] for b in self.bays_data]
+         avg_area = sum(bay_areas) / self.n_bays
+         self.u_factors = [avg_area / a for a in bay_areas]
++
++        self._sub_dd_lookup = {}
++        for block_id, blk in enumerate(self.blocks_data):
++            sub_dds = blk.get("sub_block_due_dates")
++            if sub_dds is not None:
++                self._sub_dd_lookup[block_id] = sub_dds
+         
+         # State Arrays
+         self.last_evaluated_sequence = []
+@@ -82,7 +88,9 @@ class SequencePacker:
+                 
+         candidates = [(cx, cy) for cx in valid_cxs for cy in valid_cys]
+         candidates.sort(key=lambda p: (p[0] + lx0) + (p[1] + ly0))
+-        return candidates[:20]
++        if len(self.blocks_data) > 250:
++            return candidates[:20]
++        return candidates
+ 
+     def _get_conflicts(self, cx, cy, shape, bay_id, r_time):
+         my_min_x, my_max_x = cx + shape['bbox'][0], cx + shape['bbox'][2]
+@@ -166,7 +174,14 @@ class SequencePacker:
+         
+         for i in range(k, len(sequence)):
+             self.history.append(self._snapshot())
+-            block_id, bay_id, orient_idx = sequence[i]
++            seq_entry = sequence[i]
++            if len(seq_entry) == 3:
++                block_id, bay_id, orient_idx = seq_entry
++                is_hard_commit = False
++            else:
++                block_id, bay_id, orient_idx, cx, cy, entry = seq_entry
++                is_hard_commit = True
++                
+             blk = self.blocks_data[block_id]
+             shape = self.shape_cacher.get_shape(block_id, orient_idx)
+             blk_bb = shape['bbox']
+@@ -175,49 +190,53 @@ class SequencePacker:
+             if bw > self.bays_data[bay_id]["width"] + 1e-6 or bh > self.bays_data[bay_id]["height"] + 1e-6:
+                 return float('inf'), None
+                 
+-            placed_blocks = self.bay_placed_blocks[bay_id]
+-            corners = self._get_candidate_corners(bay_id, placed_blocks, blk_bb)
+             r_time, proc = blk["release_time"], blk["processing_time"]
+             
+-            best_entry = float('inf')
+-            best_placement = None
+-            
+-            for cx, cy in corners:
+-                conflicts = self._get_conflicts(cx, cy, shape, bay_id, r_time)
+-                entry = r_time
++            if is_hard_commit:
++                best_placement = (cx, cy, entry, entry + proc)
++            else:
++                placed_blocks = self.bay_placed_blocks[bay_id]
++                corners = self._get_candidate_corners(bay_id, placed_blocks, blk_bb)
+                 
+-                while True:
+-                    exit_t = entry + proc
+-                    pushed = False
+-                    for idx, overlaps in conflicts.items():
+-                        E = placed_blocks[idx]
+-                        E_a, E_e = E.entry_time, E.exit_time
+-                        
+-                        if E_e <= entry: continue
+-                        if E_a >= exit_t: continue
+-                        
+-                        collide = False
+-                        if E_a <= entry < E_e and any(j >= k for k, j in overlaps): collide = True
+-                        elif E_a < exit_t <= E_e and any(j >= k for k, j in overlaps): collide = True
+-                        elif entry <= E_a < exit_t and any(k >= j for k, j in overlaps): collide = True
+-                        elif entry < E_e <= exit_t and any(k >= j for k, j in overlaps): collide = True
+-                        elif max(entry, E_a) < min(exit_t, E_e) and any(j == k for k, j in overlaps): collide = True
+-                        
+-                        if collide:
+-                            entry = max(entry, E_e)
+-                            pushed = True
++                best_entry = float('inf')
++                best_placement = None
++                
++                for cx_c, cy_c in corners:
++                    conflicts = self._get_conflicts(cx_c, cy_c, shape, bay_id, r_time)
++                    entry_test = r_time
++                
++                    while True:
++                        exit_t = entry_test + proc
++                        pushed = False
++                        for idx, overlaps in conflicts.items():
++                            E = placed_blocks[idx]
++                            E_a, E_e = E.entry_time, E.exit_time
++                            
++                            if E_e <= entry_test: continue
++                            if E_a >= exit_t: continue
++                            
++                            collide = False
++                            if E_a <= entry_test < E_e and any(j >= k for k, j in overlaps): collide = True
++                            elif E_a < exit_t <= E_e and any(j >= k for k, j in overlaps): collide = True
++                            elif entry_test <= E_a < exit_t and any(k >= j for k, j in overlaps): collide = True
++                            elif entry_test < E_e <= exit_t and any(k >= j for k, j in overlaps): collide = True
++                            elif max(entry_test, E_a) < min(exit_t, E_e) and any(j == k for k, j in overlaps): collide = True
++                            
++                            if collide:
++                                entry_test = max(entry_test, E_e)
++                                pushed = True
++                                break
++                        if not pushed:
+                             break
+-                    if not pushed:
+-                        break
+-                        
+-                if entry < best_entry:
+-                    best_entry = entry
+-                    best_placement = (cx, cy, entry, entry + proc)
+-                    if best_entry == r_time: break
+-            
+-            if best_placement is None:
+-                cx, cy = math.ceil(max(0.0, -blk_bb[0]) - 1e-6), math.ceil(max(0.0, -blk_bb[1]) - 1e-6)
+-                best_placement = (cx, cy, r_time, r_time + proc)
++                            
++                    if entry_test < best_entry:
++                        best_entry = entry_test
++                        best_placement = (cx_c, cy_c, entry_test, entry_test + proc)
++                        if best_entry == r_time: break
++                
++                if best_placement is None:
++                    cx_c, cy_c = math.ceil(max(0.0, -blk_bb[0]) - 1e-6), math.ceil(max(0.0, -blk_bb[1]) - 1e-6)
++                    best_placement = (cx_c, cy_c, r_time, r_time + proc)
+ 
+             cx, cy, entry, exit_t = best_placement
+             my_polys = [affinity.translate(p, xoff=cx, yoff=cy) if p else None for p in shape['polygons']]
+@@ -231,7 +250,12 @@ class SequencePacker:
+             
+             self.assignments.append({"block_id": block_id, "bay_id": bay_id, "orient_idx": orient_idx, "x": cx, "y": cy, "entry_time": entry, "exit_time": exit_t})
+             
+-            self.obj1 += max(0.0, exit_t - blk["due_date"])
++            sub_dds = self._sub_dd_lookup.get(block_id)
++            if sub_dds is None:
++                self.obj1 += max(0.0, exit_t - blk["due_date"])
++            else:
++                for dd in sub_dds:
++                    self.obj1 += max(0.0, exit_t - dd)
+             self.bay_loads[bay_id] += blk["workload"]
+             self.obj3 += max(blk["bay_preferences"]) - blk["bay_preferences"][bay_id]
+ 

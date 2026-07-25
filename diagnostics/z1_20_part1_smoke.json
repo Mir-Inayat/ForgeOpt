@@ -1,0 +1,17 @@
+[
+    {
+        "instance": "prob_1",
+        "final_obj": 518019.0,
+        "delta_%": 367.75836380874983
+    },
+    {
+        "instance": "prob_17",
+        "final_obj": 5064572.0,
+        "delta_%": 0.0
+    },
+    {
+        "instance": "prob_18",
+        "final_obj": 18094144.0,
+        "delta_%": 366.216308835056
+    }
+]
