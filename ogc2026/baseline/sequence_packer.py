@@ -93,6 +93,8 @@ class SequencePacker:
         return candidates
 
     def _get_conflicts(self, cx, cy, shape, bay_id, r_time):
+        from solver_profiler import PROFILER
+        PROFILER.inc_counter("geom_get_conflicts_calls")
         my_min_x, my_max_x = cx + shape['bbox'][0], cx + shape['bbox'][2]
         my_min_y, my_max_y = cy + shape['bbox'][1], cy + shape['bbox'][3]
         
@@ -123,18 +125,25 @@ class SequencePacker:
                     if not pE_prep: continue
                     e_b = E.layer_bboxes[j]
                     
-                    if n_b_0 >= e_b[2] - 1e-6 or n_b_2 <= e_b[0] + 1e-6: continue
-                    if n_b_1 >= e_b[3] - 1e-6 or n_b_3 <= e_b[1] + 1e-6: continue
+                    if n_b_0 >= e_b[2] - 1e-6 or n_b_2 <= e_b[0] + 1e-6:
+                        PROFILER.inc_counter("geom_candidates_rejected_aabb")
+                        continue
+                    if n_b_1 >= e_b[3] - 1e-6 or n_b_3 <= e_b[1] + 1e-6:
+                        PROFILER.inc_counter("geom_candidates_rejected_aabb")
+                        continue
                     
                     if my_polys[k] is None:
                         my_polys[k] = affinity.translate(pN_untrans, xoff=cx, yoff=cy)
                         
                     pN = my_polys[k]
+                    PROFILER.inc_counter("geom_exact_polygon_checks")
                     if pE_prep.intersects(pN):
+                        PROFILER.inc_counter("geom_exact_polygon_accepts")
                         if idx not in conflicts: conflicts[idx] = []
                         conflicts[idx].append((k, j))
                         
         return conflicts
+
 
     def evaluate_sequence(self, sequence, soft_deadline=None):
         # Find prefix k
@@ -246,6 +255,8 @@ class SequencePacker:
             
             # Rebuild STRtree
             boxes = [pb.footprint_box for pb in self.bay_placed_blocks[bay_id]]
+            from solver_profiler import PROFILER
+            PROFILER.inc_counter("geom_strtree_rebuilds")
             self.bay_trees[bay_id] = STRtree(boxes)
             
             self.assignments.append({"block_id": block_id, "bay_id": bay_id, "orient_idx": orient_idx, "x": cx, "y": cy, "entry_time": entry, "exit_time": exit_t})

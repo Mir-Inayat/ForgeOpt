@@ -90,6 +90,8 @@ class GeometryOracle:
                 
         # Rebuild STRtree
         if self.placed_polys:
+            from solver_profiler import PROFILER
+            PROFILER.inc_counter("geom_strtree_rebuilds")
             self.tree = STRtree(self.placed_polys)
 
     def get_spatial_conflicts(self, block_id, x, y, orient_idx):
@@ -98,6 +100,8 @@ class GeometryOracle:
         k is new block layer, j is exist block layer.
         Returns None if out of bounds.
         """
+        from solver_profiler import PROFILER
+        PROFILER.inc_counter("geom_get_conflicts_calls")
         shape = self.shape_cacher.get_shape(block_id, orient_idx)
         min_x = shape['bbox'][0] + x
         min_y = shape['bbox'][1] + y
@@ -106,6 +110,7 @@ class GeometryOracle:
         
         # Bay bounds check
         if min_x < 0 or min_y < 0 or max_x > self.width + 1e-6 or max_y > self.height + 1e-6:
+            PROFILER.inc_counter("geom_candidates_rejected_bay_bounds")
             return None
             
         conflicts = {}
@@ -129,9 +134,11 @@ class GeometryOracle:
                 
                 try:
                     # Precise Shapely intersection
+                    PROFILER.inc_counter("geom_exact_polygon_checks")
                     if new_poly.intersects(exist_poly):
                         inter = new_poly.intersection(exist_poly)
                         if not inter.is_empty and inter.area > 0:
+                            PROFILER.inc_counter("geom_exact_polygon_accepts")
                             if exist_b_idx not in conflicts:
                                 conflicts[exist_b_idx] = []
                             conflicts[exist_b_idx].append((k, j))
@@ -139,6 +146,7 @@ class GeometryOracle:
                     pass
                     
         return conflicts
+
 
     def find_earliest_slot(self, block_id, x, y, orient_idx, r_time, proc):
         conflicts = self.get_spatial_conflicts(block_id, x, y, orient_idx)

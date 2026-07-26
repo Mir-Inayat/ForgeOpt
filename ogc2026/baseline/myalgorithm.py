@@ -30,7 +30,9 @@ def shadow_evaluate_macro(macro_prob, macro_sol):
     return feas_macro
 
 import time
+import os
 import baseline_greedy
+
 
 def _build_operations(assignments: list[dict]) -> dict:
     buckets = {}
@@ -73,18 +75,25 @@ def algorithm(prob_info, timelimit=30):
     import numpy as np
     random.seed(42)
     np.random.seed(42)
+    from solver_profiler import PROFILER
+    PROFILER.reset()
+    PROFILER.start_timer("total_pipeline")
     """Main entry point — ALNS Pipeline Wrapper."""
     try:
-        return _alns_pipeline(prob_info, timelimit)
+        sol = _alns_pipeline(prob_info, timelimit)
     except Exception as e:
         print(f"[ALNS_WRAPPER] Exception: {e}")
-        return baseline_greedy.greedyalgorithm(prob_info, timelimit)
+        sol = baseline_greedy.greedyalgorithm(prob_info, timelimit)
+    PROFILER.stop_timer("total_pipeline")
+    out_path = os.environ.get("OGC_PROFILE_OUTPUT")
+    if out_path:
+        PROFILER.dump_json(out_path)
+    return sol
 
 def _alns_pipeline(prob_info, timelimit):
+    from solver_profiler import PROFILER
     t_start = time.time()
     n_blocks = len(prob_info["blocks"])
-    
-
 
     if n_blocks > 250:
         # BEHEMOTH TIER C (Macro Fusion)
@@ -92,26 +101,32 @@ def _alns_pipeline(prob_info, timelimit):
         t_fusion = time.time()
         import macro_fusion
         try:
+            PROFILER.start_timer("macro_fusion")
             macro_prob, fusion_map = macro_fusion.fuse_blocks(prob_info, target_n=150)
+            PROFILER.stop_timer("macro_fusion")
             n_macro = len(macro_prob['blocks'])
             print(f"[MACRO FUSION] Fusion complete: {n_macro} macro-blocks ({time.time()-t_fusion:.1f}s)", flush=True)
             
             import hybrid_engine
             hybrid_time = 4.0
             print(f"[MACRO FUSION] Running Hybrid Engine on macro instance (limit: {hybrid_time:.1f}s)", flush=True)
+            PROFILER.start_timer("hybrid_engine")
             safe_incumbent_macro = hybrid_engine.algorithm(macro_prob, timelimit=hybrid_time)
+            PROFILER.stop_timer("hybrid_engine")
 
             remaining = timelimit - (time.time() - t_start)
             
             from alns_optimizer import ALNSOptimizer
             optimizer = ALNSOptimizer(macro_prob)
             
+            PROFILER.start_timer("alns_optimize")
             if safe_incumbent_macro is not None:
                 initial_seq = _solution_to_sequence(safe_incumbent_macro)
                 best_score, best_assigns = optimizer.optimize(time_limit=remaining, initial_sequence=initial_seq)
             else:
                 print("[MACRO FUSION] WARNING: TIER_C_HYBRID_FAILED. Falling back to naive-EDD.", flush=True)
                 best_score, best_assigns = optimizer.optimize(time_limit=remaining)
+            PROFILER.stop_timer("alns_optimize")
             
             macro_sol = None
             if best_assigns is not None:
@@ -120,7 +135,7 @@ def _alns_pipeline(prob_info, timelimit):
             if macro_sol is not None:
                 try:
                     print("[MACRO FUSION] Unpacking Macro Solution...", flush=True)
-                    # CHECKPOINT A
+                    PROFILER.start_timer("macro_unpack")
                     import utils
                     feas_macro = shadow_evaluate_macro(macro_prob, macro_sol)
                     if not feas_macro.get('feasible'):
@@ -128,6 +143,7 @@ def _alns_pipeline(prob_info, timelimit):
                     print(f"[CHECKPOINT A] Macro Score: {feas_macro.get('objective')} (Z1={feas_macro.get('obj1')}, Z2={feas_macro.get('obj2')}, Z3={feas_macro.get('obj3')})", flush=True)
 
                     unpacked_sol = macro_fusion.unpack_blocks(macro_sol, fusion_map)
+                    PROFILER.stop_timer("macro_unpack")
                     
                     # CHECKPOINT B: Evaluate directly on prob_info without repairs
                     feas_unpacked = utils.check_feasibility(prob_info, unpacked_sol)
@@ -164,7 +180,9 @@ def _alns_pipeline(prob_info, timelimit):
     # 1. Generate Safe Incumbent using Hybrid Engine
     print(f"[ALNS_WRAPPER] Hybrid phase for {n_blocks} blocks (limit: {hybrid_time:.1f}s)")
     import hybrid_engine
+    PROFILER.start_timer("hybrid_engine")
     safe_incumbent = hybrid_engine.algorithm(prob_info, timelimit=hybrid_time)
+    PROFILER.stop_timer("hybrid_engine")
     
     time_spent = time.time() - t_start
     remaining = timelimit - time_spent - 5.0  # 5 second safety buffer
@@ -181,7 +199,9 @@ def _alns_pipeline(prob_info, timelimit):
     print(f"[ALNS_WRAPPER] ALNS Optimization Phase for {n_blocks} blocks (limit: {remaining:.1f}s)")
     from alns_optimizer import ALNSOptimizer
     optimizer = ALNSOptimizer(prob_info)
+    PROFILER.start_timer("alns_optimize")
     best_score, best_assigns = optimizer.optimize(time_limit=remaining, initial_sequence=initial_seq)
+    PROFILER.stop_timer("alns_optimize")
     
     if best_assigns is not None:
         alns_sol = {"operations": _build_operations(best_assigns)}
@@ -194,4 +214,4 @@ def _alns_pipeline(prob_info, timelimit):
             print(f"[ALNS_WRAPPER] ALNS returned INFEASIBLE schedule (Stage {feas_result.get('stage')}). Falling back to Hybrid.")
         
     print(f"[ALNS_WRAPPER] Returning Hybrid safe incumbent.")
-    return safe_incumbent
+    return safe_incumbent

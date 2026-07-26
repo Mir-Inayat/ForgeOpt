@@ -419,11 +419,14 @@ class ALNSOptimizer:
             if iters > 0 and (time_limit - elapsed) < last_iter_time * 1.5:
                 break
                 
+            from solver_profiler import PROFILER
+            PROFILER.inc_counter("alns_iterations")
             iter_start = time.time()
             new_seq, d_op, r_op = self.mutate_sequence(current_seq, current_assigns, cacher)
             if new_seq is None:
                 global n_null_mutations
                 n_null_mutations += 1
+                PROFILER.inc_counter("alns_null_moves")
                 r_op_name = ["Greedy", "Regret-2", "Slack-Pack"][r_op]
                 print(f"[ALNS NULL MUTATION] Operator {r_op_name} returned None.", flush=True)
                 continue
@@ -445,6 +448,9 @@ class ALNSOptimizer:
                     accepted = True
                 else:
                     accepted = random.random() < math.exp(-delta / T)
+                
+                improved = new_score < best_score
+                PROFILER.record_operator_usage(d_op, r_op, accepted, improved)
                     
                 # Update legacy scores if needed
                 if self.use_legacy_selection:
@@ -497,14 +503,17 @@ class ALNSOptimizer:
                         }) + "\n")
                 
                 if accepted:
+                    PROFILER.inc_counter("alns_accepted_moves")
                     current_seq = new_seq
                     current_score = new_score
                     current_assigns = new_assigns
                     
                     if current_score < best_score:
+                        PROFILER.inc_counter("alns_improving_moves")
                         best_score = current_score
                         best_seq = list(current_seq)
                         best_assigns = current_assigns
+                        PROFILER.record_improvement(iters, best_score, time.time() - start_time)
                         
                         # Local Search Polish on new best
                         pol_score, pol_seq, pol_assigns = self.local_search_polish(best_seq, local_packer)
@@ -515,9 +524,11 @@ class ALNSOptimizer:
                             current_score = pol_score
                             current_seq = pol_seq
                             current_assigns = pol_assigns
+                            PROFILER.record_improvement(iters, best_score, time.time() - start_time)
                             
             T = max(T_end, T * alpha)
             iters += 1
+
             
         if self._bandit_trace_fh is not None:
             self._bandit_trace_fh.close()
