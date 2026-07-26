@@ -148,14 +148,30 @@ class SequencePacker:
                     pN = my_polys[k]
                     PROFILER.inc_counter("geom_exact_polygon_checks")
                     if pE_prep.intersects(pN):
-                        PROFILER.inc_counter("geom_exact_polygon_accepts")
-                        if idx not in conflicts: conflicts[idx] = []
-                        conflicts[idx].append((k, j))
+                        if not pE_prep.touches(pN):
+                            PROFILER.inc_counter("geom_exact_polygon_accepts")
+                            if idx not in conflicts: conflicts[idx] = []
+                            conflicts[idx].append((k, j))
 
         # Optional Parity Assertion Mode
         if os.environ.get("OGC_GEOMETRY_PARITY") == "1":
             legacy_conflicts = self._get_conflicts_legacy(cx, cy, shape, bay_id, r_time)
-            assert conflicts == legacy_conflicts, f"PARITY MISMATCH: new={conflicts}, old={legacy_conflicts}"
+            if conflicts != legacy_conflicts:
+                mismatch_data = {
+                    "cx": cx, "cy": cy,
+                    "bay_id": bay_id,
+                    "r_time": r_time,
+                    "new_conflicts": {str(k): v for k, v in conflicts.items()},
+                    "old_conflicts": {str(k): v for k, v in legacy_conflicts.items()}
+                }
+                import json
+                import os
+                import time
+                out_dir = os.environ.get("OGC_PARITY_DIAG_DIR", "diagnostics/z1_28_geometry_parity")
+                os.makedirs(out_dir, exist_ok=True)
+                with open(os.path.join(out_dir, f"mismatch_{time.monotonic()}.json"), "w") as f:
+                    json.dump(mismatch_data, f, indent=2)
+                raise AssertionError(f"PARITY MISMATCH: new={conflicts}, old={legacy_conflicts}")
 
         return conflicts
 
