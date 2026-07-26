@@ -59,7 +59,7 @@ def _build_operations(assignments: list[dict]) -> dict:
     return operations
 
 def algorithm(prob_info, timelimit=60):
-    t_start = time.time()
+    t_start = time.monotonic()
 
     bays_data   = prob_info["bays"]
     blocks_data = prob_info["blocks"]
@@ -88,7 +88,7 @@ def algorithm(prob_info, timelimit=60):
         
     cp_sequence = agent.solve(time_limit_sec=cp_time_limit)
     
-    elapsed_cp = time.time() - t_start
+    elapsed_cp = time.monotonic() - t_start
     
     if cp_sequence:
         # print(f"[MyAlgo] CP Solver finished in {elapsed_cp:.2f}s. Placing blocks via Sequence...")
@@ -174,13 +174,13 @@ def algorithm(prob_info, timelimit=60):
     # Sort for groupby
     cp_sequence.sort(key=lambda x: (x['start_time'], x['bay_id'] if x['bay_id'] is not None else -1))
     
-    deadline = t_start + timelimit - 5.0
+    deadline = t_start + max(0.0, float(timelimit))
     
     for (cp_start, bay_id), group in groupby(cp_sequence, key=lambda x: (x['start_time'], x['bay_id'])):
         batch_items = list(group)
         
         # Try Micro-SA for the batch if it has a designated bay
-        if bay_id is not None and time.time() < deadline:
+        if bay_id is not None and time.monotonic() < deadline:
             best_assignments, cost = optimize_daily_batch(
                 oracles[bay_id], batch_items, blocks_data, shape_cacher, 
                 bays_data[bay_id], cp_start, gravity_steps_limit, _candidate_positions, max_iterations=20, deadline=deadline
@@ -222,11 +222,11 @@ def algorithm(prob_info, timelimit=60):
             best_entry = float('inf')
             search_origin = max(r_time, cp_start)
             
-            past_deadline = time.time() > deadline
+            past_deadline = time.monotonic() > deadline
             
             if not past_deadline:
               for b_id in bays_ordered:
-                if time.time() > deadline:
+                if time.monotonic() > deadline:
                     break
                 oracle = oracles[b_id]
                 for oi in range(len(blocks_data[bi]["shape"])):
@@ -242,7 +242,7 @@ def algorithm(prob_info, timelimit=60):
                     candidates = _candidate_positions(bays_data[b_id]["width"], bays_data[b_id]["height"], oracle.placed_blocks, blk_bb)
                     
                     for cx, cy in candidates:
-                        if time.time() > deadline:
+                        if time.monotonic() > deadline:
                             break
                         entry, exit_t = oracle.find_earliest_slot(bi, cx, cy, oi, search_origin, proc)
                         
@@ -275,7 +275,7 @@ def algorithm(prob_info, timelimit=60):
                 step_x = 0
                 step_y = 0
                 while steps < (gravity_steps_limit * 2):
-                    if time.time() > deadline:
+                    if time.monotonic() > deadline:
                         break
                     moved = False
                     if step_y < gravity_steps_limit and cy > min_cy and is_valid(cx, cy - 1):
@@ -324,7 +324,7 @@ def algorithm(prob_info, timelimit=60):
                 "exit_time": int(round(exit_t))
             }
 
-    elapsed = time.time() - t_start
+    elapsed = time.monotonic() - t_start
     # print(f"[MyAlgo] Placed {n_blocks} blocks in {elapsed:.2f}s total.")
     
     return {"operations": _build_operations(list(assignments.values()))}

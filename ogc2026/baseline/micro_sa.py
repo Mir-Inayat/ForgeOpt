@@ -93,7 +93,7 @@ def optimize_daily_batch(oracle, batch_items, blocks_data, shape_cacher, bay_dat
     for _ in range(max_iterations):
         if best_cost == 0:
             break
-        if deadline is not None and time.time() > deadline:
+        if deadline is not None and time.monotonic() > deadline:
             break
             
         new_state = [dict(s) for s in current_state]

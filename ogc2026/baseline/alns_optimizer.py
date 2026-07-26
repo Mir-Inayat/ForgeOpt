@@ -364,7 +364,8 @@ class ALNSOptimizer:
             
         return final_seq, d_op, r_op
 
-    def local_search_polish(self, seq, local_packer):
+    def local_search_polish(self, seq, local_packer, soft_deadline):
+        import time
         best_score, best_assigns = local_packer.evaluate_sequence(seq)
         best_seq = list(seq)
         
@@ -373,10 +374,12 @@ class ALNSOptimizer:
         indices.sort(reverse=True)
         
         for i in indices:
+            if time.monotonic() > soft_deadline:
+                break
             if len(best_seq) < 2: break
             temp_seq = list(best_seq)
             temp_seq[i], temp_seq[i+1] = temp_seq[i+1], temp_seq[i]
-            score, assigns = local_packer.evaluate_sequence(temp_seq)
+            score, assigns = local_packer.evaluate_sequence(temp_seq, soft_deadline=soft_deadline)
             if score < best_score:
                 best_score = score
                 best_seq = list(temp_seq)
@@ -385,7 +388,7 @@ class ALNSOptimizer:
         return best_score, best_seq, best_assigns
 
     def optimize(self, time_limit=290.0, initial_sequence=None):
-        start_time = time.time()
+        start_time = time.monotonic()
         soft_deadline = start_time + max(5.0, time_limit - 1.5)
 
         cacher = ShapeCacher(self.blocks)
@@ -414,14 +417,14 @@ class ALNSOptimizer:
         iters = 0
         last_iter_time = 0.0
         
-        while time.time() - start_time < time_limit:
-            elapsed = time.time() - start_time
+        while time.monotonic() - start_time < time_limit:
+            elapsed = time.monotonic() - start_time
             if iters > 0 and (time_limit - elapsed) < last_iter_time * 1.5:
                 break
                 
             from solver_profiler import PROFILER
             PROFILER.inc_counter("alns_iterations")
-            iter_start = time.time()
+            iter_start = time.monotonic()
             new_seq, d_op, r_op = self.mutate_sequence(current_seq, current_assigns, cacher)
             if new_seq is None:
                 global n_null_mutations
@@ -431,7 +434,7 @@ class ALNSOptimizer:
                 print(f"[ALNS NULL MUTATION] Operator {r_op_name} returned None.", flush=True)
                 continue
             new_score, new_assigns = local_packer.evaluate_sequence(new_seq, soft_deadline=soft_deadline)
-            last_iter_time = time.time() - iter_start
+            last_iter_time = time.monotonic() - iter_start
             
             if iters == 1 and last_iter_time > 0:
                 estimated_iters = max(5, int(time_limit / last_iter_time))
@@ -513,10 +516,10 @@ class ALNSOptimizer:
                         best_score = current_score
                         best_seq = list(current_seq)
                         best_assigns = current_assigns
-                        PROFILER.record_improvement(iters, best_score, time.time() - start_time)
+                        PROFILER.record_improvement(iters, best_score, time.monotonic() - start_time)
                         
                         # Local Search Polish on new best
-                        pol_score, pol_seq, pol_assigns = self.local_search_polish(best_seq, local_packer)
+                        pol_score, pol_seq, pol_assigns = self.local_search_polish(best_seq, local_packer, soft_deadline)
                         if pol_score < best_score:
                             best_score = pol_score
                             best_seq = pol_seq
@@ -524,7 +527,7 @@ class ALNSOptimizer:
                             current_score = pol_score
                             current_seq = pol_seq
                             current_assigns = pol_assigns
-                            PROFILER.record_improvement(iters, best_score, time.time() - start_time)
+                            PROFILER.record_improvement(iters, best_score, time.monotonic() - start_time)
                             
             T = max(T_end, T * alpha)
             iters += 1
@@ -548,7 +551,7 @@ if __name__ == '__main__':
         prob = json.load(f)
         
     optimizer = ALNSOptimizer(prob)
-    t0 = time.time()
+    t0 = time.monotonic()
     score, assigns = optimizer.optimize(time_limit=300.0) 
-    t1 = time.time()
+    t1 = time.monotonic()
     # print(f"Total optimization time: {t1-t0:.2f}s")

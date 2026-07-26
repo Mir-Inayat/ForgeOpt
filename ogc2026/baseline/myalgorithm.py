@@ -73,6 +73,12 @@ def _solution_to_sequence(operations_dict):
 def algorithm(prob_info, timelimit=30):
     import random
     import numpy as np
+    import time
+    start = time.monotonic()
+    hard_deadline = start + max(0.0, float(timelimit))
+    safety_reserve = min(1.5, max(0.25, 0.10 * timelimit))
+    search_deadline = hard_deadline - safety_reserve
+    
     random.seed(42)
     np.random.seed(42)
     from solver_profiler import PROFILER
@@ -80,41 +86,46 @@ def algorithm(prob_info, timelimit=30):
     PROFILER.start_timer("total_pipeline")
     """Main entry point — ALNS Pipeline Wrapper."""
     try:
-        sol = _alns_pipeline(prob_info, timelimit)
+        sol = _alns_pipeline(prob_info, start, search_deadline, timelimit)
     except Exception as e:
         print(f"[ALNS_WRAPPER] Exception: {e}")
-        sol = baseline_greedy.greedyalgorithm(prob_info, timelimit)
+        rem = max(0.0, search_deadline - time.monotonic())
+        sol = baseline_greedy.greedyalgorithm(prob_info, rem)
     PROFILER.stop_timer("total_pipeline")
     out_path = os.environ.get("OGC_PROFILE_OUTPUT")
     if out_path:
         PROFILER.dump_json(out_path)
     return sol
 
-def _alns_pipeline(prob_info, timelimit):
+def _alns_pipeline(prob_info, start, search_deadline, original_timelimit):
     from solver_profiler import PROFILER
-    t_start = time.time()
     n_blocks = len(prob_info["blocks"])
 
     if n_blocks > 250:
         # BEHEMOTH TIER C (Macro Fusion)
         print(f"[MACRO FUSION] Fusing Behemoth instance: {n_blocks} blocks", flush=True)
-        t_fusion = time.time()
+        t_fusion = time.monotonic()
         import macro_fusion
         try:
             PROFILER.start_timer("macro_fusion")
             macro_prob, fusion_map = macro_fusion.fuse_blocks(prob_info, target_n=150)
             PROFILER.stop_timer("macro_fusion")
             n_macro = len(macro_prob['blocks'])
-            print(f"[MACRO FUSION] Fusion complete: {n_macro} macro-blocks ({time.time()-t_fusion:.1f}s)", flush=True)
+            print(f"[MACRO FUSION] Fusion complete: {n_macro} macro-blocks ({time.monotonic()-t_fusion:.1f}s)", flush=True)
             
             import hybrid_engine
-            hybrid_time = 4.0
+            remaining_total = search_deadline - time.monotonic()
+            hybrid_time = min(4.0, remaining_total)
+            if hybrid_time <= 0:
+                print("[MACRO FUSION] Out of time before hybrid engine.", flush=True)
+                return None
+                
             print(f"[MACRO FUSION] Running Hybrid Engine on macro instance (limit: {hybrid_time:.1f}s)", flush=True)
             PROFILER.start_timer("hybrid_engine")
             safe_incumbent_macro = hybrid_engine.algorithm(macro_prob, timelimit=hybrid_time)
             PROFILER.stop_timer("hybrid_engine")
 
-            remaining = timelimit - (time.time() - t_start)
+            remaining = search_deadline - time.monotonic()
             
             from alns_optimizer import ALNSOptimizer
             optimizer = ALNSOptimizer(macro_prob)
@@ -122,10 +133,16 @@ def _alns_pipeline(prob_info, timelimit):
             PROFILER.start_timer("alns_optimize")
             if safe_incumbent_macro is not None:
                 initial_seq = _solution_to_sequence(safe_incumbent_macro)
-                best_score, best_assigns = optimizer.optimize(time_limit=remaining, initial_sequence=initial_seq)
+                if remaining > 0:
+                    best_score, best_assigns = optimizer.optimize(time_limit=remaining, initial_sequence=initial_seq)
+                else:
+                    best_score, best_assigns = None, None
             else:
                 print("[MACRO FUSION] WARNING: TIER_C_HYBRID_FAILED. Falling back to naive-EDD.", flush=True)
-                best_score, best_assigns = optimizer.optimize(time_limit=remaining)
+                if remaining > 0:
+                    best_score, best_assigns = optimizer.optimize(time_limit=remaining)
+                else:
+                    best_score, best_assigns = None, None
             PROFILER.stop_timer("alns_optimize")
             
             macro_sol = None
@@ -173,9 +190,16 @@ def _alns_pipeline(prob_info, timelimit):
     else:
         hybrid_budget_frac = 1.0
         
-    hybrid_time = max(15.0, timelimit * hybrid_budget_frac)
+    hybrid_time = max(15.0, original_timelimit * hybrid_budget_frac)
     if n_blocks > 250:
-        hybrid_time = timelimit - 5.0
+        hybrid_time = original_timelimit - 5.0
+        
+    remaining_total = search_deadline - time.monotonic()
+    hybrid_time = min(hybrid_time, remaining_total)
+    
+    if hybrid_time <= 0:
+        print("[ALNS_WRAPPER] Out of time before hybrid phase.")
+        return None
     
     # 1. Generate Safe Incumbent using Hybrid Engine
     print(f"[ALNS_WRAPPER] Hybrid phase for {n_blocks} blocks (limit: {hybrid_time:.1f}s)")
@@ -184,11 +208,10 @@ def _alns_pipeline(prob_info, timelimit):
     safe_incumbent = hybrid_engine.algorithm(prob_info, timelimit=hybrid_time)
     PROFILER.stop_timer("hybrid_engine")
     
-    time_spent = time.time() - t_start
-    remaining = timelimit - time_spent - 5.0  # 5 second safety buffer
+    remaining = search_deadline - time.monotonic()
     
     # 2. Skip ALNS if insufficient time or huge instance
-    if remaining < 10.0 or n_blocks > 250:
+    if remaining < min(10.0, original_timelimit * 0.2) or n_blocks > 250:
         print(f"[ALNS_WRAPPER] Returning Hybrid safe incumbent (remaining={remaining:.1f}s, blocks={n_blocks}).")
         return safe_incumbent
     
@@ -200,7 +223,10 @@ def _alns_pipeline(prob_info, timelimit):
     from alns_optimizer import ALNSOptimizer
     optimizer = ALNSOptimizer(prob_info)
     PROFILER.start_timer("alns_optimize")
-    best_score, best_assigns = optimizer.optimize(time_limit=remaining, initial_sequence=initial_seq)
+    if remaining > 0:
+        best_score, best_assigns = optimizer.optimize(time_limit=remaining, initial_sequence=initial_seq)
+    else:
+        best_score, best_assigns = None, None
     PROFILER.stop_timer("alns_optimize")
     
     if best_assigns is not None:
