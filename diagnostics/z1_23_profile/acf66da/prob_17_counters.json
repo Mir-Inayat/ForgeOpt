@@ -1,0 +1,50 @@
+{
+  "timers": {
+    "macro_fusion": 3.1142807999858633,
+    "hybrid_engine": 1.9923481000005268,
+    "alns_optimize": 43.40611660000286,
+    "macro_unpack": 0.07689139997819439,
+    "total_pipeline": 48.878561999998055
+  },
+  "counters": {
+    "geom_get_conflicts_calls": 63511,
+    "geom_candidates_generated": 0,
+    "geom_candidates_rejected_bay_bounds": 0,
+    "geom_candidates_rejected_aabb": 73439,
+    "geom_exact_polygon_checks": 510455,
+    "geom_exact_polygon_accepts": 508040,
+    "geom_strtree_rebuilds": 3055,
+    "alns_iterations": 8,
+    "alns_accepted_moves": 2,
+    "alns_improving_moves": 0,
+    "alns_null_moves": 0
+  },
+  "operator_stats": {
+    "d3_r0": {
+      "calls": 2,
+      "accepted": 1,
+      "improved": 0
+    },
+    "d0_r1": {
+      "calls": 1,
+      "accepted": 1,
+      "improved": 0
+    },
+    "d1_r1": {
+      "calls": 2,
+      "accepted": 0,
+      "improved": 0
+    },
+    "d2_r1": {
+      "calls": 2,
+      "accepted": 0,
+      "improved": 0
+    },
+    "d0_r0": {
+      "calls": 1,
+      "accepted": 0,
+      "improved": 0
+    }
+  },
+  "best_improvement_timeline": []
+}

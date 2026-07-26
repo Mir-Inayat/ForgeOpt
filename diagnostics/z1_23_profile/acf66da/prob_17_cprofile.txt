@@ -1,0 +1,69 @@
+=== TOP 25 CUMULATIVE TIME ===
+         26177150 function calls (26037436 primitive calls) in 48.876 seconds
+
+   Ordered by: cumulative time
+   List reduced from 385 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.003    0.003   48.882   48.882 myalgorithm.py:73(algorithm)
+        1    0.009    0.009   48.876   48.876 myalgorithm.py:93(_alns_pipeline)
+        1    0.001    0.001   43.404   43.404 alns_optimizer.py:388(optimize)
+      273    1.065    0.004   43.361    0.159 sequence_packer.py:148(evaluate_sequence)
+    63511    4.081    0.000   40.471    0.001 sequence_packer.py:95(_get_conflicts)
+  1516591    5.576    0.000   18.000    0.000 decorators.py:73(wrapped)
+        8    0.000    0.000   16.542    2.068 alns_optimizer.py:297(mutate_sequence)
+        5    0.008    0.002   16.538    3.308 alns_optimizer.py:231(repair_regret_2_insertion)
+262150/262052    0.638    0.000   12.857    0.000 decorators.py:171(wrapper)
+   127290    0.348    0.000   11.882    0.000 affinity.py:247(translate)
+   127290    0.472    0.000   10.383    0.000 affinity.py:12(affine_transform)
+   127290    0.861    0.000    8.289    0.000 coordinates.py:21(transform)
+   510455    0.302    0.000    8.251    0.000 prepared.py:51(intersects)
+   510455    0.650    0.000    7.949    0.000 base.py:817(intersects)
+    66326    0.194    0.000    6.508    0.000 geo.py:46(box)
+    67332    0.283    0.000    6.398    0.000 polygon.py:227(__new__)
+   127290    3.209    0.000    5.521    0.000 affinity.py:72(_affine_coords)
+   441412    0.504    0.000    4.427    0.000 base.py:721(is_empty)
+    67332    0.619    0.000    3.904    0.000 polygon.py:61(__new__)
+   301666    0.538    0.000    3.866    0.000 base.py:374(bounds)
+   510455    3.622    0.000    3.622    0.000 predicates.py:844(intersects)
+   313018    0.188    0.000    3.452    0.000 base.py:121(__bool__)
+        1    0.047    0.047    3.110    3.110 macro_fusion.py:109(fuse_blocks)
+     8227    0.403    0.000    2.755    0.000 macro_fusion.py:52(_compute_pair_compatibility)
+   441412    2.181    0.000    2.181    0.000 predicates.py:181(is_empty)
+
+
+
+=== TOP 25 INTERNAL TIME (TOTTIME) ===
+         26177150 function calls (26037436 primitive calls) in 48.876 seconds
+
+   Ordered by: internal time
+   List reduced from 385 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+  1516591    5.576    0.000   18.000    0.000 decorators.py:73(wrapped)
+    63511    4.081    0.000   40.471    0.001 sequence_packer.py:95(_get_conflicts)
+   510455    3.622    0.000    3.622    0.000 predicates.py:844(intersects)
+   127290    3.209    0.000    5.521    0.000 affinity.py:72(_affine_coords)
+   441412    2.181    0.000    2.181    0.000 predicates.py:181(is_empty)
+   301666    2.013    0.000    2.013    0.000 measurement.py:84(bounds)
+        1    1.816    1.816    1.816    1.816 {built-in method ortools.sat.python.cp_model_helper.solve}
+   127290    1.779    0.000    1.997    0.000 shape_base.py:378(stack)
+    67332    1.343    0.000    1.392    0.000 creation.py:234(linearrings)
+      273    1.065    0.004   43.361    0.159 sequence_packer.py:148(evaluate_sequence)
+  3360247    1.008    0.000    1.008    0.000 {built-in method builtins.isinstance}
+   118632    0.979    0.000    1.723    0.000 macro_fusion.py:4(get_bbox)
+    67332    0.930    0.000    1.540    0.000 creation.py:332(polygons)
+   127290    0.861    0.000    8.289    0.000 coordinates.py:21(transform)
+   510455    0.860    0.000    0.860    0.000 {method 'item' of 'numpy.generic' objects}
+  1158510    0.812    0.000    1.190    0.000 solver_profiler.py:42(inc_counter)
+  3208763    0.792    0.000    0.792    0.000 {method 'append' of 'list' objects}
+   127290    0.784    0.000    0.784    0.000 {built-in method shapely.lib.set_coordinates}
+   127290    0.708    0.000    0.708    0.000 {built-in method shapely.lib.get_coordinates}
+   510455    0.650    0.000    7.949    0.000 base.py:817(intersects)
+262150/262052    0.638    0.000   12.857    0.000 decorators.py:171(wrapper)
+    67332    0.619    0.000    3.904    0.000 polygon.py:61(__new__)
+   197677    0.613    0.000    0.613    0.000 {built-in method numpy.array}
+   127290    0.546    0.000    0.546    0.000 predicates.py:45(has_z)
+   301666    0.538    0.000    3.866    0.000 base.py:374(bounds)
+
+
