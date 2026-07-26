@@ -7,7 +7,7 @@ import utils
 class ShapeCacher:
     def __init__(self, blocks_data):
         self.blocks_data = blocks_data
-        # cache[block_id][orient_idx] = {'polygons': [...], 'bbox': (min_x, min_y, max_x, max_y), 'num_layers': N}
+        # cache[block_id][orient_idx] = {'polygons': [...], 'bbox': (min_x, min_y, max_x, max_y), 'num_layers': N, 'layer_bboxes': [...], 'is_rect': [...]}
         self.cache = {}
         for bi, blk in enumerate(blocks_data):
             self.cache[bi] = {}
@@ -15,6 +15,8 @@ class ShapeCacher:
                 layers = utils._resolve_layers(orient["layers"])
                 polys = []
                 all_verts = []
+                layer_bboxes = []
+                is_rect_list = []
                 # Find reference point from first vertex of first layer
                 ref_x, ref_y = 0.0, 0.0
                 if layers and layers[0]:
@@ -23,22 +25,41 @@ class ShapeCacher:
                 for l in layers:
                     if not l:
                         polys.append(None)
+                        layer_bboxes.append(None)
+                        is_rect_list.append(False)
                         continue
                     # Translate to put reference point at (0,0)
                     shifted_l = utils._translate_verts(l, -ref_x, -ref_y)
                     poly = utils._poly_from_verts_cached(tuple(tuple(v) for v in shifted_l))
                     polys.append(poly)
                     all_verts.extend(shifted_l)
+                    
+                    xs = [v[0] for v in shifted_l]
+                    ys = [v[1] for v in shifted_l]
+                    l_bbox = (min(xs), min(ys), max(xs), max(ys))
+                    layer_bboxes.append(l_bbox)
+                    
+                    # Axis-aligned rectangle detection
+                    rect = False
+                    if len(shifted_l) in (4, 5):
+                        w = l_bbox[2] - l_bbox[0]
+                        h = l_bbox[3] - l_bbox[1]
+                        if poly is not None and abs(poly.area - (w * h)) < 1e-5:
+                            rect = True
+                    is_rect_list.append(rect)
                 
                 bbox = utils._bounding_box(all_verts) if all_verts else (0.0, 0.0, 1.0, 1.0)
                 self.cache[bi][oi] = {
                     'polygons': polys,
                     'bbox': bbox,
-                    'num_layers': len(polys)
+                    'num_layers': len(polys),
+                    'layer_bboxes': layer_bboxes,
+                    'is_rect': is_rect_list
                 }
 
     def get_shape(self, block_id, orient_idx):
         return self.cache[block_id][orient_idx]
+
 
 class GeometryOracle:
     def __init__(self, bay_width, bay_height, shape_cacher):

@@ -4,8 +4,8 @@ from shapely.geometry import box
 from shapely.strtree import STRtree
 
 class PlacedBlock:
-    __slots__ = ['block_id', 'x', 'y', 'entry_time', 'exit_time', 'min_x', 'max_x', 'min_y', 'max_y', 'polys_translated', 'layer_bboxes', 'w', 'h', 'prepared_polys', 'footprint_box']
-    def __init__(self, block_id, x, y, entry_time, exit_time, bbox, polys_translated):
+    __slots__ = ['block_id', 'x', 'y', 'entry_time', 'exit_time', 'min_x', 'max_x', 'min_y', 'max_y', 'polys_translated', 'layer_bboxes', 'is_rect', 'w', 'h', 'prepared_polys', 'footprint_box']
+    def __init__(self, block_id, x, y, entry_time, exit_time, bbox, polys_translated, layer_bboxes=None, is_rect=None):
         self.block_id = block_id
         self.x = x
         self.y = y
@@ -22,6 +22,7 @@ class PlacedBlock:
         from shapely.prepared import prep
         self.prepared_polys = [prep(p) if p else None for p in polys_translated]
         self.layer_bboxes = [p.bounds if p else None for p in polys_translated]
+        self.is_rect = is_rect if is_rect is not None else [False] * len(polys_translated)
 
 class SequencePacker:
     def __init__(self, prob_info, shape_cacher):
@@ -94,6 +95,7 @@ class SequencePacker:
 
     def _get_conflicts(self, cx, cy, shape, bay_id, r_time):
         from solver_profiler import PROFILER
+        import os
         PROFILER.inc_counter("geom_get_conflicts_calls")
         my_min_x, my_max_x = cx + shape['bbox'][0], cx + shape['bbox'][2]
         my_min_y, my_max_y = cy + shape['bbox'][1], cy + shape['bbox'][3]
@@ -106,6 +108,7 @@ class SequencePacker:
         
         my_polys = [None] * len(shape['polygons'])
         layer_bboxes = shape.get('layer_bboxes', [None] * len(shape['polygons']))
+        is_rect = shape.get('is_rect', [False] * len(shape['polygons']))
         
         for idx in overlapping_indices:
             E = self.bay_placed_blocks[bay_id][idx]
@@ -132,6 +135,13 @@ class SequencePacker:
                         PROFILER.inc_counter("geom_candidates_rejected_aabb")
                         continue
                     
+                    # Rectangle Fast-Path: if both are rectangles, AABB overlap is exact collision
+                    if is_rect[k] and E.is_rect[j]:
+                        PROFILER.inc_counter("geom_exact_polygon_accepts")
+                        if idx not in conflicts: conflicts[idx] = []
+                        conflicts[idx].append((k, j))
+                        continue
+
                     if my_polys[k] is None:
                         my_polys[k] = affinity.translate(pN_untrans, xoff=cx, yoff=cy)
                         
@@ -141,8 +151,36 @@ class SequencePacker:
                         PROFILER.inc_counter("geom_exact_polygon_accepts")
                         if idx not in conflicts: conflicts[idx] = []
                         conflicts[idx].append((k, j))
-                        
+
+        # Optional Parity Assertion Mode
+        if os.environ.get("OGC_GEOMETRY_PARITY") == "1":
+            legacy_conflicts = self._get_conflicts_legacy(cx, cy, shape, bay_id, r_time)
+            assert conflicts == legacy_conflicts, f"PARITY MISMATCH: new={conflicts}, old={legacy_conflicts}"
+
         return conflicts
+
+    def _get_conflicts_legacy(self, cx, cy, shape, bay_id, r_time):
+        my_min_x, my_max_x = cx + shape['bbox'][0], cx + shape['bbox'][2]
+        my_min_y, my_max_y = cy + shape['bbox'][1], cy + shape['bbox'][3]
+        conflicts = {}
+        tree = self.bay_trees[bay_id]
+        if tree is None: return conflicts
+        overlapping_indices = tree.query(box(my_min_x, my_min_y, my_max_x, my_max_y))
+        my_polys = [None] * len(shape['polygons'])
+        for idx in overlapping_indices:
+            E = self.bay_placed_blocks[bay_id][idx]
+            if E.exit_time <= r_time: continue
+            for k, pN_untrans in enumerate(shape['polygons']):
+                if not pN_untrans: continue
+                for j, pE_prep in enumerate(E.prepared_polys):
+                    if not pE_prep: continue
+                    if my_polys[k] is None:
+                        my_polys[k] = affinity.translate(pN_untrans, xoff=cx, yoff=cy)
+                    if pE_prep.intersects(my_polys[k]):
+                        if idx not in conflicts: conflicts[idx] = []
+                        conflicts[idx].append((k, j))
+        return conflicts
+
 
 
     def evaluate_sequence(self, sequence, soft_deadline=None):
@@ -250,8 +288,9 @@ class SequencePacker:
             cx, cy, entry, exit_t = best_placement
             my_polys = [affinity.translate(p, xoff=cx, yoff=cy) if p else None for p in shape['polygons']]
             
-            new_pb = PlacedBlock(block_id, cx, cy, entry, exit_t, blk_bb, my_polys)
+            new_pb = PlacedBlock(block_id, cx, cy, entry, exit_t, blk_bb, my_polys, layer_bboxes=shape.get('layer_bboxes'), is_rect=shape.get('is_rect'))
             self.bay_placed_blocks[bay_id].append(new_pb)
+
             
             # Rebuild STRtree
             boxes = [pb.footprint_box for pb in self.bay_placed_blocks[bay_id]]
