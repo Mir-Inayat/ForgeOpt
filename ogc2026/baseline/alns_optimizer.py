@@ -365,7 +365,6 @@ class ALNSOptimizer:
         return final_seq, d_op, r_op
 
     def local_search_polish(self, seq, local_packer):
-        local_packer.evaluate_sequence(seq)
         best_score, best_assigns = local_packer.evaluate_sequence(seq)
         best_seq = list(seq)
         
@@ -387,7 +386,8 @@ class ALNSOptimizer:
 
     def optimize(self, time_limit=290.0, initial_sequence=None):
         start_time = time.time()
-        soft_deadline = start_time + 115.0 # Very generous soft deadline
+        soft_deadline = start_time + max(5.0, time_limit - 1.5)
+
         cacher = ShapeCacher(self.blocks)
         
         if initial_sequence is not None:
