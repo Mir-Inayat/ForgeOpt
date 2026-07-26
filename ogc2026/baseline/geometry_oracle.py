@@ -103,11 +103,16 @@ class GeometryOracle:
             'bbox': (shape['bbox'][0] + x, shape['bbox'][1] + y, shape['bbox'][2] + x, shape['bbox'][3] + y)
         })
         
+        layer_bboxes = shape.get('layer_bboxes', [None] * len(shape['polygons']))
+        is_rect = shape.get('is_rect', [False] * len(shape['polygons']))
+
         for k, p in enumerate(shape['polygons']):
             if p is not None:
                 trans_p = affinity.translate(p, xoff=x, yoff=y)
                 self.placed_polys.append(trans_p)
-                self.poly_metadata.append((b_idx, k))
+                l_b = layer_bboxes[k]
+                l_b_trans = (l_b[0] + x, l_b[1] + y, l_b[2] + x, l_b[3] + y) if l_b else trans_p.bounds
+                self.poly_metadata.append((b_idx, k, l_b_trans, is_rect[k]))
                 
         # Rebuild STRtree
         if self.placed_polys:
@@ -138,8 +143,9 @@ class GeometryOracle:
         if not self.placed_blocks:
             return conflicts
             
-        new_polys = [affinity.translate(p, xoff=x, yoff=y) if p is not None else None 
-                     for p in shape['polygons']]
+        new_polys = [None] * len(shape['polygons'])
+        layer_bboxes = shape.get('layer_bboxes', [None] * len(shape['polygons']))
+        is_rect = shape.get('is_rect', [False] * len(shape['polygons']))
                      
         new_bbox_poly = ShapelyPolygon([(min_x, min_y), (max_x, min_y), (max_x, max_y), (min_x, max_y)])
         
@@ -147,13 +153,38 @@ class GeometryOracle:
         candidate_indices = self.tree.query(new_bbox_poly)
         
         for idx in candidate_indices:
-            exist_b_idx, j = self.poly_metadata[idx]
+            exist_b_idx, j, e_b, exist_is_rect = self.poly_metadata[idx]
             exist_poly = self.placed_polys[idx]
             
-            for k, new_poly in enumerate(new_polys):
-                if new_poly is None: continue
+            for k, pN_untrans in enumerate(shape['polygons']):
+                if pN_untrans is None: continue
                 
+                n_b_u = layer_bboxes[k] if layer_bboxes[k] else pN_untrans.bounds
+                if n_b_u is None: continue
+                n_b_0 = n_b_u[0] + x
+                n_b_1 = n_b_u[1] + y
+                n_b_2 = n_b_u[2] + x
+                n_b_3 = n_b_u[3] + y
+                
+                if n_b_0 >= e_b[2] - 1e-6 or n_b_2 <= e_b[0] + 1e-6:
+                    PROFILER.inc_counter("geom_candidates_rejected_aabb")
+                    continue
+                if n_b_1 >= e_b[3] - 1e-6 or n_b_3 <= e_b[1] + 1e-6:
+                    PROFILER.inc_counter("geom_candidates_rejected_aabb")
+                    continue
+                
+                # Rectangle Fast-Path
+                if is_rect[k] and exist_is_rect:
+                    PROFILER.inc_counter("geom_exact_polygon_accepts")
+                    if exist_b_idx not in conflicts:
+                        conflicts[exist_b_idx] = []
+                    conflicts[exist_b_idx].append((k, j))
+                    continue
+
                 try:
+                    if new_polys[k] is None:
+                        new_polys[k] = affinity.translate(pN_untrans, xoff=x, yoff=y)
+                    new_poly = new_polys[k]
                     # Precise Shapely intersection
                     PROFILER.inc_counter("geom_exact_polygon_checks")
                     if new_poly.intersects(exist_poly):
@@ -167,6 +198,7 @@ class GeometryOracle:
                     pass
                     
         return conflicts
+
 
 
     def find_earliest_slot(self, block_id, x, y, orient_idx, r_time, proc):

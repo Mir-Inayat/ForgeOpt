@@ -176,10 +176,14 @@ class SequencePacker:
                     if not pE_prep: continue
                     if my_polys[k] is None:
                         my_polys[k] = affinity.translate(pN_untrans, xoff=cx, yoff=cy)
-                    if pE_prep.intersects(my_polys[k]):
-                        if idx not in conflicts: conflicts[idx] = []
-                        conflicts[idx].append((k, j))
+                    pN = my_polys[k]
+                    if pE_prep.intersects(pN):
+                        inter = pN.intersection(E.polys_translated[j])
+                        if not inter.is_empty and inter.area > 0:
+                            if idx not in conflicts: conflicts[idx] = []
+                            conflicts[idx].append((k, j))
         return conflicts
+
 
 
 
