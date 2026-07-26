@@ -1,0 +1,11 @@
+{
+  "instance": "prob_18",
+  "input_path": "train/prob_18.json",
+  "timelimit": 60.0,
+  "seed": 42,
+  "feasible": true,
+  "stage": 5,
+  "objective": 18094144.0,
+  "elapsed_seconds": 59.0099,
+  "traceback": null
+}

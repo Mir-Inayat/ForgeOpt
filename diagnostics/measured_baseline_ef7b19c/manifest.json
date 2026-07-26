@@ -1,0 +1,33 @@
+{
+  "source_commit_sha": "9acb19e6ce44149e0d93f01286ac403de56cdfbf",
+  "python_version": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "harness_sha256_lf": "176e1a74f99f0e10b59050bd655ffa06bb1c044923003548f3239b3f19826ffc",
+  "utils_sha256_lf": "d45aaeafdce8bf80d59d097f655c43313a4951bed43b6628e3b1cf62d4876a94",
+  "solver_files_sha256_lf": {
+    "ogc2026/baseline/alns_optimizer.py": "895c4f1d2c5da529ca049731c90bff296a96dbd055b0f67b523f1c673e152a42",
+    "ogc2026/baseline/myalgorithm.py": "8c775c50fc9fbc5f05e977acc5712a727230635cf5a28ee072cb29281b3f8aee",
+    "ogc2026/baseline/hybrid_engine.py": "9836f36343c5abf83115d1f4fe41e99180d3d15dc51f5a3e8a9b50d76c396a5a",
+    "ogc2026/baseline/geometry_oracle.py": "e8adf55be5ca8d408aed8de4ced5b0022d3ee2f2009bd7cc9bc13363fd48ca01",
+    "ogc2026/baseline/sequence_packer.py": "457d569985697ade525a632b11b676fbf6560064812fb677162f9711ce10150b"
+  },
+  "solver_files_sha256_raw": {
+    "ogc2026/baseline/alns_optimizer.py": "95cd47900174a915c2aa33bb08cec301f3534a0043dec6064ea2c940311937ee",
+    "ogc2026/baseline/myalgorithm.py": "81b89eb69dad6891d94335a8548f2a9be09b656e96b208c9550e3599340704ff",
+    "ogc2026/baseline/hybrid_engine.py": "2da60ef447c33a896515c26781825400821130f18d1496bdbe203cf11cea7703",
+    "ogc2026/baseline/geometry_oracle.py": "4548c7ba85ff15d0e4564f75c79ce65aaf78d03105574eb258769f7fc1bef88b",
+    "ogc2026/baseline/sequence_packer.py": "b5e34ea81e3ac137ae9915086ee9c9898de14f4c8343c9ed11daa13e7bdf3306"
+  },
+  "input_files_sha256": {
+    "prob_1": "3f15826f3187800350ed54ddf14288014424964f0dd84adfeb8270499f69eb8a",
+    "prob_17": "ae3ba1e3f4acbb683dbfa2c64a2a1cdc39268e5c712049e5db51427846b02650",
+    "prob_18": "0e8923cd326502ca9b0f673cdba87ca97fe9f821d2dcc7b34b926876c85212bb"
+  },
+  "instances": [
+    "prob_1",
+    "prob_17",
+    "prob_18"
+  ],
+  "timelimit": 60.0,
+  "seed": 42
+}
