@@ -1,0 +1,488 @@
+You are right: the Z1.29 audit is necessary but it is only the foundation, not the full P4–P6 improvement program. Antigravity has found promising historical candidate mechanisms—V26 islands, tiered dispatch, and a different macro budget—but those must be treated as separate hypotheses, not merged wholesale into the current record-setting code.
+
+The key strategic correction is: first recover and test lost architecture through controlled ablations; then run the deeper P4/P5/P6 track-specific ALNS experiments. ALNS performance depends strongly on the operator portfolio, operator-selection policy, acceptance policy, and their parameterization, so a large combined merge would make it impossible to attribute gains or diagnose regressions.
+
+Antigravity’s findings
+What is valuable
+These are legitimate high-priority discoveries:
+
+You now have the exact V25 and V26 submission artifacts, so historical best scores are no longer just report numbers—they are candidates for reproducible source-level comparison.
+
+The 40-instance catalog is a major upgrade over relying on prob_1, prob_17, and prob_18.
+
+The current July 26 source is byte-identical to the submitted ZIP, so it is a valid baseline of record.
+
+Current code apparently removed tier-specific optimizer configuration that existed in V25/V26. That is exactly the sort of narrowly testable regression that may explain P2–P4 performance loss.
+
+Current Tier-C routing apparently gives macro construction/hybrid only 4 seconds, while earlier versions used a substantially different budget policy. That is a strong P5 hypothesis, not yet a conclusion.
+
+What must not be assumed
+Do not accept these claims yet:
+
+Claim	Correct verdict
+“Island model is almost certainly why P2 was better in V26”	Unproven. It could help, but V26 also differs in dispatch, initialization, budgets, operator behavior, and many other files.
+“Four workers gives 4x search diversity”	Potentially useful, but not 4x effective quality. Four processes share four cores, incur spawn/memory/serialization overhead, and each gets less CPU time than a full-core sequential search would.
+“The 4-second Tier-C hybrid cap is definitely wrong”	Unproven. It may deliberately reserve almost all time for macro ALNS; a longer hybrid can improve the start but may reduce total search.
+“Merge V26 island model + dispatch + macro timing into current”	Do not do this. That is a multi-variable rollback/merge with no causal evidence and real risk to P1/P6.
+“P5 construction bottleneck is confirmed”	Not yet. Wait for phase timing, improvement curves, initial-incumbent quality, and ALNS iteration data.
+The fact that V26 was better on P2/P4 but substantially worse on P6 is the strongest reason not to transplant its whole architecture. A good next submission must preserve the July 26 P1/P6 wins while selectively recovering only mechanisms that demonstrably help the middle or macro regimes.
+
+Correct priority
+Your deeper plan is still the right destination, but it should come after a short “historical-architecture recovery” stage:
+
+Finish Z1.29 Phase D/E and validate the 40-instance cluster map.
+
+Ablate historical mechanisms one at a time:
+
+tiered dispatch first;
+
+then direct Tier-B island model;
+
+then Tier-C macro/hybrid budget allocation.
+
+Keep only proven mechanisms, separately per route.
+
+Then start the substantive, track-specific algorithm work:
+
+P4: tardiness-focused destroy/repair and acceptance;
+
+P5: macro construction, macro granularity, and multi-start;
+
+P6: crane/congestion-aware destroy, larger escape moves, and adaptive long-run operator control.
+
+Important route split
+Do not use one “P4–P6” patch. Use three independent routes.
+
+Route	Likely instances	First experiment	Later deep experiment
+Direct Tier B	151–250 blocks; P3/P4 proxies	Restore V25/V26 tiered dispatch only	Tardiness-cluster destroy plus regret repair
+Macro Tier C, moderate density	prob_17, likely P5 proxy	Macro/hybrid/ALNS time-split sweep	Construction cap, macro granularity, 2–3 restarts
+Macro Tier C, high density	prob_18/prob_19, likely P6 proxies	Preserve current geometry and compare macro budget only	Crane-aware cluster destroy and long-run reheating
+Exact response to Antigravity
+Send this now. It lets the current 13-run audit finish, prevents a dangerous all-at-once merge, and sets the real next sequence.
+
+text
+DIRECTIVE Z1.29-ARCHITECTURE-RECOVERY-GATE
+MODE: EVIDENCE FIRST. NO WHOLESALE V25/V26 MERGE.
+
+Continue the currently running Phase D timing audit to completion.
+Do not interrupt it, do not modify current solver logic, and do not build or submit
+a new ZIP while it runs.
+
+Your discovery of V25/V26 artifacts is valuable, but these are historical
+hypothesis sources, not permission to merge old architectures into the current
+submission.
+
+CRITICAL GUARDRAILS:
+1. Do NOT merge the V26 Island Model, tiered dispatch, and macro timing changes
+   together.
+2. Do NOT change P1/P6 routing or geometry code in any experiment intended for
+   P2/P4/P5 recovery.
+3. Do NOT assume that 4 processes yield 4x useful search. Measure end-to-end
+   wall-clock, CPU contention effects, solution quality, feasibility, memory,
+   process-spawn cost, and reproducibility.
+4. Do NOT assume that a 4-second Tier-C hybrid cap is defective. It is a
+   testable allocation policy; compare it against alternatives.
+5. Do NOT use historical portal scores as acceptance gates unless the historical
+   ZIP reproduces under the current controlled harness.
+6. utils.py is immutable. Every candidate must pass utils.check_feasibility.
+7. No portal submission until one isolated candidate passes the full suite.
+
+============================================================
+PHASE D COMPLETION — REQUIRED BEFORE ANY CODE EXPERIMENT
+============================================================
+
+Complete the running timing audit and report raw JSON for every run.
+
+For each instance/time-limit run, report:
+- input file;
+- source SHA;
+- passed time limit;
+- route: direct / macro;
+- hybrid assigned budget and actual duration;
+- macro-fusion duration;
+- initial feasible-incumbent time and objective;
+- ALNS assigned time and actual duration;
+- ALNS iterations;
+- accepted moves;
+- improving moves;
+- global-best timestamps and values;
+- last-improvement timestamp;
+- final feasible objective;
+- Z1/Z2/Z3 if exposed;
+- geometry time, AABB rejects, exact/Shapely checks where available;
+- skip reason if ALNS did not run;
+- total wall-clock duration.
+
+Then classify the 40 available training instances into:
+A. direct-small;
+B. direct-medium;
+C. direct-large / P4-proxy;
+D. macro-moderate / P5-proxy;
+E. macro-dense / P6-proxy.
+
+Use measured features, not only file numbers:
+block count, temporal overlap, shape density, non-rectangle fraction,
+orientation/layer statistics, due-date slack, bay pressure, and crane density.
+
+============================================================
+PHASE E — HISTORICAL REPRODUCTION CHECK
+============================================================
+
+Before implementing any feature recovery, create a read-only historical runner.
+
+For V25 ZIP, V26 ZIP, and current submitted ZIP:
+- use isolated temporary directories;
+- verify import provenance;
+- execute each in a fresh process;
+- use the same currently available input files;
+- call each artifact's native entry point;
+- preserve each artifact's own dependencies and source layout;
+- run representative cases at 60 seconds first:
+  prob_2, prob_3, prob_4, prob_17, prob_18, prob_19 if present;
+- collect feasibility, stage, objective, elapsed time, stdout/stderr, traceback.
+
+This phase does NOT decide which artifact is globally best.
+It establishes whether the claimed historical advantages can be reproduced
+locally enough to justify individual ablations.
+
+Report:
+artifact | instance | feasible | stage | objective | elapsed | route |
+iterations if logged | reproducibility status
+
+If an old artifact cannot execute faithfully, label it HISTORICAL_ONLY.
+Do not patch it to make it look favorable.
+
+============================================================
+PHASE F — EXPERIMENT ORDER
+============================================================
+
+After Phases D/E, execute ONE branch at a time, in this exact order.
+No later phase may start before a retain/reject decision for the prior phase.
+
+F1. Tiered Dispatch Recovery — DIRECT ROUTE ONLY
+Branch:
+  experiment/z1_30-tiered-dispatch
+
+Scope:
+- Change only direct-route ALNS constructor/config selection.
+- Preserve current monotonic deadline, geometry optimizations, and all macro code.
+- Recreate V25/V26 tier dispatch as explicit named configurations:
+  * direct-small / <=150;
+  * direct-medium-large / 151–250.
+- Do not change defaults globally.
+- Log selected configuration, destroy operator choices, repair choices, rewards,
+  acceptance statistics, and elapsed operator time.
+
+Test:
+- Run representative direct instances, especially prob_2, prob_3, prob_4,
+  prob_5 and at least two additional 151–250 block cases.
+- Use seeds 42, 43, 44.
+- Use 60s screening; then use the highest locally practical time budget for the
+  P4-proxy set.
+- Confirm no regression on prob_1.
+
+Retain only if:
+- every run feasible;
+- no >3% median regression on prob_1 or direct-medium controls;
+- a material median gain appears on P3/P4 proxies;
+- no deadline violations.
+
+F2. Island Model — DIRECT ROUTE ONLY, CONDITIONAL
+Only run if F1 is retained or explicitly rejected with clean evidence.
+
+Branch:
+  experiment/z1_31-direct-islands
+
+Scope:
+- Implement V26-style independent multi-start ONLY for direct-route instances
+  with 151–250 blocks.
+- Do not run islands for P1 or macro >250 routes initially.
+- Maximum workers = min(4, os.cpu_count()).
+- Use independent seeds and initializations.
+- Divide the available wall-clock deadline explicitly across concurrent workers;
+  every worker must know a common absolute deadline.
+- Reserve measured spawn/collection overhead.
+- Never require inter-process sharing of mutable solver state.
+- Return the best fully feasible incumbent after parent-side validation.
+
+Required measurements:
+- parent wall-clock;
+- each child start/end time;
+- worker objective;
+- worker feasibility;
+- worker CPU/process failures;
+- peak memory if obtainable;
+- number of workers that produced usable incumbents;
+- best-of-k gain over single-process control.
+
+Retain only if direct P3/P4 proxies improve in median objective and no deadline,
+memory, or feasibility failure occurs. Do not infer benefit from worker count alone.
+
+F3. Macro Allocation Sweep — MACRO ROUTE ONLY
+Only after F1/F2 decisions are complete.
+
+Branch:
+  experiment/z1_32-macro-budget-sweep
+
+Scope:
+- Keep current macro fusion, current geometry, and current ALNS operators.
+- Change only allocation between:
+  macro fusion + hybrid initial construction + macro ALNS + unpack/final reserve.
+- Compare explicit policies, each with a global monotonic deadline:
+  A. current short-hybrid policy;
+  B. moderate hybrid cap;
+  C. larger hybrid cap;
+  D. time-adaptive policy based on first-incumbent quality.
+- Do NOT pass near-full time to hybrid without reserving a defined macro-ALNS
+  fraction.
+- Do NOT modify macro target_n in this phase.
+
+Measurements:
+- initial macro incumbent score;
+- time to initial feasible solution;
+- ALNS iteration count;
+- improvement trajectory;
+- final unpacked score;
+- feasibility;
+- finalization reserve actually left.
+
+Test:
+- prob_17, prob_18, prob_19 if present;
+- all seeds 42/43/44;
+- 60s screen plus longer local runs only where practical.
+
+Retain a single policy only if it improves the P5-proxy median without harming
+the P6-proxy median by >3%, or vice versa with a clearly documented route split.
+
+============================================================
+PHASE G — DEEP TRACK-SPECIFIC WORK, NOT YET IMPLEMENTATION
+============================================================
+
+Only after F1–F3, write a proposal for exactly ONE of these substantive next
+experiments, based on measured bottleneck and objective decomposition:
+
+G1. P4 tardiness-cluster destroy:
+- remove a 5–15% spatial-temporal cluster around high-Z1 / low-slack blocks;
+- repair with a deadline-aware regret-k policy;
+- reward by feasible objective improvement per elapsed operator time.
+
+G2. P5 construction/lookahead cap:
+- cap candidate enumeration or lookahead only after proving construction consumes
+  excessive budget;
+- reserve a measured ALNS fraction;
+- test macro target_n values separately, not in the same experiment.
+
+G3. P5 independent macro multi-start:
+- two or three shorter independent macro runs;
+- each run must form a feasible incumbent;
+- select the best final feasible unpacked result;
+- compare against one long run using equal total wall-clock time.
+
+G4. P6 crane-congestion destroy:
+- identify blocks with high crane interference / high local temporal pressure;
+- remove them plus a bounded neighborhood;
+- retain exact checker semantics;
+- compare against random and worst-tardiness destroys.
+
+G5. P6 adaptive operator restart:
+- detect a measured stall based on time since last global best;
+- temporarily reintroduce underused operators or vary destroy size;
+- no arbitrary periodic reset without telemetry.
+
+Do not implement G1–G5 yet. Recommend one only.
+
+FINAL REPORT:
+A. Phase D timing and instance-cluster results
+B. V25/V26/current historical reproduction table
+C. F1/F2/F3 decision gates and branch plan
+D. Explicit risks of islands and macro-budget changes
+E. Exactly one recommended deep P4/P5/P6 experiment
+How the “big ideas” fit
+Your listed P4/P5/P6 ideas are not discarded. They are the next tier of work after architecture recovery:
+
+P4: First restore/test tiered dispatch; then add a tardiness-cluster destroy and due-date-aware regret repair. A “worst tardiness” remove operator is useful only if current traces show that 
+Z
+1
+Z 
+1
+​
+  dominates and the existing repair can exploit the hole it creates.
+
+P5: First determine whether 4-second hybrid or construction candidate enumeration is the actual bottleneck; then test macro budget, construction cap, macro granularity, and multi-start separately.
+
+P6: Preserve the current record geometry pipeline as the control; only add crane-aware removal, mixed removal sizes, or adaptive restarts if logs show search—not geometry—now dominates the remaining time.
+
+Avoid permitting infeasible intermediate states for now. It is a high-risk architectural change for a layered geometry-plus-crane constraint system, and it would make feasibility restoration substantially harder. The safer near-term route is to keep every ALNS candidate feasible and make the destroy selection, repair ordering, and time allocation more intelligent.
+
+Prepared using GPT-5.6 Terra Thinking
+
+You absolutely can get real, research-backed benefit from 4 cores—but not by expecting a naïve “4 workers = 4× better solutions.” The strongest evidence across ALNS literature points to coarse-grained parallel multi-start / island models with differentiated configurations, plus occasional cross-checking of best incumbents. That’s the pattern you should lean into for OGC 2026.
+
+What 4 cores can realistically buy you
+Parallel ALNS papers and theses report gains on routing/scheduling problems roughly in this band: 2–3× more effective search (iterations or neighbourhoods explored) and noticeably better solution quality, compared with a single-core baseline under the same wall-clock limit, when done carefully. They do not see 4× improvement, because:
+
+Each core gets a fraction of the global time budget, and there is overhead for process management and result aggregation.
+
+Many neighbourhood moves are “wasted”—several workers may explore similar regions or stall in different local minima.
+
+The adaptive layer (bandits, SA, RL) needs enough time per worker to learn; with too many shallow workers, each learns poorly.
+
+So the goal is “more diverse, deeper searches across different configurations,” not a literal 4× speed or score jump.
+
+A research-backed 4-core design for your solver
+The best pattern for your situation (heavy geometry, strict timelimits, 4-core server) is:
+
+1. Independent multi-start / island ALNS
+For medium–large instances (P3–P6-like proxies), run K independent workers in parallel (K ≤ 4), each as a separate process:
+
+All workers share the same problem, same absolute deadline (via time.monotonic()), and utils-based feasibility check, but differ in:
+
+Random seed;
+
+Initial solution (hybrid vs EDD vs other heuristics);
+
+Destroy/repair operator portfolio or parameter bias.
+
+This is very similar to the “parallel ALNS” and “island ALNS” designs in the literature, which show that such coarse-grained parallel multi-start is robust and often outperforms more intricate fine-grained parallelization.
+
+Key details:
+
+Compute a single shared hard_deadline per instance; pass that to every worker so they all stop in time.
+
+Reserve a small overhead window (e.g. 3–5 seconds) for result collection and final utils.check_feasibility, so the parent process returns before server timeout.
+
+Let each worker run a full ALNS loop with its own adaptive operator weights; do not try to synchronise weights mid-run (that tends to add overhead without clear benefits).
+
+2. Different “personalities” per worker
+Research on ALNS operator selection shows that diversity of operator portfolios and acceptance criteria can materially improve robustness and solution quality, especially on heterogeneous instances. You can exploit this as follows:
+
+Worker A (tardiness-focused):
+
+Destroy: worst tardiness cluster, small–medium q.
+
+Repair: regret‑k biased toward due-date and slack.
+
+Acceptance: mildly exploratory early, cooling over elapsed time.
+
+Worker B (crane/geometry-focused):
+
+Destroy: crane-congestion cluster, large q occasionally.
+
+Repair: spatial placement tuned to reduce crane interference.
+
+Acceptance: more conservative, focusing on feasibility and geometry cleanliness.
+
+Worker C (macro-intensive):
+
+Uses macro fusion and hybrid heavily; focuses on a high-quality starting sequence.
+
+ALNS emphasises preserving “good macro chunks” while tweaking schedules.
+
+Worker D (high-exploration generalist):
+
+More random destroy, mixed q, more tolerant acceptance early.
+
+Parallel ALNS frameworks that differentiate operator sets and parameters per “island” tend to outperform both single-configuration multi-start and monolithic ALNS, because different islands specialize in different regions of the solution space.
+
+3. Parent-side aggregation
+The parent process should:
+
+Launch workers with their configs and shared deadline.
+
+Wait for each to either:
+
+return a candidate solution, or
+
+signal timeout/failure.
+
+Filter candidates through utils.check_feasibility and discard infeasible ones.
+
+Select the best feasible objective across all workers and return it.
+
+This matches what parallel ALNS implementations do: they let each worker be self-contained, then simply select the best final incumbent.
+
+4. Where to use 4 cores (and where not)
+You don’t have to use 4 workers on every instance:
+
+On short time limits (e.g. 60s) and small N (P1-like), a single strong ALNS might outperform multiple shallow workers (spawn overhead + less time per worker).
+
+On large time limits and bigger N (P4–P6 proxies), 2–4 workers can be worthwhile, especially if each has enough time to run dozens–hundreds of iterations.
+
+This is consistent with experimental findings: parallel ALNS pays off most on larger, more complex instances with sufficient time budget; on small instances with tight limits, overhead can wipe out the benefits.
+
+Why this beats “just islands” and geometry parallelization
+Naïve islands (same config, different seeds) give some diversity, but ALNS studies show that operator and acceptance configuration matter as much as seed diversity, especially when time is limited.
+
+Fine-grained parallelizing geometry checks (e.g., per-candidate multiprocessing) is usually less effective in Python: IPC and serialization overhead, plus GIL-related issues if you’re not in pure C, can eat gains. In your solver, you’ve already achieved a big geometry speedup with AABB and fast Shapely predicates; the remaining big lever is how you spend that saved time in ALNS, not more parallel geometry.
+
+Given your constraints and what the literature shows, the absolute best general pattern you can realistically target is:
+
+A carefully designed, multi-start island ALNS across 2–4 workers, each with differentiated destroy/repair and acceptance behavior, all respecting a shared monotonic deadline and feeding into a simple best-feasible aggregator.
+
+That’s backed by multiple ALNS studies and theses as the most robust way to exploit multiple cores without drowning in synchronization or overhead.
+
+If you want, I can help you turn this into a concrete branch plan (e.g., experiment/z1_31-direct-islands) with specific worker configs and logging, tailored to your current July 26 solver.
+
+Prepared by Deep Research
+
+A carefully designed, multi-start island ALNS across 2–4 workers, each with differentiated destroy/repair and acceptance behavior, all respecting a shared monotonic deadline and feeding into a simple best-feasible aggregator.
+so the research backed 4 core design u gave above satisfies this right?
+Completed 2 steps
+Yes—the design I gave satisfies that definition, provided you implement the four non-negotiable pieces: independent workers, deliberately different search configurations, one shared absolute deadline, and parent-side best-feasible selection. It is a valid coarse-grained parallel/island ALNS design, not merely “run the same solver four times.”
+
+The exact mapping
+Design requirement	Your proposed implementation
+2–4 workers	ProcessPoolExecutor(max_workers=min(4, os.cpu_count() or 1))
+Independent islands	Each process builds its own optimizer, RNG, incumbent, bandit statistics, caches, and ALNS loop
+Different search behaviour	Different seed, initial sequence, destroy-size distribution, operator bias, and acceptance schedule
+Shared deadline	Parent calculates hard_deadline = monotonic() + timelimit - reserve; sends that same absolute deadline to all workers
+No dangerous synchronization	Workers do not exchange mutable operator weights or partial schedules mid-run
+Best incumbent aggregation	Parent validates each returned candidate using utils.check_feasibility, then returns the lowest-objective feasible one
+Safe failure handling	A worker error/timeout is logged and discarded; one valid worker solution is sufficient to return safely
+ALNS is inherently a destroy–repair loop with adaptive operator selection and acceptance; separate operator portfolios and acceptance policies are legitimate ways to create distinct search trajectories rather than redundant random copies.
+
+The one refinement
+For your solver, do not initially make all four workers radically different. That is over-exploration and makes debugging impossible.
+
+Start with a controlled portfolio:
+
+Island 0 — Control: current best single-thread policy, seed 42, hybrid initial incumbent.
+
+Island 1 — Seed diversity: same policy, seed 137, hybrid initial incumbent.
+
+Island 2 — Construction diversity: seed 256, EDD/greedy initial sequence.
+
+Island 3 — Search diversity: seed 999, hybrid/EDD start depending on route, wider destroy-size mix and slightly more exploratory acceptance.
+
+This isolates whether gains arise from seed, starting solution, or altered search behaviour. Then, after measurement, add P4 tardiness or P6 crane-congestion specialists. Research supports treating destroy and repair selection and acceptance as explicit components of the search, not immutable global constants.
+
+Important condition
+It satisfies the research-backed architecture only if it uses the full shared wall-clock window. Do not divide a 600s server budget into four sequential 150s runs; that is multi-start, but it does not exploit four cores.
+
+Instead, run all workers concurrently until the same deadline:
+
+text
+Parent: deadline = now + 600s - finalization reserve
+
+Core 1: Island 0 searches until deadline
+Core 2: Island 1 searches until deadline
+Core 3: Island 2 searches until deadline
+Core 4: Island 3 searches until deadline
+
+Parent: collect candidates -> validate -> return best feasible
+That means each island gets roughly the full wall-clock search window, although CPU contention, memory pressure, and process overhead determine how much actual computation it receives.
+
+Recommended deployment order
+First: enable islands only for direct Tier B / P3–P4 proxies (151–250 blocks, long budgets).
+
+Second: measure 1 vs 2 vs 4 workers under identical wall-clock time.
+
+Third: if it wins reliably, create a separate macro-island design for P5/P6; do not assume the direct route’s configuration transfers to macro fusion.
+
+Never initially use it for P1: 60 seconds and ~100 blocks are more likely to reward one deep, low-overhead search.
+
+The proper acceptance test is not “four workers ran,” but best-of-
+k
+k feasible objective versus a one-worker control under identical total wall-clock time, including timeout and memory reliability.
+
+Prepared using GPT-5.6 Terra Thinking

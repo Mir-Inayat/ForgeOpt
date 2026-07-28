@@ -70,7 +70,7 @@ def _solution_to_sequence(operations_dict):
     entries.sort(key=lambda x: x[0])
     return [(e[1], e[2], e[3]) for e in entries]
 
-def algorithm(prob_info, timelimit=30):
+def algorithm(prob_info, timelimit=60):
     import random
     import numpy as np
     import time
@@ -221,7 +221,23 @@ def _alns_pipeline(prob_info, start, search_deadline, original_timelimit):
     # 4. Optimize with ALNS
     print(f"[ALNS_WRAPPER] ALNS Optimization Phase for {n_blocks} blocks (limit: {remaining:.1f}s)")
     from alns_optimizer import ALNSOptimizer
-    optimizer = ALNSOptimizer(prob_info)
+    
+    if n_blocks <= 150:
+        dispatch_tier = "LEGACY_TIER_A_CURRENT"
+        alns_config = {}
+    elif n_blocks <= 250:
+        dispatch_tier = "BANDIT_DESTROY_ONLY_TIER_B"
+        alns_config = {
+            "use_legacy_selection": False,
+            "use_legacy_repair_override": True,
+        }
+    else:
+        dispatch_tier = "MACRO_TIER_C_CURRENT"
+        alns_config = {}
+
+    print(f"[V22a DISPATCH] n_blocks={n_blocks} timelimit={original_timelimit} tier={dispatch_tier} alns_config={alns_config}", flush=True)
+    optimizer = ALNSOptimizer(prob_info, **alns_config)
+    
     PROFILER.start_timer("alns_optimize")
     if remaining > 0:
         best_score, best_assigns = optimizer.optimize(time_limit=remaining, initial_sequence=initial_seq)

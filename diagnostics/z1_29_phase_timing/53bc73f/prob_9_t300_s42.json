@@ -1,0 +1,15 @@
+{
+  "status": "OK",
+  "instance": "prob_9.json",
+  "n_blocks": 200,
+  "seed": 42,
+  "passed_timelimit": 300,
+  "wall_elapsed": 291.0748705000151,
+  "feasible": true,
+  "stage": 5,
+  "objective": 255888.0,
+  "obj1": 1.0,
+  "obj2": 841,
+  "obj3": 1589.0,
+  "profiler": {}
+}

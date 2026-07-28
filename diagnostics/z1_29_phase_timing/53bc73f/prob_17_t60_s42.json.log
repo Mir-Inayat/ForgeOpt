@@ -1,0 +1,14 @@
+[MACRO FUSION] Fusing Behemoth instance: 300 blocks
+[MACRO FUSION] Fusion complete: 150 macro-blocks (1.6s)
+[MACRO FUSION] Running Hybrid Engine on macro instance (limit: 4.0s)
+[V22a ALNS INIT] n_blocks=150 use_legacy_selection=False use_legacy_repair_override=True
+BANDIT_DESTROY_Q: [4.286875, 4.286875, 4.300412499999999, 4.286875]
+BANDIT_DESTROY_N: [0.6580616050238672, 0.6521765291558058, 0.6465857070811473, 0.6642564217270899]
+BANDIT_REPAIR_Q: [3.8689046874999997, 3.5027128588281236]
+BANDIT_REPAIR_N: [0.7247200199154735, 0.815640067747163]
+TOTAL_ITERS: 12
+[MACRO FUSION] Unpacking Macro Solution...
+[CHECKPOINT A] Macro Score: 5762756.0 (Z1=509.0, Z2=2092, Z3=6155.0)
+[CHECKPOINT B] Unpacked Score: 5762756.0 (Z1=509.0, Z2=2092, Z3=6155.0)
+ASSERT PASSED: Z3_A == Z3_B AND Z1_A == Z1_B
+__RESULT__{"status": "OK", "instance": "prob_17.json", "n_blocks": 300, "seed": 42, "passed_timelimit": 60, "wall_elapsed": 53.117951399995945, "feasible": true, "stage": 5, "objective": 5762756.0, "obj1": 509.0, "obj2": 2092, "obj3": 6155.0, "profiler": {}}

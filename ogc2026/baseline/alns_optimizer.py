@@ -407,6 +407,7 @@ class ALNSOptimizer:
         
         best_seq = list(current_seq)
         best_score = current_score
+        initial_score = current_score
         best_assigns = current_assigns
         
         T0 = 500000.0
@@ -442,6 +443,11 @@ class ALNSOptimizer:
             
             self.destroy_uses[d_op] += 1
             self.repair_uses[r_op] += 1
+            op_key = f"d{d_op}_r{r_op}"
+            if not hasattr(self, 'op_times'): self.op_times = {}
+            if not hasattr(self, 'op_counts'): self.op_counts = {}
+            self.op_times[op_key] = self.op_times.get(op_key, 0.0) + last_iter_time
+            self.op_counts[op_key] = self.op_counts.get(op_key, 0) + 1
             
             if new_score < float('inf'):
                 delta = new_score - current_score
@@ -542,8 +548,24 @@ class ALNSOptimizer:
             print(f"BANDIT_DESTROY_N: {self.destroy_bandit.n}")
             print(f"BANDIT_REPAIR_Q: {self.repair_bandit.Q}")
             print(f"BANDIT_REPAIR_N: {self.repair_bandit.n}")
+        else:
+            print(f"LEGACY_DESTROY_USES: {self.destroy_uses}")
+            print(f"LEGACY_REPAIR_USES: {self.repair_uses}")
             
+        from solver_profiler import PROFILER
+        acc = PROFILER.counters.get("alns_accepted_moves", 0)
+        imp = PROFILER.counters.get("alns_improving_moves", 0)
+        
+        print(f"INITIAL_OBJ: {initial_score:.2f}")
+        print(f"FINAL_OBJ: {best_score:.2f}")
         print(f"TOTAL_ITERS: {iters}")
+        print(f"ACCEPTED: {acc} IMPROVING: {imp}")
+        
+        if hasattr(self, 'op_times'):
+            for k, total_t in self.op_times.items():
+                c = self.op_counts.get(k, 1)
+                print(f"OP_TIME {k}: total={total_t:.2f}s count={c} avg={total_t/c:.3f}s")
+                
         return best_score, best_assigns
 
 if __name__ == '__main__':

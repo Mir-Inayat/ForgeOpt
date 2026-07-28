@@ -1,0 +1,10 @@
+[ALNS_WRAPPER] Hybrid phase for 150 blocks (limit: 15.0s)
+[ALNS_WRAPPER] ALNS Optimization Phase for 150 blocks (limit: 42.7s)
+[V22a ALNS INIT] n_blocks=150 use_legacy_selection=False use_legacy_repair_override=True
+BANDIT_DESTROY_Q: [4.742011916979385, 4.765, 4.75, 4.52675]
+BANDIT_DESTROY_N: [0.8396394937890624, 0.7001750258203124, 0.7021094781640623, 0.7483372960937498]
+BANDIT_REPAIR_Q: [4.323072800817915, 4.52675]
+BANDIT_REPAIR_N: [0.9263940883203126, 0.7370263429687499]
+TOTAL_ITERS: 8
+[ALNS_WRAPPER] ALNS completed successfully and is FEASIBLE.
+__RESULT__{"status": "OK", "instance": "prob_5.json", "n_blocks": 150, "seed": 42, "passed_timelimit": 60, "wall_elapsed": 53.23696910002036, "feasible": true, "stage": 5, "objective": 143675.0, "obj1": 5.0, "obj2": 2025, "obj3": 330.0, "profiler": {}}

@@ -1,0 +1,26 @@
+{
+  "branch": "experiment/z1_28-confirmation",
+  "commit": "53bc73f",
+  "instance": "prob_1",
+  "seed": 44,
+  "passed_limit": 60.0,
+  "elapsed_seconds": -1,
+  "feasible": false,
+  "stage": -1,
+  "objective": -1,
+  "stdout": "[ALNS_WRAPPER] Hybrid phase for 100 blocks (limit: 15.0s)\n[ALNS_WRAPPER] ALNS Optimization Phase for 100 blocks (limit: 50.9s)\n[V22a ALNS INIT] n_blocks=100 use_legacy_selection=False use_legacy_repair_override=True\nBANDIT_DESTROY_Q: [4.953984477140887, 5.0, 5.0, 4.75]\nBANDIT_DESTROY_N: [0.95, 0.7350918906249998, 0.7350918906249998, 0.7850918906249998]\nBANDIT_REPAIR_Q: [4.085391874999999, 5.745088938836709]\nBANDIT_REPAIR_N: [0.918442203125, 0.8166496874999999]\nTOTAL_ITERS: 6\n[ALNS_WRAPPER] ALNS completed successfully and is FEASIBLE.\n{\"status\": \"ERROR\", \"error\": \"too many values to unpack (expected 3, got 7)\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 25, in <module>\\n    feasible, stage, cost = utils.check_feasibility(prob, sol)\\n    ^^^^^^^^^^^^^^^^^^^^^\\nValueError: too many values to unpack (expected 3, got 7)\\n\"}\n",
+  "stderr": "",
+  "exception": "too many values to unpack (expected 3, got 7)",
+  "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 25, in <module>\n    feasible, stage, cost = utils.check_feasibility(prob, sol)\n    ^^^^^^^^^^^^^^^^^^^^^\nValueError: too many values to unpack (expected 3, got 7)\n",
+  "solver_file_hashes": {
+    "myalgorithm.py": "8ef4a2e133c99ddd00f04b0d793f994684e3c086a3a27630d3d370152cf5a003",
+    "alns_optimizer.py": "b2d6cbf9dc139566205516832b9d1d03bad07e31ceec9bf2d8cf8d93c2af6778",
+    "geometry_oracle.py": "8d7f1c5bbe1c50e6057ba08bb3585e8c07307c0e57837bf84c076f87de242bce",
+    "sequence_packer.py": "733d759f1ee4250df922f222083628d4732353acada24b12ae34fec06ad0c6b0",
+    "hybrid_engine.py": "e33bd7e3d76646e7cf7c68f6d212dfc8f08dda97c5f0a300f693b30ea4237b50",
+    "micro_sa.py": "ae773343ed9defaaa5ca151c7c242eea27f9d3c81c42f82fd043061ed4898212",
+    "utils.py": "d45aaeafdce8bf80d59d097f655c43313a4951bed43b6628e3b1cf62d4876a94"
+  },
+  "input_hash": "cfc8ef491797c29c7e93e676f7bdb302770808e5bb90024551d4513ab1b1626b",
+  "harness_hash": "df2e0a2d599d523daf4749efdbb9f4947238a3ad29d182316c4b17437048af9b"
+}

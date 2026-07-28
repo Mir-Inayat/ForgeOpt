@@ -1,0 +1,26 @@
+{
+  "branch": "experiment/z1_28-confirmation",
+  "commit": "53bc73f",
+  "instance": "prob_17",
+  "seed": 42,
+  "passed_limit": 60.0,
+  "elapsed_seconds": -1,
+  "feasible": false,
+  "stage": -1,
+  "objective": -1,
+  "stdout": "[MACRO FUSION] Fusing Behemoth instance: 300 blocks\n[MACRO FUSION] Fusion complete: 150 macro-blocks (0.7s)\n[MACRO FUSION] Running Hybrid Engine on macro instance (limit: 4.0s)\n[V22a ALNS INIT] n_blocks=150 use_legacy_selection=False use_legacy_repair_override=True\nBANDIT_DESTROY_Q: [4.246533450503333, 3.8817653125, 4.07253125, 3.8689046874999997]\nBANDIT_DESTROY_N: [0.5641274213063918, 0.445964401847213, 0.41180688077821287, 0.4540683690844994]\nBANDIT_REPAIR_Q: [3.454016063347921, 3.2132872230770633]\nBANDIT_REPAIR_N: [0.6444998463863081, 0.6474891779524641]\nTOTAL_ITERS: 24\n[MACRO FUSION] Unpacking Macro Solution...\n[CHECKPOINT A] Macro Score: 4832732.0 (Z1=399.0, Z2=2538, Z3=7169.0)\n[CHECKPOINT B] Unpacked Score: 4832732.0 (Z1=399.0, Z2=2538, Z3=7169.0)\nASSERT PASSED: Z3_A == Z3_B AND Z1_A == Z1_B\n{\"status\": \"ERROR\", \"error\": \"too many values to unpack (expected 3, got 7)\", \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 25, in <module>\\n    feasible, stage, cost = utils.check_feasibility(prob, sol)\\n    ^^^^^^^^^^^^^^^^^^^^^\\nValueError: too many values to unpack (expected 3, got 7)\\n\"}\n",
+  "stderr": "",
+  "exception": "too many values to unpack (expected 3, got 7)",
+  "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 25, in <module>\n    feasible, stage, cost = utils.check_feasibility(prob, sol)\n    ^^^^^^^^^^^^^^^^^^^^^\nValueError: too many values to unpack (expected 3, got 7)\n",
+  "solver_file_hashes": {
+    "myalgorithm.py": "8ef4a2e133c99ddd00f04b0d793f994684e3c086a3a27630d3d370152cf5a003",
+    "alns_optimizer.py": "b2d6cbf9dc139566205516832b9d1d03bad07e31ceec9bf2d8cf8d93c2af6778",
+    "geometry_oracle.py": "8d7f1c5bbe1c50e6057ba08bb3585e8c07307c0e57837bf84c076f87de242bce",
+    "sequence_packer.py": "733d759f1ee4250df922f222083628d4732353acada24b12ae34fec06ad0c6b0",
+    "hybrid_engine.py": "e33bd7e3d76646e7cf7c68f6d212dfc8f08dda97c5f0a300f693b30ea4237b50",
+    "micro_sa.py": "ae773343ed9defaaa5ca151c7c242eea27f9d3c81c42f82fd043061ed4898212",
+    "utils.py": "d45aaeafdce8bf80d59d097f655c43313a4951bed43b6628e3b1cf62d4876a94"
+  },
+  "input_hash": "ad039b418fe1264896e25ac109fb1f526ebfa495567250059267c31cf6570b7a",
+  "harness_hash": "df2e0a2d599d523daf4749efdbb9f4947238a3ad29d182316c4b17437048af9b"
+}
