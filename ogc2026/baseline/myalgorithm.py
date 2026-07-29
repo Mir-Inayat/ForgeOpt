@@ -70,6 +70,74 @@ def _solution_to_sequence(operations_dict):
     entries.sort(key=lambda x: x[0])
     return [(e[1], e[2], e[3]) for e in entries]
 
+def _generate_edd_sequence(prob_info):
+    """Generate a naive EDD (Earliest Due Date) initial sequence."""
+    import math
+    blocks = prob_info["blocks"]
+    bays = prob_info["bays"]
+    n_bays = len(bays)
+    
+    blocks_with_id = [(i, b) for i, b in enumerate(blocks)]
+    blocks_sorted = sorted(blocks_with_id, key=lambda x: x[1]["due_date"])
+    
+    seq = []
+    for bi, b in blocks_sorted:
+        prefs = b.get("bay_preferences", [0] * n_bays)
+        bays_ordered = sorted(range(n_bays), key=lambda x: prefs[x], reverse=True)
+        chosen_bay = bays_ordered[0]
+        chosen_orient = 0
+        for bay_id in bays_ordered:
+            for oi in range(len(b["shape"])):
+                orient = b["shape"][oi]
+                layers = orient["layers"]
+                ref_x, ref_y = layers[0][0]
+                xs = [v[0] - ref_x for l in layers for v in l]
+                ys = [v[1] - ref_y for l in layers for v in l]
+                eff_w = math.ceil(-min(xs)) + max(xs)
+                eff_h = math.ceil(-min(ys)) + max(ys)
+                if eff_w <= bays[bay_id]["width"] + 1e-6 and eff_h <= bays[bay_id]["height"] + 1e-6:
+                    chosen_bay = bay_id
+                    chosen_orient = oi
+                    break
+            else:
+                continue
+            break
+        seq.append((bi, chosen_bay, chosen_orient))
+    return seq
+
+def _alns_island_worker(prob_info, alns_config, absolute_deadline, initial_sequence, seed):
+    """
+    Runs a complete ALNS optimization in an independent OS process.
+    No shared state with other workers. Returns (score, operations_dict, seed, elapsed) or None.
+    """
+    import random
+    import time
+    t0 = time.monotonic()
+    random.seed(seed)
+    
+    # We must compute time_limit dynamically since ALNSOptimizer uses time_limit internally
+    time_limit = max(1.0, absolute_deadline - time.monotonic())
+    
+    from alns_optimizer import ALNSOptimizer
+    
+    try:
+        optimizer = ALNSOptimizer(prob_info, **alns_config)
+        best_score, best_assigns = optimizer.optimize(
+            time_limit=time_limit,
+            initial_sequence=initial_sequence
+        )
+        
+        if best_assigns is not None:
+            ops = _build_operations(best_assigns)
+            elapsed = time.monotonic() - t0
+            return {"score": best_score, "operations": ops, "seed": seed, "elapsed": elapsed}
+    except Exception as e:
+        import traceback
+        tb = traceback.format_exc()
+        print(f"[ISLAND worker seed={seed}] Exception: {e}\n{tb}", flush=True)
+    
+    return None
+
 def algorithm(prob_info, timelimit=60):
     import random
     import numpy as np
@@ -236,14 +304,99 @@ def _alns_pipeline(prob_info, start, search_deadline, original_timelimit):
         alns_config = {}
 
     print(f"[V22a DISPATCH] n_blocks={n_blocks} timelimit={original_timelimit} tier={dispatch_tier} alns_config={alns_config}", flush=True)
-    optimizer = ALNSOptimizer(prob_info, **alns_config)
     
-    PROFILER.start_timer("alns_optimize")
-    if remaining > 0:
-        best_score, best_assigns = optimizer.optimize(time_limit=remaining, initial_sequence=initial_seq)
+    n_workers = int(os.environ.get("WORKER_COUNT", "4"))
+    if n_blocks > 150 and n_blocks <= 250 and n_workers > 1:
+        # F2: Island Model
+        print(f"[ISLAND MODEL] Activating {n_workers} workers for Tier B", flush=True)
+        from concurrent.futures import ProcessPoolExecutor, as_completed
+        import utils
+        
+        # We need an absolute deadline for workers. Parent reserves 2.0s for aggregation and cleanup.
+        parent_finalize_reserve = 2.0
+        absolute_worker_deadline = search_deadline - parent_finalize_reserve
+        
+        # Check if we have enough time to even spawn (assume 5s minimum to do any ALNS work + spawn overhead)
+        if absolute_worker_deadline - time.monotonic() < 5.0:
+            print("[ISLAND MODEL] Insufficient time for islands, falling back to hybrid.")
+            return safe_incumbent
+            
+        edd_seq = _generate_edd_sequence(prob_info)
+        worker_configs = [
+            (initial_seq, 42),
+            (initial_seq, 137),
+            (edd_seq, 256),
+            (edd_seq, 999),
+        ][:n_workers]
+        
+        results = []
+        PROFILER.start_timer("alns_islands")
+        spawn_t0 = time.monotonic()
+        try:
+            with ProcessPoolExecutor(max_workers=n_workers) as pool:
+                futures = {}
+                for seq, seed in worker_configs:
+                    f = pool.submit(
+                        _alns_island_worker,
+                        prob_info, alns_config, absolute_worker_deadline, seq, seed
+                    )
+                    futures[f] = seed
+                
+                spawn_elapsed = time.monotonic() - spawn_t0
+                print(f"[ISLAND MODEL] Spawned {len(worker_configs)} workers in {spawn_elapsed:.2f}s. Awaiting results...", flush=True)
+                
+                # We wait until the deadline. Add 3 seconds grace for them to return after internal timeout.
+                wait_time = max(1.0, absolute_worker_deadline - time.monotonic() + 3.0)
+                for f in as_completed(futures, timeout=wait_time):
+                    seed = futures[f]
+                    try:
+                        r = f.result(timeout=1.0)
+                        if r is not None:
+                            print(f"[ISLAND MODEL] Worker seed={seed} finished. Score={r['score']:.0f}, elapsed={r['elapsed']:.1f}s", flush=True)
+                            results.append(r)
+                        else:
+                            print(f"[ISLAND MODEL] Worker seed={seed} returned None", flush=True)
+                    except Exception as e:
+                        print(f"[ISLAND MODEL] Worker seed={seed} exception: {e}", flush=True)
+        except Exception as e:
+            print(f"[ISLAND MODEL] Pool exception: {e}", flush=True)
+        PROFILER.stop_timer("alns_islands")
+        
+        # Parent aggregation
+        agg_t0 = time.monotonic()
+        best_result = None
+        best_score = float('inf')
+        
+        for r in results:
+            sol = {"operations": r["operations"]}
+            feas = utils.check_feasibility(prob_info, sol)
+            if feas.get("feasible", False):
+                if r["score"] < best_score:
+                    best_score = r["score"]
+                    best_result = sol
+                    print(f"[ISLAND MODEL] New best feasible from island: {best_score:.0f}", flush=True)
+            else:
+                print(f"[ISLAND MODEL] WARNING: Worker returned INFEASIBLE schedule (Stage {feas.get('stage')})", flush=True)
+                
+        agg_elapsed = time.monotonic() - agg_t0
+        print(f"[ISLAND MODEL] Aggregation took {agg_elapsed:.2f}s. Winner best_score={best_score:.0f}", flush=True)
+        
+        if best_result is not None:
+            return best_result
+        else:
+            print("[ISLAND MODEL] No feasible results from workers! Returning Hybrid safe incumbent.", flush=True)
+            return safe_incumbent
+    
     else:
-        best_score, best_assigns = None, None
-    PROFILER.stop_timer("alns_optimize")
+        # Standard Single-Worker ALNS
+        optimizer = ALNSOptimizer(prob_info, **alns_config)
+        
+        PROFILER.start_timer("alns_optimize")
+        if remaining > 0:
+            best_score, best_assigns = optimizer.optimize(time_limit=remaining, initial_sequence=initial_seq)
+        else:
+            best_score, best_assigns = None, None
+        PROFILER.stop_timer("alns_optimize")
     
     if best_assigns is not None:
         alns_sol = {"operations": _build_operations(best_assigns)}
