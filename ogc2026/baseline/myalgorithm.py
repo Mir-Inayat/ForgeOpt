@@ -305,7 +305,7 @@ def _alns_pipeline(prob_info, start, search_deadline, original_timelimit):
 
     print(f"[V22a DISPATCH] n_blocks={n_blocks} timelimit={original_timelimit} tier={dispatch_tier} alns_config={alns_config}", flush=True)
     
-    n_workers = int(os.environ.get("WORKER_COUNT", "4"))
+    n_workers = int(os.environ.get("WORKER_COUNT", "1"))
     if n_blocks > 150 and n_blocks <= 250 and n_workers > 1:
         # F2: Island Model
         print(f"[ISLAND MODEL] Activating {n_workers} workers for Tier B", flush=True)
