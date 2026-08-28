@@ -1,0 +1,13 @@
+{
+  "instance": "prob_2",
+  "timelimit": 120,
+  "seed": 42,
+  "feasible": true,
+  "stage": 5,
+  "objective": 31368.0,
+  "obj1": 0.0,
+  "obj2": 3342,
+  "obj3": 90.0,
+  "elapsed_seconds": 116.2084,
+  "traceback": null
+}
