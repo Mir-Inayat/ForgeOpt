@@ -1,0 +1,26 @@
+[
+    {
+        "scenario": "Resource Outage",
+        "latency": 0.0013720989227294922,
+        "tardiness": 0,
+        "churn": 0.0
+    },
+    {
+        "scenario": "Dynamic Injection",
+        "latency": 0.0004754066467285156,
+        "tardiness": 0,
+        "churn": 0.0
+    },
+    {
+        "scenario": "Temporal Shift",
+        "latency": 0.0005433559417724609,
+        "tardiness": 0,
+        "churn": 0.0
+    },
+    {
+        "scenario": "Spatial Throttling",
+        "latency": 0.00183868408203125,
+        "tardiness": 0,
+        "churn": 0.0
+    }
+]

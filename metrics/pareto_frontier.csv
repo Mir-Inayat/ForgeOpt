@@ -1,0 +1,5 @@
+Scenario,Latency,Tardiness,Churn
+Resource Outage,0.0013720989227294922,0,0.0
+Dynamic Injection,0.0004754066467285156,0,0.0
+Temporal Shift,0.0005433559417724609,0,0.0
+Spatial Throttling,0.00183868408203125,0,0.0
