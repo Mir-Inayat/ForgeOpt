@@ -1,6 +1,10 @@
 import copy
 import random
 from geometry_oracle import GeometryOracle
+from prometheus_client import Gauge
+
+SOLVER_ITERATION_COST = Gauge('solver_iteration_cost', 'Cost of the current ALNS iteration solution')
+SOLVER_BEST_COST = Gauge('solver_best_cost', 'Best cost found so far by ALNS')
 
 class WarmStartALNS:
     """
@@ -121,11 +125,14 @@ class WarmStartALNS:
                     valid = False
                     break
                     
-            if valid and churn < best_cost:
-                best_cost = churn
-                best_solution = current_solution
-                # If we achieved zero churn (perfect re-insertion without moving anything), we can stop early
-                if churn == 0.0:
-                    break
-                    
+            if valid:
+                SOLVER_ITERATION_COST.set(churn)
+                if churn < best_cost:
+                    best_cost = churn
+                    best_solution = current_solution
+                    SOLVER_BEST_COST.set(best_cost)
+                    # If we achieved zero churn (perfect re-insertion without moving anything), we can stop early
+                    if churn == 0.0:
+                        break
+                        
         return best_solution, best_cost
