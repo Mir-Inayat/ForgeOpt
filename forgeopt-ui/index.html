@@ -3,45 +3,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ForgeOpt Digital Twin</title>
+    <title>ForgeOpt Digital Twin UI</title>
     <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="app-container">
-        <header>
-            <h1>ForgeOpt Digital Twin UI</h1>
-            <div class="status-indicator" id="ws-status">Disconnected</div>
-        </header>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent">
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                        <polyline points="2 17 12 22 22 17"></polyline>
+                        <polyline points="2 12 12 17 22 12"></polyline>
+                    </svg>
+                    <h1>ForgeOpt</h1>
+                </div>
+                <div class="status-indicator" id="ws-status">
+                    <span class="pulse-dot"></span>
+                    <span class="status-text">Disconnected</span>
+                </div>
+            </div>
 
-        <main class="main-content">
-            <section class="visualization-panel">
-                <canvas id="shipyard-canvas" width="800" height="600"></canvas>
-                
-                <div class="time-scrubber-container">
-                    <label for="time-scrubber">Time Scrubber (t: <span id="current-time">0</span>)</label>
+            <div class="sidebar-section">
+                <h2>Time Control</h2>
+                <div class="scrubber-wrapper">
+                    <div class="scrubber-info">
+                        <span>Current Time</span>
+                        <span id="current-time" class="time-value">0</span>
+                    </div>
                     <input type="range" id="time-scrubber" min="0" max="100" value="0">
+                    <div class="scrubber-ticks">
+                        <span>0</span>
+                        <span>100</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h2>Disruptions</h2>
+                <div class="btn-group">
+                    <button id="btn-resource-outage" class="btn btn-danger">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        Resource Outage
+                    </button>
+                    <button id="btn-rush-block" class="btn btn-warning">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                        Rush Block
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar-section flex-grow">
+                <h2>Telemetry</h2>
+                <div class="telemetry-log" id="telemetry-log"></div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-view">
+            <!-- Top Panel: Bay Layout -->
+            <section class="panel bay-panel">
+                <div class="panel-header">
+                    <h2>Bay Layout</h2>
+                    <div class="panel-controls">
+                        <span class="legend-item"><span class="legend-color bay-0"></span> Bay 1</span>
+                        <span class="legend-item"><span class="legend-color bay-1"></span> Bay 2</span>
+                        <button class="btn btn-sm" id="btn-fit-bays">Fit</button>
+                    </div>
+                </div>
+                <div class="canvas-container" id="bay-container">
+                    <canvas id="bay-canvas"></canvas>
                 </div>
             </section>
 
-            <aside class="control-panel">
-                <section class="disruption-injector">
-                    <h2>Disruption Injector</h2>
-                    <div class="disruption-buttons">
-                        <button id="btn-resource-outage" class="disrupt-btn danger">Inject Resource Outage</button>
-                        <button id="btn-rush-block" class="disrupt-btn warning">Inject Rush Block</button>
+            <!-- Bottom Panel: Gantt Chart -->
+            <section class="panel gantt-panel">
+                <div class="panel-header">
+                    <h2>Gantt Schedule</h2>
+                    <div class="panel-controls">
+                        <span class="legend-item"><span class="legend-color ready-time"></span> Ready</span>
+                        <span class="legend-item"><span class="legend-color due-time"></span> Due</span>
+                        <span class="legend-item"><span class="legend-color tardy-time"></span> Tardy</span>
+                        <button class="btn btn-sm" id="btn-fit-gantt">Fit</button>
                     </div>
-                </section>
-
-                <section class="telemetry-panel">
-                    <h2>Live Telemetry</h2>
-                    <div class="telemetry-log" id="telemetry-log">
-                        <!-- Telemetry logs appear here -->
-                    </div>
-                </section>
-            </aside>
+                </div>
+                <div class="canvas-container" id="gantt-container">
+                    <canvas id="gantt-canvas"></canvas>
+                </div>
+            </section>
         </main>
     </div>
-
     <script src="app.js"></script>
 </body>
 </html>
