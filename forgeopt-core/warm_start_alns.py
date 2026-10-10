@@ -96,14 +96,23 @@ class WarmStartALNS:
                     conflicts = oracle.get_spatial_conflicts(b["block_id"], cand_x, cand_y, cand_orient)
                     
                     if conflicts is not None:
-                        # Check temporal overlap with spatially conflicting blocks
+                        # Check kinematic overlap with spatially conflicting blocks
                         has_overlap = False
-                        for c_idx in conflicts.keys():
+                        entry = b["entry_time"]
+                        exit_t = b["exit_time"]
+                        for c_idx, overlaps in conflicts.items():
                             cb = oracle.placed_blocks[c_idx]
-                            # If their intervals overlap, it's a collision
-                            if not (cb["exit_time"] <= b["entry_time"] or cb["entry_time"] >= b["exit_time"]):
-                                has_overlap = True
-                                break
+                            E_a, E_e = cb["entry_time"], cb["exit_time"]
+                            if E_a <= entry < E_e and any(j >= k for k, j in overlaps):
+                                has_overlap = True; break
+                            if E_a < exit_t <= E_e and any(j >= k for k, j in overlaps):
+                                has_overlap = True; break
+                            if entry <= E_a < exit_t and any(k >= j for k, j in overlaps):
+                                has_overlap = True; break
+                            if entry < E_e <= exit_t and any(k >= j for k, j in overlaps):
+                                has_overlap = True; break
+                            if max(entry, E_a) < min(exit_t, E_e) and any(j == k for k, j in overlaps):
+                                has_overlap = True; break
                                 
                         if not has_overlap:
                             oracle.add_block(b["block_id"], cand_x, cand_y, cand_orient, b["entry_time"], b["exit_time"])

@@ -1,5 +1,6 @@
 import math
 from shapely.geometry import box
+from shapely import affinity
 from geometry_oracle import ShapeCacher, GeometryOracle
 
 class BlastRadiusCalculator:
@@ -70,7 +71,15 @@ class BlastRadiusCalculator:
                         b_ymax = shape['bbox'][3] + b['y']
                         b_box = box(b_xmin, b_ymin, b_xmax, b_ymax)
                         if b_box.intersects(zone_box):
-                            affected.add(b["block_id"])
+                            poly_intersects = False
+                            for p in shape['polygons']:
+                                if p is not None:
+                                    trans_p = affinity.translate(p, xoff=b['x'], yoff=b['y'])
+                                    if trans_p.intersects(zone_box):
+                                        poly_intersects = True
+                                        break
+                            if poly_intersects:
+                                affected.add(b["block_id"])
 
         for b_id in affected:
             if b_id in frozen:
@@ -102,6 +111,8 @@ class BlastRadiusCalculator:
                 a_box = box(a_xmin, a_ymin, a_xmax, a_ymax)
                 
                 for f_id, f_block in list(frozen.items()):
+                    if a_block.get("bay_id") != f_block.get("bay_id"):
+                        continue
                     if not (f_block["exit_time"] <= a_entry or f_block["entry_time"] >= a_exit):
                         f_shape = self.shape_cacher.get_shape(f_block['block_id'], f_block['orient_idx'])
                         f_xmin = f_shape['bbox'][0] + f_block['x']
@@ -111,7 +122,23 @@ class BlastRadiusCalculator:
                         f_box = box(f_xmin, f_ymin, f_xmax, f_ymax)
                         
                         if a_box.intersects(f_box):
-                            new_affected.add(f_id)
+                            # Precise polygon overlap check
+                            poly_intersects = False
+                            for ak, a_poly in enumerate(a_shape['polygons']):
+                                if a_poly is None: continue
+                                trans_a = affinity.translate(a_poly, xoff=a_block['x'], yoff=a_block['y'])
+                                for fk, f_poly in enumerate(f_shape['polygons']):
+                                    if f_poly is None: continue
+                                    # Since they are in the feasible schedule, they only entangle if they overlap at some layer
+                                    # But wait, we just check ANY layer overlap (like getting Spatial Conflicts did)
+                                    trans_f = affinity.translate(f_poly, xoff=f_block['x'], yoff=f_block['y'])
+                                    if trans_a.intersects(trans_f):
+                                        poly_intersects = True
+                                        break
+                                if poly_intersects:
+                                    break
+                            if poly_intersects:
+                                new_affected.add(f_id)
             
             if new_affected:
                 affected.update(new_affected)
