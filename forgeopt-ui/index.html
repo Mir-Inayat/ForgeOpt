@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ForgeOpt Digital Twin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>ForgeOpt Digital Twin UI</h1>
+            <div class="status-indicator" id="ws-status">Disconnected</div>
+        </header>
+
+        <main class="main-content">
+            <section class="visualization-panel">
+                <canvas id="shipyard-canvas" width="800" height="600"></canvas>
+                
+                <div class="time-scrubber-container">
+                    <label for="time-scrubber">Time Scrubber (t: <span id="current-time">0</span>)</label>
+                    <input type="range" id="time-scrubber" min="0" max="100" value="0">
+                </div>
+            </section>
+
+            <aside class="control-panel">
+                <section class="disruption-injector">
+                    <h2>Disruption Injector</h2>
+                    <div class="disruption-buttons">
+                        <button id="btn-resource-outage" class="disrupt-btn danger">Inject Resource Outage</button>
+                        <button id="btn-rush-block" class="disrupt-btn warning">Inject Rush Block</button>
+                    </div>
+                </section>
+
+                <section class="telemetry-panel">
+                    <h2>Live Telemetry</h2>
+                    <div class="telemetry-log" id="telemetry-log">
+                        <!-- Telemetry logs appear here -->
+                    </div>
+                </section>
+            </aside>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
