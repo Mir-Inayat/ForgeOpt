@@ -1,17 +1,11 @@
-FROM condaforge/miniforge3:latest
+FROM python:3.11-slim
 
-# Set the working directory
-WORKDIR /workspace
+WORKDIR /app
 
-# Copy the environment file
-COPY ogc2026/ogc2026_env.yml /tmp/ogc2026_env.yml
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Create the conda environment
-RUN conda env create -f /tmp/ogc2026_env.yml && conda clean -a
+COPY . .
 
-# Ensure that the conda environment is automatically activated
-RUN echo "conda activate ogc2026" >> ~/.bashrc
-ENV PATH=/opt/conda/envs/ogc2026/bin:$PATH
-
-# Default command to start a bash shell
-CMD ["/bin/bash"]
+# Default command (can be overridden by docker-compose for celery workers)
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
