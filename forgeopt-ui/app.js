@@ -294,15 +294,64 @@ document.addEventListener('DOMContentLoaded', () => {
         telemetryLog.prepend(entry);
     }
 
-    // --- Mock WebSocket Handlers ---
-    
+    // --- WebSocket Handlers (Live with Mock Fallback) ---
+    const DEMO_PLAN_ID = "00000000-0000-0000-0000-000000000000";
+
+    function connectLiveWebSocket() {
+        if (!window.location.host || window.location.protocol === 'file:') {
+            connectMockWebSocket();
+            return;
+        }
+
+        const wsProtocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+        const wsUrl = `${wsProtocol}//${window.location.host}/api/v1/ws/plans/${DEMO_PLAN_ID}/stream`;
+        logTelemetry(`Connecting to Digital Twin live stream: ${wsUrl}...`, 'info');
+
+        let ws;
+        try {
+            ws = new WebSocket(wsUrl);
+        } catch (e) {
+            console.warn('Failed to initiate WebSocket, falling back to mock:', e);
+            connectMockWebSocket();
+            return;
+        }
+
+        ws.onopen = () => {
+            wsStatusDisplay.classList.add('connected');
+            statusText.textContent = 'Live Stream';
+            logTelemetry('Connected to live Digital Twin WebSocket!', 'success');
+            handleResize();
+        };
+
+        ws.onmessage = (event) => {
+            try {
+                const data = JSON.parse(event.data);
+                const objVal = data.objective_value !== undefined ? data.objective_value : 'N/A';
+                logTelemetry(`Telemetry [Iter ${data.iteration}]: Obj=${objVal} | Acc=${data.operator_stats ? data.operator_stats.acceptance_ratio : 'N/A'}`);
+            } catch (err) {
+                console.error('Error parsing telemetry payload:', err);
+            }
+        };
+
+        ws.onerror = (err) => {
+            console.warn('WebSocket error, falling back to mock mode:', err);
+        };
+
+        ws.onclose = () => {
+            logTelemetry('Live stream disconnected. Switching to mock mode...', 'warning');
+            wsStatusDisplay.classList.remove('connected');
+            statusText.textContent = 'Disconnected';
+            connectMockWebSocket();
+        };
+    }
+
     function connectMockWebSocket() {
-        logTelemetry(`Connecting to Digital Twin...`, 'info');
+        logTelemetry(`Running in standalone simulated mode...`, 'info');
         
         setTimeout(() => {
             wsStatusDisplay.classList.add('connected');
-            statusText.textContent = 'Connected';
-            logTelemetry('WebSocket connected. Syncing state...', 'success');
+            statusText.textContent = 'Connected (Sim)';
+            logTelemetry('Digital twin simulated telemetry active.', 'success');
             
             handleResize(); // Initial setup and render
 
@@ -315,14 +364,32 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 800);
     }
 
-    connectMockWebSocket();
+    connectLiveWebSocket();
 
     // --- Disruption Injector ---
     
-    function injectDisruption(type) {
+    async function injectDisruption(type) {
         logTelemetry(`>>> INJECTING DISRUPTION: ${type} <<<`, 'warning');
+
+        // Attempt live API post if connected to server
+        if (window.location.host && window.location.protocol.startsWith('http')) {
+            try {
+                await fetch(`/api/v1/plans/${DEMO_PLAN_ID}/disruptions`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        event_id: DEMO_PLAN_ID,
+                        event_type: type,
+                        timestamp: Date.now() / 1000
+                    })
+                });
+                logTelemetry(`Disruption event dispatched to REST API successfully.`, 'info');
+            } catch (err) {
+                console.warn('Could not POST disruption event:', err);
+            }
+        }
         
-        // Simulate reactive solver response
+        // Update local canvas state to reflect disruption immediately
         setTimeout(() => {
             logTelemetry(`Solver reacting to ${type}...`, 'info');
             

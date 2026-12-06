@@ -1,14 +1,25 @@
 import asyncio
+import os
 import uuid
 from typing import Any, Dict, List, Optional
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 app = FastAPI(
     title="ForgeOpt (ShipyardOS) API",
     version="1.0.0",
     description="A Cloud-Native, Disruption-Aware Spatial-Temporal Block Optimization & Digital Twin Platform."
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 class InstanceUpload(BaseModel):
@@ -106,3 +117,9 @@ async def websocket_stream(websocket: WebSocket, plan_id: uuid.UUID):
             await asyncio.sleep(1)
     except WebSocketDisconnect:
         print(f"Client disconnected from plan stream {plan_id}")
+
+# Mount forgeopt-ui static files at root for web dashboard
+ui_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "forgeopt-ui"))
+if os.path.isdir(ui_dir):
+    app.mount("/", StaticFiles(directory=ui_dir, html=True), name="ui")
+
