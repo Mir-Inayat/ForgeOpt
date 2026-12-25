@@ -56,6 +56,10 @@ venv.bak/
 *~
 .DS_Store
 
+# Node / frontend build artifacts
+node_modules/
+forgeopt_ui/dist/
+
 # Logs, archives, profiler outputs, and scratch artifacts
 *.log
 *.zip

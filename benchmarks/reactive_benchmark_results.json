@@ -1,0 +1,421 @@
+{
+  "generated_at_utc": "2026-12-25T06:42:50.087501+00:00",
+  "config": {
+    "alns_iterations": 25,
+    "cold_restart_timelimit_s": 10.0,
+    "seed": 42
+  },
+  "summary": {
+    "naive_local_shift": {
+      "avg_latency_s": 0.261,
+      "avg_spatial_churn_pct": 0.0,
+      "avg_schedule_churn_pct": 21.67,
+      "avg_objective": 9481223.7,
+      "avg_obj1_tardiness": 322.33,
+      "feasibility_pass_rate": 100.0,
+      "runs_passed": 3,
+      "runs_total": 3
+    },
+    "warm_start_alns": {
+      "avg_latency_s": 4.462,
+      "avg_spatial_churn_pct": 10.67,
+      "avg_schedule_churn_pct": 18.67,
+      "avg_objective": 4310559.0,
+      "avg_obj1_tardiness": 143.67,
+      "feasibility_pass_rate": 100.0,
+      "runs_passed": 3,
+      "runs_total": 3
+    },
+    "cold_restart": {
+      "avg_latency_s": 9.552,
+      "avg_spatial_churn_pct": 94.33,
+      "avg_schedule_churn_pct": 96.0,
+      "avg_objective": 4773623.7,
+      "avg_obj1_tardiness": 163.33,
+      "feasibility_pass_rate": 100.0,
+      "runs_passed": 3,
+      "runs_total": 3
+    }
+  },
+  "scenarios": [
+    {
+      "id": "prob1_temporal_shift",
+      "instance": "prob_1",
+      "label": "prob_1 \u2014 Upstream Delay (+6d on blocks 0\u20134)",
+      "event": {
+        "event_type": "TEMPORAL_SHIFT",
+        "block_ids": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "delay_days": 6
+      },
+      "n_blocks": 100,
+      "n_bays": 2,
+      "baseline_objective": 439097.0,
+      "baseline_obj1": 10.0,
+      "policies": {
+        "naive_local_shift": {
+          "latency_ms": 291.77,
+          "latency_s": 0.2918,
+          "feasible": true,
+          "stage": 5,
+          "objective": 4890020.0,
+          "obj1": 163.0,
+          "obj2": 1741,
+          "obj3": 680.0,
+          "spatial_churn_pct": 0.0,
+          "schedule_churn_pct": 16.0,
+          "moved_spatial_blocks": 0,
+          "moved_any_blocks": 16,
+          "avg_time_shift": 1.7,
+          "blast_radius_size": 16,
+          "frozen_size": 84,
+          "convergence": [
+            {
+              "iter": 0,
+              "objective": 4890020.0,
+              "best_objective": 4890020.0,
+              "elapsed_ms": 291.77
+            }
+          ]
+        },
+        "warm_start_alns": {
+          "latency_ms": 3777.95,
+          "latency_s": 3.7779,
+          "feasible": true,
+          "stage": 5,
+          "objective": 1987812.0,
+          "obj1": 63.0,
+          "obj2": 1697,
+          "obj3": 716.0,
+          "spatial_churn_pct": 4.0,
+          "schedule_churn_pct": 11.0,
+          "moved_spatial_blocks": 4,
+          "moved_any_blocks": 11,
+          "avg_time_shift": 0.64,
+          "blast_radius_size": 16,
+          "frozen_size": 84,
+          "convergence": [
+            {
+              "iter": 0,
+              "objective": 2790063.0,
+              "best_objective": 2790063.0,
+              "elapsed_ms": 603.72
+            },
+            {
+              "iter": 5,
+              "objective": 2848620.0,
+              "best_objective": 2790063.0,
+              "elapsed_ms": 1191.69
+            },
+            {
+              "iter": 10,
+              "objective": 2450412.0,
+              "best_objective": 2450412.0,
+              "elapsed_ms": 1781.13
+            },
+            {
+              "iter": 15,
+              "objective": 2308582.0,
+              "best_objective": 2197709.0,
+              "elapsed_ms": 2566.59
+            },
+            {
+              "iter": 20,
+              "objective": 1755803.0,
+              "best_objective": 1755803.0,
+              "elapsed_ms": 3150.2
+            },
+            {
+              "iter": 25,
+              "objective": 1606723.0,
+              "best_objective": 1606723.0,
+              "elapsed_ms": 3719.42
+            }
+          ]
+        },
+        "cold_restart": {
+          "latency_ms": 12031.57,
+          "latency_s": 12.0316,
+          "feasible": true,
+          "stage": 5,
+          "objective": 969711.0,
+          "obj1": 32.0,
+          "obj2": 57,
+          "obj3": 192.0,
+          "spatial_churn_pct": 96.0,
+          "schedule_churn_pct": 99.0,
+          "moved_spatial_blocks": 96,
+          "moved_any_blocks": 99,
+          "avg_time_shift": 0.69,
+          "blast_radius_size": 16,
+          "frozen_size": 84,
+          "convergence": [
+            {
+              "iter": 0,
+              "objective": 969711.0,
+              "best_objective": 969711.0,
+              "elapsed_ms": 12031.57
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prob1_spatial_throttling",
+      "instance": "prob_1",
+      "label": "prob_1 \u2014 Bay 0 Zone Restriction (t=0..18)",
+      "event": {
+        "event_type": "SPATIAL_THROTTLING",
+        "bay_id": 0,
+        "start_time": 0,
+        "end_time": 18,
+        "x1": 0,
+        "y1": 0,
+        "x2": 26,
+        "y2": 20
+      },
+      "n_blocks": 100,
+      "n_bays": 2,
+      "baseline_objective": 439097.0,
+      "baseline_obj1": 10.0,
+      "policies": {
+        "naive_local_shift": {
+          "latency_ms": 233.55,
+          "latency_s": 0.2336,
+          "feasible": true,
+          "stage": 5,
+          "objective": 15595508.0,
+          "obj1": 531.0,
+          "obj2": 1741,
+          "obj3": 680.0,
+          "spatial_churn_pct": 0.0,
+          "schedule_churn_pct": 36.0,
+          "moved_spatial_blocks": 0,
+          "moved_any_blocks": 36,
+          "avg_time_shift": 5.58,
+          "blast_radius_size": 36,
+          "frozen_size": 64,
+          "convergence": [
+            {
+              "iter": 0,
+              "objective": 15595508.0,
+              "best_objective": 15595508.0,
+              "elapsed_ms": 233.55
+            }
+          ]
+        },
+        "warm_start_alns": {
+          "latency_ms": 7391.25,
+          "latency_s": 7.3913,
+          "feasible": true,
+          "stage": 5,
+          "objective": 6910447.0,
+          "obj1": 230.0,
+          "obj2": 331,
+          "obj3": 1086.0,
+          "spatial_churn_pct": 23.0,
+          "schedule_churn_pct": 35.0,
+          "moved_spatial_blocks": 23,
+          "moved_any_blocks": 35,
+          "avg_time_shift": 2.66,
+          "blast_radius_size": 36,
+          "frozen_size": 64,
+          "convergence": [
+            {
+              "iter": 0,
+              "objective": 7656903.0,
+              "best_objective": 7656903.0,
+              "elapsed_ms": 1212.41
+            },
+            {
+              "iter": 5,
+              "objective": 8180591.0,
+              "best_objective": 7656903.0,
+              "elapsed_ms": 2436.75
+            },
+            {
+              "iter": 10,
+              "objective": 7644105.0,
+              "best_objective": 7644105.0,
+              "elapsed_ms": 4044.31
+            },
+            {
+              "iter": 15,
+              "objective": 7418793.0,
+              "best_objective": 7409352.0,
+              "elapsed_ms": 5485.98
+            },
+            {
+              "iter": 20,
+              "objective": 6852414.0,
+              "best_objective": 6852414.0,
+              "elapsed_ms": 6213.87
+            },
+            {
+              "iter": 25,
+              "objective": 6881530.0,
+              "best_objective": 6852414.0,
+              "elapsed_ms": 7336.82
+            }
+          ]
+        },
+        "cold_restart": {
+          "latency_ms": 9800.74,
+          "latency_s": 9.8007,
+          "feasible": true,
+          "stage": 5,
+          "objective": 13056240.0,
+          "obj1": 448.0,
+          "obj2": 96,
+          "obj3": 114.0,
+          "spatial_churn_pct": 94.0,
+          "schedule_churn_pct": 94.0,
+          "moved_spatial_blocks": 94,
+          "moved_any_blocks": 94,
+          "avg_time_shift": 5.14,
+          "blast_radius_size": 36,
+          "frozen_size": 64,
+          "convergence": [
+            {
+              "iter": 0,
+              "objective": 13056240.0,
+              "best_objective": 13056240.0,
+              "elapsed_ms": 9800.74
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prob2_temporal_shift",
+      "instance": "prob_2",
+      "label": "prob_2 \u2014 Upstream Delay (+5d on blocks 0\u20133)",
+      "event": {
+        "event_type": "TEMPORAL_SHIFT",
+        "block_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "delay_days": 5
+      },
+      "n_blocks": 100,
+      "n_bays": 3,
+      "baseline_objective": 4321768.0,
+      "baseline_obj1": 148.0,
+      "policies": {
+        "naive_local_shift": {
+          "latency_ms": 258.3,
+          "latency_s": 0.2583,
+          "feasible": true,
+          "stage": 5,
+          "objective": 7958143.0,
+          "obj1": 273.0,
+          "obj2": 25,
+          "obj3": 107.0,
+          "spatial_churn_pct": 0.0,
+          "schedule_churn_pct": 13.0,
+          "moved_spatial_blocks": 0,
+          "moved_any_blocks": 13,
+          "avg_time_shift": 1.31,
+          "blast_radius_size": 14,
+          "frozen_size": 86,
+          "convergence": [
+            {
+              "iter": 0,
+              "objective": 7958143.0,
+              "best_objective": 7958143.0,
+              "elapsed_ms": 258.3
+            }
+          ]
+        },
+        "warm_start_alns": {
+          "latency_ms": 2216.21,
+          "latency_s": 2.2162,
+          "feasible": true,
+          "stage": 5,
+          "objective": 4033418.0,
+          "obj1": 138.0,
+          "obj2": 161,
+          "obj3": 115.0,
+          "spatial_churn_pct": 5.0,
+          "schedule_churn_pct": 10.0,
+          "moved_spatial_blocks": 5,
+          "moved_any_blocks": 10,
+          "avg_time_shift": 0.35,
+          "blast_radius_size": 14,
+          "frozen_size": 86,
+          "convergence": [
+            {
+              "iter": 0,
+              "objective": 292685.0,
+              "best_objective": 292685.0,
+              "elapsed_ms": 442.91
+            },
+            {
+              "iter": 5,
+              "objective": 298235.0,
+              "best_objective": 292685.0,
+              "elapsed_ms": 828.07
+            },
+            {
+              "iter": 10,
+              "objective": 298085.0,
+              "best_objective": 292685.0,
+              "elapsed_ms": 1221.91
+            },
+            {
+              "iter": 15,
+              "objective": 301685.0,
+              "best_objective": 292685.0,
+              "elapsed_ms": 1510.15
+            },
+            {
+              "iter": 20,
+              "objective": 303035.0,
+              "best_objective": 292685.0,
+              "elapsed_ms": 1838.12
+            },
+            {
+              "iter": 25,
+              "objective": 297485.0,
+              "best_objective": 292685.0,
+              "elapsed_ms": 2167.19
+            }
+          ]
+        },
+        "cold_restart": {
+          "latency_ms": 6823.92,
+          "latency_s": 6.8239,
+          "feasible": true,
+          "stage": 5,
+          "objective": 294920.0,
+          "obj1": 10.0,
+          "obj2": 176,
+          "obj3": 15.0,
+          "spatial_churn_pct": 93.0,
+          "schedule_churn_pct": 95.0,
+          "moved_spatial_blocks": 93,
+          "moved_any_blocks": 95,
+          "avg_time_shift": 2.49,
+          "blast_radius_size": 14,
+          "frozen_size": 86,
+          "convergence": [
+            {
+              "iter": 0,
+              "objective": 294920.0,
+              "best_objective": 294920.0,
+              "elapsed_ms": 6823.92
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
