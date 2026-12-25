@@ -1,5 +1,0 @@
-Scenario,Latency,Tardiness,Churn,IsPareto
-Resource Outage,0.003713369369506836,0,0.0,False
-Dynamic Injection,0.0008928775787353516,0,0.0,False
-Temporal Shift,0.0006115436553955078,0,0.0,True
-Spatial Throttling,0.0025222301483154297,0,0.0,False

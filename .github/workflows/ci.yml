@@ -9,31 +9,6 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    
-    services:
-      postgres:
-        image: postgres:15
-        env:
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: postgres
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-
-      redis:
-        image: redis:7
-        ports:
-          - 6379:6379
-        options: >-
-          --health-cmd "redis-cli ping"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
 
     steps:
     - uses: actions/checkout@v4
@@ -47,13 +22,27 @@ jobs:
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-        pip install pytest pytest-cov
+        pip install -r requirements.txt
 
-    - name: Run pytest
-      env:
-        DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
-        CELERY_BROKER_URL: redis://localhost:6379/0
-        CELERY_RESULT_BACKEND: redis://localhost:6379/0
+    - name: Run unit tests
       run: |
-        pytest tests/
+        pytest tests/ ogc2026/baseline/tests/test_ab_bandit_serialization.py -v
+
+    - name: Verify saved solutions feasibility
+      run: |
+        python3 -c "
+        import sys, os, json, glob
+        sys.path.insert(0, 'ogc2026/baseline')
+        from utils import check_feasibility
+        probs = {os.path.basename(p).replace('.json', ''): p
+                 for d in ('train', 'train2') for p in glob.glob(f'{d}/prob_*.json')}
+        sols = sorted(glob.glob('solutions/prob_*_sol.json'))
+        failed = []
+        for sp in sols:
+            name = os.path.basename(sp).replace('_sol.json', '')
+            res = check_feasibility(json.load(open(probs[name])), json.load(open(sp)))
+            if not res.get('feasible'):
+                failed.append((name, res.get('stage')))
+        print(f'Feasibility: {len(sols) - len(failed)}/{len(sols)} passed')
+        assert not failed, f'Infeasible solutions: {failed}'
+        "

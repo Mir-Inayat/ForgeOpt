@@ -26,10 +26,6 @@ share/python-wheels/
 *.egg
 MANIFEST
 
-# PyInstaller
-*.manifest
-*.spec
-
 # Unit test / coverage reports
 htmlcov/
 .tox/
@@ -40,10 +36,8 @@ htmlcov/
 nosetests.xml
 coverage.xml
 *.cover
-*.py,cover
 .hypothesis/
 .pytest_cache/
-cover/
 
 # Environments
 .env
@@ -62,11 +56,21 @@ venv.bak/
 *~
 .DS_Store
 
-# Logs & Profiler Outputs
+# Logs, archives, profiler outputs, and scratch artifacts
 *.log
+*.zip
+*.stats
 profile_results
-.system_generated/
+real_profile_results
 diagnostics/
+ServerLogs/
+ServerLogs2/
+_forensic*/
+_temp*/
+_v18*/
+_v19*/
+graphify-out/
+.system_generated/
 
 # Antigravity artifacts (internal logs)
 .agents/

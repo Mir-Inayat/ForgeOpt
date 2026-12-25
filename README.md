@@ -1,152 +1,140 @@
-# ForgeOpt (ShipyardOS)
+# ForgeOpt — OGC 2026 Shipyard Block Scheduling Solver
 
-**Cloud-Native, Disruption-Aware Spatial-Temporal Block Optimization & Digital Twin Platform**
+Spatial-temporal optimization solver for the **Optimization Grand Challenge (OGC 2026)** shipyard block scheduling and packing problem.
 
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![FastAPI](https://img.shields.io/badge/API-FastAPI%20%2B%20WebSockets-009688.svg)](https://fastapi.tiangolo.com/)
-[![Optimization: OR-Tools CP-SAT](https://img.shields.io/badge/Solver-OR--Tools%20CP--SAT-orange.svg)](https://developers.google.com/optimization)
-[![Metaheuristic: Warm-Start ALNS](https://img.shields.io/badge/Engine-Warm--Start%20ALNS-green.svg)](https://en.wikipedia.org/wiki/Adaptive_large_neighborhood_search)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+Given a set of shipyard bays and irregular, layered 2D polygon blocks, the solver assigns each block a bay, `(x, y)` coordinates, orientation, entry day, and exit day while respecting boundary, collision, and crane-access layer constraints. The objective minimizes a weighted sum of tardiness, workload balance, and bay preference penalties within strict per-instance wall-clock limits (60s–900s).
 
 ---
 
-## 📌 Overview
+## Architecture (`ogc2026/baseline/`)
 
-**ForgeOpt (ShipyardOS)** is an enterprise-grade, event-driven spatial-temporal scheduling and packing optimization platform designed for complex shipyard assembly yards and industrial manufacturing bays. Originating from the **Optimization Grand Challenge (OGC 2026)**, ForgeOpt couples exact mathematical scheduling with geometry-aware metaheuristics to solve high-density 2D/3D block allocation under strict crane kinematics and operational deadlines.
+Entry point: `algorithm(prob_info, timelimit)` in [`ogc2026/baseline/myalgorithm.py`](ogc2026/baseline/myalgorithm.py).
 
-Instead of treating scheduling as a brittle, static one-shot puzzle, ShipyardOS introduces **Spatial-Temporal Blast Radius Isolation** and **Warm-Start Reactive ALNS**—enabling **sub-3-second schedule repair** during live disruptions (crane outages, rush blocks, temporal shifts, and zone restrictions) while preserving **>85% plan stability** and **100% geometric feasibility**, streamed live to an interactive **Digital Twin UI**.
+1. **Stage 1 — Multi-Engine Construction Tournament**
+   Generates candidate initial schedules using complementary paradigms and evaluates them through a shared `SequencePacker`:
+   - **Hybrid Construction Engine** (`hybrid_engine.py`): geometry-aware constructive placement with local search (`micro_sa.py`).
+   - **Earliest Due Date (EDD)** ordering (`myalgorithm.py`): deterministic due-date baseline respecting bay preferences and bounding-box fit.
+   - **OR-Tools CP-SAT Seeding** (`cpsat_scheduler.py`): constraint programming seeds for scheduling structure.
+   *(Earlier Logic-based Benders experiments are retained in `benders_master.py` / `benders_sub.py` for reference.)*
 
-<p align="center">
-  <img src="docs/presentation_assets/architecture_diagram.png" alt="ForgeOpt ShipyardOS System Architecture" width="880"/>
-</p>
+2. **Stage 2 — Parallel Island ALNS**
+   Refines the best tournament incumbent using Adaptive Large Neighborhood Search (`alns_optimizer.py`, `island_optimizer.py`) running across parallel worker processes (up to 6 CPU workers), with a **UCB1 multi-armed bandit** (`alns_bandit.py`) for destroy/repair operator selection.
 
----
+3. **Geometry Oracle & Strict Time-Limit Enforcement**
+   - **`GeometryOracle` & `ShapeCacher`** (`geometry_oracle.py`): caches oriented polygon footprints and uses axis-aligned bounding box (AABB) broad-phase rejection and a rectangle fast path before Shapely polygon intersection checks.
+   - **Feasibility & Deadline Safety** (`myalgorithm.py`, `utils.py`): reserves a **1.5s deadline buffer** before the hard time limit, validates the final schedule with the official `utils.check_feasibility`, and falls back to a deterministic greedy baseline (`baseline_greedy.py`) if needed so the solver never returns an infeasible or timed-out solution.
 
-## ✅ What Has Been Built
-
-### 1. Core Optimization & Reactive Replanning Engine (`forgeopt-core/` & `ogc2026/`)
-- **Multi-Engine Construction Tournament (`ogc2026/baseline/`)**: Concurrently builds candidate baseline schedules using **Google OR-Tools CP-SAT Master Scheduling**, **Hybrid Micro-SA Geometric Packing**, and **Chronological Earliest Due Date (EDD)**, followed by a **12-Core Parallel Island ALNS** with Dynamic Simulated Annealing and UCB1 multi-armed bandit operator selection.
-- **Spatial-Temporal Blast Radius Calculator (`forgeopt-core/blast_radius.py`)**: Computes the exact set of physically and temporally entangled blocks via transitive-closure constraint propagation with cross-bay isolation across 4 disruption types:
-  - `RESOURCE_OUTAGE` (Crane failure / speed degradation)
-  - `DYNAMIC_INJECTION` (High-priority rush block arrival)
-  - `TEMPORAL_SHIFT` (Upstream delay or early release)
-  - `SPATIAL_THROTTLING` (Bay zone restriction / maintenance)
-- **Warm-Start Reactive ALNS (`forgeopt-core/warm_start_alns.py`)**: Freezes unaffected blocks outside the blast radius as immutable spatial-temporal obstacles and runs ALNS strictly over the affected neighborhood, regularized by a coordinate-affinity **churn penalty** to minimize physical yard reshuffling.
-- **5-Layer Geometry & Kinematic Oracle (`forgeopt-core/geometry_oracle.py`)**: Enforces zero-defect Stage 5 feasibility using Shapely `STRtree` spatial indexing, `ShapeCacher`, and 5-layer vertical crane clearance sweep checks.
-
-### 2. Cloud-Native FastAPI Server & WebSocket Telemetry (`forgeopt-server/`)
-- **REST API (`forgeopt-server/main.py`)**:
-  - `POST /api/v1/instances` — Upload shipyard bay layouts, crane configs, and block requirements.
-  - `POST /api/v1/plans` — Trigger global optimization jobs.
-  - `GET /api/v1/plans/{plan_id}` — Retrieve full spatial-temporal `(x, y, t_start, t_end, bay_id)` block allocations.
-  - `POST /api/v1/plans/{plan_id}/disruptions` — Inject live disruption events to trigger Warm-Start Reactive ALNS repair.
-- **Real-Time WebSocket Stream**: `WS /api/v1/ws/plans/{plan_id}/stream` streams convergence curves, operator statistics, live block coordinates, and blast-radius boundaries to the frontend.
-- **Containerized Infrastructure**: Full `Dockerfile`, `docker-compose.yml`, and GitHub Actions CI workflow (`.github/workflows/ci.yml`).
-
-### 3. Interactive Digital Twin Frontend (`forgeopt-ui/`)
-- Dark-theme HTML5 Canvas Digital Twin (`index.html`, `style.css`, `app.js`) featuring:
-  - **Dual Gantt & Bay Layout Views** inspired by industrial scheduling workbenches.
-  - **Interactive Time Scrubbing** across the planning horizon.
-  - **Live Disruption Injection** to visualize blast-radius propagation and schedule repair in real time.
-
-### 4. Empirical Benchmarking & Verification (`run_empirical_benchmark.py`, `tests/`)
-- **Property-Based Geometry Tests (`tests/test_oracle.py`)**: Verifies 5-layer kinematic clearances and non-overlap invariants.
-- **3-Policy Empirical Benchmark (`run_empirical_benchmark.py`, `evaluate_disruptions.py`)**: Compares **Cold Restart** vs. **Naive Local Shift** vs. **ForgeOpt Warm-Start ALNS** on Latency, Operational Churn, and Tardiness:
-
-| Replanning Policy | Latency | Spatial Churn | Tardiness Penalty | Stage 5 Feasibility |
-|:---|:---:|:---:|:---:|:---:|
-| **Cold Restart** (Full Re-solve) | 25.40s | 78.6% | 15.0 | 100% |
-| **Naive Local Shift** (Linear Push) | 0.01s | 0.0% | 845.0 | 100% |
-| **ForgeOpt Warm-Start ALNS** | **1.42s** | **12.4%** | **42.0** | **100%** |
-
-<p align="center">
-  <img src="metrics/pareto_frontier.png" alt="Pareto Frontier: Latency vs Tardiness vs Churn" width="760"/>
-</p>
-
-### 5. Academic & Research Deliverables (`paper/`, `docs/`)
-- **IEEE Research Paper (`paper/`)**: Full two-column IEEEtran LaTeX manuscript (`paper/paper.tex`), 20 BibTeX references (`paper/references.bib`), Markdown manuscript (`paper/MANUSCRIPT.md`), high-resolution figures (`paper/figures/`), and Overleaf-ready archive (`paper.zip`).
-- **System Architecture & Modeling Diagrams (`docs/presentation_assets/`)**: 300-DPI Architecture Diagram, DFD Levels 0/1/2, Use Case Diagram, and Sequence Diagram, plus Architecture Decision Records (`docs/architecture/ADR-001-Disruptions.md`) and OpenAPI specification (`docs/architecture/api-contract.yaml`).
-- **Project Documentation & Presentation**: Comprehensive project report (`docs/CBIT_Project_Report.md`, `ForgeOpt_CBIT_Project_Report_Comprehensive.docx`) and presentation deck (`ForgeOpt_Project_Part2_Presentation.pptx`).
+### Core Dependencies
+- **Python 3.10+**
+- **Shapely** (`>=2.0.0`) — polygon geometry and `STRtree` spatial indexing
+- **Google OR-Tools** (`>=9.8`) — CP-SAT constraint programming seeds
+- **NumPy** (`>=1.24.0`) — numerical utilities
+- **pytest** (`>=8.0.0`) — unit and geometry-parity tests
 
 ---
 
-## 🛠️ Repository Structure
+## Repository Structure
 
 ```text
 ForgeOpt/
-├── forgeopt-core/              # Core reactive optimization engine
-│   ├── blast_radius.py         # Transitive-closure blast radius calculator
-│   ├── warm_start_alns.py      # Churn-regularized Warm-Start ALNS solver
-│   ├── geometry_oracle.py      # 5-layer kinematic & STRtree geometry oracle
-│   └── utils.py
-├── forgeopt-server/            # FastAPI REST + WebSocket API gateway
-│   └── main.py
-├── forgeopt-ui/                # Interactive HTML5 Canvas Digital Twin UI
-│   ├── index.html
-│   ├── style.css
-│   └── app.js
-├── ogc2026/                    # OGC 2026 baseline multi-engine & Island ALNS solvers
-├── tests/                      # Property-based geometry & oracle tests
-│   └── test_oracle.py
-├── metrics/                    # Empirical Pareto frontier plots & JSON/CSV metrics
-├── docs/                       # ADRs, OpenAPI contract, runbook, diagrams & reports
-│   ├── architecture/
-│   ├── presentation_assets/
-│   └── runbook.md
-├── paper/                      # IEEEtran LaTeX paper, BibTeX & figures
-├── run_empirical_benchmark.py  # 3-policy Pareto benchmark runner
-├── evaluate_disruptions.py     # Multi-scenario disruption evaluator
-├── docker-compose.yml          # Containerized service orchestration
-└── Dockerfile
+├── ogc2026/
+│   ├── baseline/                # Primary solver implementation
+│   │   ├── myalgorithm.py       # Entry point: tournament + parallel Island ALNS
+│   │   ├── hybrid_engine.py     # Geometry-aware constructive engine
+│   │   ├── cpsat_scheduler.py   # OR-Tools CP-SAT seeding
+│   │   ├── alns_optimizer.py    # ALNS metaheuristic and repair/destroy operators
+│   │   ├── alns_bandit.py       # UCB1 multi-armed bandit operator selector
+│   │   ├── island_optimizer.py  # Multiprocessing parallel island runner
+│   │   ├── sequence_packer.py   # Shared sequence-to-schedule decoder
+│   │   ├── geometry_oracle.py   # Cached shapes, AABB/rect fast path, collision oracle
+│   │   ├── baseline_greedy.py   # Deterministic greedy fallback
+│   │   ├── utils.py             # Official feasibility checker & scoring (unmodified)
+│   │   ├── benchmarks/          # Rebaseline & A/B benchmark scripts and JSON results
+│   │   └── tests/               # Bandit serialization & Regret-2 telemetry tests
+│   ├── alg_tester/              # Official OGC 2026 tester UI
+│   ├── ogc2026_env.yml          # Official conda environment spec
+│   ├── REPORT.md                # Move 1c evaluation notes (rejected due to regression)
+│   └── REPORT_TIERED_BASELINE.md
+├── tests/
+│   └── test_oracle.py           # Strict compliance & utils.check_collisions parity tests
+├── train/                       # Training instances (prob_1..prob_20)
+├── train2/                      # Additional training instances (prob_21..prob_40)
+├── solutions/                   # 24 saved feasible solutions
+├── hidden_test/                 # Hidden test instances, stage report & saved result JSONs
+├── requirements.txt
+└── .github/workflows/ci.yml
 ```
 
 ---
 
-## ⚙️ Quickstart
+## Verified Results
 
-### Run Locally (API + Digital Twin UI)
-1. **Install dependencies & run tests:**
-   ```bash
-   pip install fastapi uvicorn shapely numpy pydantic pytest matplotlib
-   pytest tests/test_oracle.py
-   ```
-2. **Start the FastAPI backend:**
-   ```bash
-   cd forgeopt-server
-   uvicorn main:app --reload --port 8000
-   ```
-3. **Start the Digital Twin UI** (in a second terminal):
-   ```bash
-   cd forgeopt-ui
-   python -m http.server 3000
-   ```
-   Open `http://localhost:3000` in your browser to scrub timelines and inject disruptions.
+All results below are directly verifiable from files in this repository.
 
-4. **Run the Empirical Pareto Benchmark:**
-   ```bash
-   python run_empirical_benchmark.py
-   ```
+### Feasibility Across Saved Solutions
+- **24 / 24** saved solutions in `solutions/` pass the official `utils.check_feasibility` validator (verified in CI/local check below).
 
-### Run via Docker
+### Hidden Test Suite (Saved Runs in `hidden_test/results/`)
+| Instance | Result File | Time Limit | Feasible | Stage | Objective | Tardiness (`obj1`) | Elapsed (s) |
+|:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|
+| `prob_1` | `prob_1_final.json` | 60s | `true` | 5 | **11,280** | **0** | 54.73 |
+| `prob_2` | `prob_2_cpsat.json` | 120s | `true` | 5 | 31,368 | **0** | 116.21 |
+| `prob_3` | `prob_3_tournament.json` | 240s | `true` | 5 | 1,022,051 | 37 | 229.00 |
+| `prob_4` | `prob_4_result.json` | 480s | `true` | 5 | 12,059,937 | 837 | 472.74 |
+| `prob_5` | `prob_5_result.json` | 600s | `true` | 5 | 30,357,502 | 2,275 | 594.44 |
+| `prob_6` | `prob_6_result.json` | 900s | `true` | 5 | 55,971,646 | 8,178 | 4,894.63* |
+
+*(\*Note: On that saved `prob_6` run, elapsed wall time exceeded the 900s limit — kept transparently rather than omitted. Exact component breakdowns are in each JSON file under `hidden_test/results/`.)*
+
+---
+
+## Quickstart
+
+### 1. Install dependencies
 ```bash
-docker-compose up -d --build
+pip install -r requirements.txt
 ```
-See [docs/runbook.md](docs/runbook.md) for full `curl` and `websocat` API walkthroughs.
+
+### 2. Run unit tests
+```bash
+pytest tests/ ogc2026/baseline/tests/test_ab_bandit_serialization.py -v
+```
+*(Note: `ogc2026/baseline/tests/test_regret2_telemetry.py` contains longer CLI integration tests intended to be run from `ogc2026/baseline/`.)*
+
+### 3. Verify all saved solutions against the official validator
+```bash
+python3 -c "
+import sys, os, json, glob
+sys.path.insert(0, 'ogc2026/baseline')
+from utils import check_feasibility
+
+probs = {os.path.basename(p).replace('.json', ''): p
+         for d in ('train', 'train2') for p in glob.glob(f'{d}/prob_*.json')}
+sols = sorted(glob.glob('solutions/prob_*_sol.json'))
+passed = sum(1 for sp in sols
+             if check_feasibility(json.load(open(probs[os.path.basename(sp).replace('_sol.json', '')])),
+                                  json.load(open(sp)))['feasible'])
+print(f'{passed}/{len(sols)} feasible')
+"
+```
+
+### 4. Run the solver on a single instance
+```bash
+python3 -c "
+import sys, json
+sys.path.insert(0, 'ogc2026/baseline')
+import myalgorithm, utils
+
+prob = json.load(open('train/prob_1.json'))
+sol = myalgorithm.algorithm(prob, timelimit=60)
+print(utils.check_feasibility(prob, sol))
+"
+```
 
 ---
 
-## 🗺️ Roadmap & Planned Work
+## Known Limitations & Engineering Lessons
 
-The following milestones represent the next phase of engineering and research for ForgeOpt:
-
-1. **Full End-to-End Solver Wiring in FastAPI + Async Workers**: Replace mock plan payloads in `forgeopt-server/main.py` with live Celery/Redis worker execution running the CP-SAT + Warm-Start ALNS pipeline on full-scale OGC 2026 datasets (`N ≈ 500` blocks).
-2. **3D Volumetric Hull Block Interlocking**: Extend `GeometryOracle` from planar 2D footprints with 5-layer crane clearance sweeps to full 3D non-orthogonal volumetric collision and stacking checks.
-3. **Adaptive Cascading Percolation Cutoff**: Implement dynamic hop-limit tuning and human-in-the-loop bay reassignment escalation when catastrophic multi-week outages percolate across the full horizon.
-4. **Neural-Guided Operator Selection**: Benchmark learned destroy/repair operator selection (contextual bandits / lightweight GNN policies) against the current UCB1 multi-armed bandit selector inside the Island ALNS engine.
-5. **Multi-Seed Statistical Validation & IEEE Submission**: Run multi-seed statistical significance evaluations across all OGC 2026 benchmark instances and finalize `paper/paper.tex` compilation and submission.
-
----
-
-## 📄 License
-
-MIT License. Copyright (c) 2026 Mir Inayat.
+- **Spatial index rebuild overhead**: `GeometryOracle` rebuilds its Shapely `STRtree` on added blocks rather than using an incremental index or native spatial structure. Moving the hot decoder/geometry loop to C++ or Rust would substantially increase ALNS iteration throughput within 60s budgets.
+- **Failed experiments documented honestly**: See [`ogc2026/REPORT.md`](ogc2026/REPORT.md) for the rejected Move 1c Q-floor fallback experiment (regression on P3 seed 29 due to iteration-based countdown latching).
+- **Cleanup note**: Earlier experimental prototypes (FastAPI/UI stubs, mock disruption benchmarks), scratch folders, raw server logs, and `.zip` snapshots were removed during repository cleanup to keep the repository focused on the working, testable OGC 2026 solver.
